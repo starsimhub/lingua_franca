@@ -262,7 +262,7 @@ The names are `'ode'`, `'binomial'` (chain-binomial), `'gillespie'` (the exact c
 
 `ss.options.approximations` controls what happens when something is approximated: by default a one-line note is printed (and kept in `sim.notes`), `'allow'` says the approximation is intended and keeps the note without printing it, and `'error'` makes any approximation an error (`CapabilityError`); under `solver='auto'` it means a model with a non-Erlang dwell time runs as agents instead ([12-backends.md](12-backends.md#approximations)).
 
-`ss.solvers.ode(integrator=)` is the scheme of the ODE, `'rk4'` (the default) or `'euler'` (for matching frameworks that take Euler steps), and `dwells='exact'` takes each dwell time as it is rather than as stages; they are specified in [12-backends.md](12-backends.md). JAX is not chosen by it: `sim.gradient()`, `sim.log_density()`, gradient fits, and `ss.parallel()` with many sets of values use JAX by themselves.
+`ss.solvers.ode(integrator=)` is the scheme of the ODE, `'rk4'` (the default), `'euler'` (for matching frameworks that take Euler steps) or `'map'` (the discrete-time map, for models written in discrete time), and `dwells='exact'` takes each dwell time as it is rather than as stages; they are specified in [12-backends.md](12-backends.md). JAX is not chosen by it: `sim.gradient()`, `sim.log_density()`, gradient fits, and `ss.parallel()` with many sets of values use JAX by themselves.
 
 ### One sim is one run
 

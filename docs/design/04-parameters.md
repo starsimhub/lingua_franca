@@ -181,7 +181,7 @@ sim = ss.Sim(sir, pars=sc.loadjson('params/kenya_2024.json'), unit='day')
 A reference to data is part of the model: not just a contact matrix, but which one, from which source, for which place.
 
 ```python
-ss.population('Kenya', year=2024)                     # size, age structure, sex ratio; returns an ss.People
+ss.population('Kenya', year=2024)                     # size, age structure, share female at each age; returns an ss.People
 ss.contacts('Kenya', study='prem2021')            # an age contact matrix; returns a set of ss.MixingPools (layer='home' for one setting)
 ss.geo.geography('Kenya', level=1)                          # its counties: names, populations, centroids, distances, borders
 ss.Sim(sir, data='weekly_cases.csv')              # observations, attached to results by column name
