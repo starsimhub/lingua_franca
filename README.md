@@ -1,6 +1,6 @@
 # A lingua franca for epi modeling
 
-**Version:** 4.0.0rc6 | **Date:** 2026-11-21 | **Status:** [Prerelease](https://pypi.org/project/starsim/#history)
+**Version:** 4.0.0rc6 | **Date:** 2026-11-25 | **Status:** [Prerelease](https://pypi.org/project/starsim/#history)
 
 ## Introduction
 
@@ -13,7 +13,7 @@ This project describes the design of a _lingua franca_ for epidemiological model
     - Metapopulation models
     - Agent-based models
 - Allow low- to zero-effort interconversion between modeling frameworks (e.g. EpiModel to epydemix) and paradigms (e.g. compartmental to agent-based).
-- Be AI-native, serving as a rigorous-yet-simple and deterministic representation of modeling concepts (as expressed via code with other modeling frameworks, or even as prose) into a single consistent code representation.
+- Be AI-native, serving as a rigorous-yet-simple and deterministic representation of modeling concepts (as expressed directly via code, via other modeling frameworks' code, or even as prose) into a single consistent code representation.
 
 ## Motivation
 
@@ -27,13 +27,13 @@ Why do we need a lingua franca? What's wrong with existing modeling frameworks? 
 
 We have been using AI tools to summarize and evaluate the existing disease modeling landscape. Because of this, the lingua franca owes its existence to the many years (and hundreds of thousands of hours) of human contributors; see [Influences](docs/approaches/influences.qmd) for where we have incorporated ideas from other models. We can be (somewhat) confident that a lingua franca based on existing models can do *at least as well* as them in terms of performance and brevity. While AI is not always very creative, it is the perfect tool for this task: it can impartially review all existing models, see who did it "best" (using human-specified criteria for what that means), and at minimum copy that implementation (and improve upon it where possible).
 
-Because of this, we acknowledge our indebtedness to the broader disease modeling community, and inclusiveness is one of our core principles. (More bluntly: we do not want to be the AI jerks who steal other people's work and pass it off as our own!) We are in the process of reaching out to authors of the disease modeling frameworks we borrowed from, but please [get in touch](mailto:info@starsim.org) if we haven't written to you yet.
+Because of this, we acknowledge our indebtedness to the broader disease modeling community, and inclusiveness is one of our core principles. (More bluntly: we do not want to be the AI jerks who steal other people's work and pass it off as our own!) We are in the process of reaching out to authors of the disease modeling frameworks we were inspired by, but please [get in touch](mailto:info@starsim.org) if we haven't written to you yet.
 
 ## Relationship to Starsim
 
 Although the lingua franca aims to reflect a "consensus" view of disease modeling approaches, we needed a concrete basis to start from. We used Starsim as the basis for the lingua franca for two reasons. First, because we're biased (a downside of human involvement in these projects!). Second, because agent-based modeling is the most complex paradigm; all models can be expressed as agent-based models, and of course real diseases act on agents (humans and/or other animals), so in a sense agent-based models are already a disease modeling lingua franca, even though the majority of epi models are written as ODEs in practice.
 
-The lingua franca will be released as Starsim v4 (so "lingua franca", "Starsim", and "v4" are all synonyms), planned for the end of 2026. You can see the [current code](https://github.com/starsimhub/starsim/tree/v4) and the draft [PR #1437](https://github.com/starsimhub/starsim/pull/1437). The prerelease version is also available on [PyPI](https://pypi.org/project/starsim/#history); you can try it out with `pip install starsim --pre`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
+The draft lingua franca is currently in prerelease as Starsim v4 (so "lingua franca", "Starsim", and "v4" are all synonyms) in November 2026. You can see the [current code](https://github.com/starsimhub/starsim/tree/v4) and the draft [PR #1437](https://github.com/starsimhub/starsim/pull/1437). The prerelease version is also available on [PyPI](https://pypi.org/project/starsim/#history); you can try it out with `pip install starsim --pre`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
 
 ## Project structure
 
@@ -58,19 +58,16 @@ To run the tests and benchmark, install this repo with `pip install -e . --group
 
 The site's source is in `docs/`, and is built with `quarto render docs`. `scripts/` holds what the pages call as they are rendered, `skills/` the skills that review v4, and `tests/reviews/` the targets they check and their reports.
 
-The [status page](docs/admin/implementation.md) tracks how much has been implemented so far. This site explains how and why the design came about; to use Starsim v4, see its [documentation](https://starsim.org/v4/).
+The [status page](docs/admin/implementation.md) tracks how much has been implemented so far (pretty much everything by ths point). This site explains how and why the design came about; to use Starsim v4, see its [documentation](https://starsim.org/v4/).
 
 ## The design record
 
-This repo is the design record of Starsim v4, which moved here from the `v4_design/` folder of the Starsim repo on 2026-10-31; older text that mentions `v4_design/` means this record. What governs, and what is current:
+This repo contains the design record of Starsim v4. Key files include:
 
-1. [Constitution](docs/admin/constitution.md): the principles every choice is checked against.
-2. [Targets](tests/reviews/targets.md): what v4 has to achieve, model by model.
-3. [Design](docs/design/): the spec, kept in line with the code.
-4. The working plan, now [docs/admin/oct31/plan.md](docs/admin/oct31/plan.md).
-5. [Deferred](docs/admin/deferred.md): what was set aside, and "Won't do", what was decided against. What is done is recorded in each plan.
-
-Starsim's code, tests, and user docs stay in the [Starsim repo](https://github.com/starsimhub/starsim/tree/v4). The dated folders of older plans and reviews (e.g. `v4_design/oct17/`) are not kept in either repo: the ones in git are at [this commit](https://github.com/starsimhub/starsim/tree/77adec1df60be8ebd30d6d65bd5c7cb2abafdbfb/v4_design) of Starsim, and links to them from [deferred.md](docs/admin/deferred.md) and elsewhere are left as a record.
+1. [Constitution](docs/admin/constitution.md): the most important principles of v4.
+2. [Targets](tests/reviews/targets.md): what v4 aspires to achieve.
+3. [Design](docs/design/): the detailed design.
+4. [Deferred](docs/admin/deferred.md): what we won't do immediately.
 
 ## AI disclaimer
 
