@@ -204,7 +204,7 @@ A module may have its own timestep:
 ss.Sim([sir, ss.Births(dt=ss.years(1))], dt=ss.days(1))
 ```
 
-Modules with different timesteps are interleaved by absolute time in the loop ([10-execution.md](10-execution.md)). A module with no `dt` uses the sim's. This is Starsim's mechanism, kept as it is.
+Modules with different timesteps are interleaved by absolute time in the loop ([10-execution.md](10-execution.md)). A module with no `dt` uses the sim's. A class can say which step suits it, as a default: `dt = ss.days(5)` in its body is the sim's step when the sim is given no `dt=` (the finest such default, if several), and the sim's `dt=` overrides it; a `dt=` given to the module is its own step, as above. This is Starsim's mechanism, kept as it is.
 
 There are no sub-step offsets. Commuting, which the first draft handled with departure and return times inside a step, is specified instead as the fraction of time a person spends in the destination patch; a commuter contributes to and is exposed in each patch in proportion to the time spent there. See [06-routes.md](06-routes.md).
 

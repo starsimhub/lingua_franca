@@ -1,31 +1,31 @@
 # What the lingua franca owes to each framework, by area: a rough judgment from reading
-# best-practices/ and design/ against approaches/ (2026-10-30). Shares in each area add to 100.
+# best-practices/ and design/ against approaches/ (2026-10-30; updated 2026-12-04). Shares in each area add to 100.
 # "new" is what no framework did first; "other" is frameworks without a review here (named in the note).
 # A framework cited only as a counterexample, or for an approach that was rejected, gets nothing.
 # Drawn by influences.py on approaches/influences.qmd.
 
 Principles, defaults and errors:
-  shares: {camdl: 20, starsim: 20, atomica: 4, epidemics: 3, emulsion: 3, odin: 3, summer2: 1, epydemix: 1, other: 6, new: 39}
+  shares: {camdl: 20, starsim: 20, atomica: 4, epidemics: 3, emulsion: 3, odin: 3, epydemix: 2, summer2: 1, other: 6, new: 38}
   notes:
-    camdl: error messages as part of the language (naming the rule, quoting the expression, giving the fix); always saying what a solver cannot run; documents shipped with the version
-    starsim: plain Python and step() as first class, the ordered inspectable loop, define_pars name checking, the one module lifecycle
+    camdl: error messages as part of the language (naming the rule, quoting the expression, giving the fix); always saying what a solver cannot run; documents shipped with the version (here llms.txt, the skills, starsim help)
+    starsim: plain Python and step() as first class, the ordered inspectable loop, define_pars name checking, the one module lifecycle; its loop usable alone with custom modules
     atomica: the benchmark that non-programmers can define a full model
     epidemics: trading flexibility for ease of use, aimed at practitioners
     emulsion: a model that can be discussed with non-modelers; exponential as the assumed dwell time
     odin: showing what was resolved, which motivates printing every guess
+    epydemix: AGENT.md and a documented command line as a contract for AI tools (starsim convert, help, ai)
     summer2: the error on a partial stratification
-    epydemix: AGENT.md as a contract for AI tools
     other: rustc/Elm-style diagnostics; Kendrick's separation of concerns
-    new: guess the default and print it ([guessed] in describe()); approximate rather than refuse, within a small declared subset; one vocabulary at several lengths; every core feature has to earn its place in the library; lines and time measured against each framework's own examples
+    new: guess the default and print it ([guessed] in describe()); approximate rather than refuse, within a small declared subset; one vocabulary at several lengths; every core feature has to earn its place in the library, and needs a real user ("for whom"); built-in exceptions with a few classes caught by kind; no baggage, with migration scripts and AI skills instead of shims; lines and time measured against each framework's own examples
 
 Model structure:
   shares: {camdl: 19, starsim: 19, siminf: 7, epihiper: 6, emulsion: 6, memilio: 3, epipack: 3, atomica: 3, odin: 2, epydemix: 2, eon: 1, metacast: 1, summer2: 1, tlo: 3, other: 2, new: 22}
   notes:
     camdl: the model as data; named transitions with rates after '@'; rates written as the whole flow; incidence per transition; Erlang sub-stages
-    starsim: declared states on ss.Disease modules, init_prev, rel_sus/rel_trans, sample-and-schedule dwell times, automatic results, modules written as code (ss.Infection), ss.Pregnancy
+    starsim: declared states on ss.Disease modules, init_prev, rel_sus/rel_trans, sample-and-schedule dwell times, automatic results, modules written as code (ss.AgentDisease, Starsim 3's ss.Infection, and its hooks), ss.Pregnancy
     siminf: rates written as the whole flow; compartments versus continuous variables, the precedent for states that are counts
     epihiper: a dwell-time distribution per transition; susceptibility and infectivity as properties of a state
-    emulsion: interchangeable rate, probability, and duration keys; minimum stays (after=) and litters
+    emulsion: interchangeable rate, probability, and duration keys; minimum stays (min_stay=) and litters (children=)
     memilio: LCT models as the precedent for Erlang staging
     epipack: ODEs derived from declared transitions (equations())
     atomica: the transition matrix as a tabular view of the model
@@ -36,7 +36,7 @@ Model structure:
     summer2: named flows as the precedent for telling transitions apart by kind
     tlo: LinearModel (regressions as rates, here ss.ppl expressions)
     other: MIRA (natural versus controlled conversions); sympy.symbols idiom for ss.states(); epidemik's R0 from the structure
-    new: one transition kind, typed by whether its rate mentions a state; the >> and @ spelling; ss.null; names taken from variables; what counts as acquisition, derived; the first state, guessed; declared and coded parts in one class; events and clocks as expressions
+    new: one transition kind, typed by whether its rate mentions a state; the >> and @ spelling; ss.null; names taken from variables; what counts as acquisition, derived; the first state, guessed; declared and coded parts in one class, down to one transmission written as code (transmit()); events and clocks as expressions; ss.unborn, ss.dead, and ss.outside as the places outside the model; unions of states (|) as sources
 
 Time and units:
   shares: {starsim: 60, camdl: 11, odin: 4, epimodel: 3, siminf: 2, epiworld: 1, individual: 1, laser: 1, new: 17}
@@ -49,7 +49,7 @@ Time and units:
     epiworld: time counted in steps when nothing has a unit
     individual: time counted in steps when nothing has a unit
     laser: time counted in steps when nothing has a unit
-    new: bare numbers typed by their slot and given the sim's unit; the unit-inference rules; timesteps as the fallback; dwell times rounded to whole steps at random, keeping the mean
+    new: bare numbers typed by their slot and given the sim's unit; the unit-inference rules; timesteps as the fallback; whether a sim has a calendar decided once, from its start, with every bare time read on that axis; dwell times rounded to whole steps at random, keeping the mean
 
 Parameters and distributions:
   shares: {starsim: 40, camdl: 13, epymorph: 9, epydemix: 5, emulsion: 3, epipack: 3, odin: 3, flepimop: 2, metacast: 1, siminf: 1, other: 3, new: 17}
@@ -57,20 +57,20 @@ Parameters and distributions:
     starsim: define_pars-style declaration; slots taking a number, time type, distribution, or function; the distributions; how a value given for a distribution sets its main parameter
     camdl: bounds and priors on parameters; automatic log and logit fitting scales
     epymorph: fetching named data with a cache and its provenance; checked shapes
-    epydemix: named data loaders (ss.people('Kenya'), ss.contacts())
+    epydemix: named data loaders (ss.population('Kenya'), ss.contacts(), with the Mistry 2021 matrices)
     emulsion: the per-value source= provenance field
     epipack: a rate as an expression of time and state
     odin: interpolation modes for ss.timeseries
     flepimop: truncated normals
     metacast: global versus per-group parameters
     siminf: global versus per-group parameters
-    other: published contact matrices and UN population data, bundled in starsim_data
+    other: published contact matrices, UN population data, and administrative boundaries, bundled in starsim_data
     new: ss.by, one broadcasting per-group parameter, over dimensions or over properties of people; separate value and prior; functions tried under every solver
 
 Stratification:
   shares: {summer2: 30, camdl: 12, starsim: 12, metacast: 8, emod: 4, flepimop: 3, epihiper: 1, other: 6, new: 24}
   notes:
-    summer2: stratifying a finished model; per-level adjustments; generated aging flows; source-strata splits
+    summer2: stratifying a finished model; a general process plus a multiplier per level (now ss.by, and rel_sus/rel_trans by level on ss.levels); generated aging flows; source-strata splits (fractions=)
     camdl: declared named dimensions and stratify(by=); checked errors for stratified coverage
     starsim: dimensions as per-agent arrays on sim.people; results by group from modules written as code
     metacast: every partition, space included, as one operation; transfers between levels (ss.transfer)
@@ -78,7 +78,7 @@ Stratification:
     flepimop: compartments as a product of named axes
     epihiper: traits as agent attributes that interventions target
     other: MIRA, Kendrick, pandas (inplace); FPsim (parity, as a counter)
-    new: agent properties and compartment axes as one declaration; sim-level versus disease-level stratification; results indexed by dimension; counters; part of the model stratified (where=), with people outside it having no level
+    new: agent properties and compartment axes as one declaration; sim-level versus disease-level stratification; results indexed by dimension; counters; part of the model stratified (who=), with people outside it having no level; values by level written where the value is, not as an option of stratify()
 
 Strains and immunity:
   shares: {other: 38, starsim: 17, summer2: 12, flepimop: 3, epiworld: 3, new: 27}
@@ -113,38 +113,40 @@ Mixing and networks:
     metacast: relative infectiousness of states
     summer2: a mixing matrix over strata, required to be complete
     camdl: the missing /N error, which the library supplying /N answers
-    other: the standard partner-change model of sexually transmitted infections; published age contact matrices; Covasim layers; the textbook vector model
+    other: the standard partner-change model of sexually transmitted infections; published age contact matrices, read the survey way (Prem 2021, falling back to 2017); Covasim layers (its betas by layer); the textbook vector model
     new: a bare state means contact while I.n is a count; homogeneous mixing by default with the textbook beta; one force-of-infection formula; sides and named directions on a network
 
 Interactions and effects:
-  shares: {starsim: 35, vivarium: 25, epidemics: 6, epiworld: 3, individual: 3, memilio: 2, epydemix: 1, other: 1, new: 24}
+  shares: {starsim: 35, vivarium: 25, epidemics: 6, epiworld: 3, individual: 3, memilio: 2, epydemix: 1, pandemic_simulator: 1, other: 1, new: 23}
   notes:
     starsim: one module abstraction; connectors and step() code; the ordered loop; deferred removal
     vivarium: value pipelines (a base value plus modifiers combined by a rule, restored automatically)
     epidemics: the combination rule as a stated modeling decision; add= as the alternative
     epiworld: tools as bundles of multiplicative effects
     individual: resolving competing hazards jointly and deferring updates; set algebra behind conditions
-    memilio: a minimum stay once a measure is on, which became hold=
+    memilio: a minimum stay once a measure is on, which became until= with a duration
     epydemix: dated contact reductions
+    pandemic_simulator: a release threshold (until= a condition, on at one level of cases and off at a lower one)
     other: Mesa (order of activation as a modeling decision)
-    new: one-line ss.modify over any named quantity; reading the base and current_value() for the value used; frac= and route= for protection used in some acts; refusing at build time what nothing reads; diseases tracked jointly when a condition crosses them
+    new: one-line ss.modify over any named quantity; reading the base and current_value() for the value used; frac= and route= for protection used in some acts; refusing at build time what nothing reads; diseases tracked jointly when a condition crosses them; add= on an inflow as an amount from outside the model
 
 Interventions:
-  shares: {starsim: 33, emod: 17, atomica: 8, epihiper: 5, memilio: 3, epimodel: 3, flepimop: 2, camdl: 2, epydemix: 2, individual: 2, tlo: 3, other: 6, new: 14}
+  shares: {starsim: 33, emod: 17, atomica: 8, epihiper: 5, memilio: 3, epimodel: 3, flepimop: 2, camdl: 2, epydemix: 2, individual: 2, tlo: 3, pandemic_simulator: 2, other: 6, new: 12}
   notes:
     starsim: the product and delivery split; eligibility as a function of the sim; routine versus campaign delivery; screening, triage, and treatment as modules
     emod: efficacy kept separate from waning; efficacy by acquisition, transmission, and mortality; capacity; deliveries triggered by events that others can listen for
-    atomica: a unit cost on each intervention; programs that move parameters by spending, and reallocating a budget between them (ss.fitting.optimize)
+    atomica: a unit cost on each intervention; programs that move parameters by spending, and reallocating a budget between them (sim.optimize)
     epihiper: triggers (close schools when cases pass a threshold)
-    memilio: dampings on contacts; measures switched on by incidence in each place
-    epimodel: the scenario table shape behind ss.change
+    memilio: dampings on contacts; measures switched on by incidence in each place and kept on for a minimum time (until= as a duration)
+    epimodel: the scenario table shape behind ss.modify of a time series
     flepimop: a parameter, a time window, a scope, and a value as the shape of a change
     camdl: scenarios paired against a baseline with common random numbers
     epydemix: dated contact reductions, which became ss.modify
     individual: set algebra for eligibility
     tlo: care as a request that capacity can refuse
-    other: Covasim's change_beta (ss.change) and contact tracing; HPVsim's screen, triage, and treat cascade; malariasim's box-shaped waning and product coverage
-    new: deliver= with a capacity cap; steps as peers, triggered by events; a memory of every event (.ever, .count, .since); coverage-then-capacity; the outcome, intervention, or state rule
+    pandemic_simulator: a measure released at a lower threshold than it started (until= as a condition)
+    other: Covasim's change_beta (ss.modify of a time series) and contact tracing; HPVsim's screen, triage, and treat cascade; malariasim's box-shaped waning, one dose at a time, and product coverage
+    new: capacity= with priority and queue (ss.capacity); steps as peers, triggered by events; a memory of every event (.ever, .n_times, .since); coverage-then-capacity; the outcome, intervention, or state rule
 
 Results and observation:
   shares: {starsim: 27, flepimop: 15, atomica: 9, camdl: 8, summer2: 6, odin: 5, epydemix: 4, epimodel: 3, epidemics: 2, other: 7, new: 14}
@@ -159,7 +161,7 @@ Results and observation:
     epimodel: the transmission matrix, as an opt-in log
     epidemics: scenario-indexed tidy output
     other: Covasim (data columns named like results and plotted against them); forecast hubs (to_hub)
-    new: results that know flow from stock, so resampling and comparing with data need no telling; ratios summed as numerator and denominator; a stratified result as one result with dimensions; a run dimension on the same result
+    new: results that know flow from stock, so resampling and comparing with data need no telling; ratios summed as numerator and denominator; a stratified result as one result with dimensions; a run dimension on the same result; results by group kept less often when they would not fit in memory
 
 Randomness and reproducibility:
   shares: {starsim: 70, camdl: 8, epidemics: 2, new: 20}
@@ -167,7 +169,7 @@ Randomness and reproducibility:
     starsim: per-distribution random number streams; common random numbers keyed on agent slots; version info saved with sims, which with the code is the record of a run
     camdl: the dt-convergence audit (check_dt); paired scenarios
     epidemics: keeping seeds across scenarios
-    new: stream names from model paths so every spelling draws the same numbers; one draw from one uniform in every solver, so a stochastic compartmental run draws the same stepped or whole; a stated list of which modules keep common random numbers
+    new: stream names from model paths so every spelling draws the same numbers; one draw from one uniform in every solver; a stochastic compartmental run drawing per module in the order of its state and transition names, the same stepped or whole; a stated list of which modules keep common random numbers
 
 Calibration and inference:
   shares: {camdl: 19, starsim: 14, odin: 8, summer2: 7, epydemix: 5, metacast: 5, siminf: 4, epiworld: 1, epymorph: 1, other: 10, new: 26}
@@ -181,21 +183,22 @@ Calibration and inference:
     siminf: ABC and particle methods for stochastic models
     epiworld: likelihood-free fitting of agent-based models
     epymorph: particle-filter fitting
-    other: Covasim (normalized absolute error, data matched by column name); pomp (iterated filtering); BlackJAX, SciPy, and Optuna as the engines
-    new: the fitting method chosen from the model and printed; sim.fit() with nothing extra declared; a posterior always asked for by name; detecting unidentifiable products; comparing models by held-out prediction, with one measure for all
+    other: Covasim (normalized absolute error, data matched by column name, fitted settings of interventions); pomp (iterated filtering; gamma white noise on a rate, as noise=); BlackJAX, SciPy, and Optuna as the engines
+    new: the fitting method chosen from the model and printed; sim.fit() with nothing extra declared; a posterior always asked for by name; detecting unidentifiable products; comparing models by held-out prediction, with one measure for all; a run kept with each posterior draw and continued by fit.project(); Optuna scored by the particle filter where it can run the sim
 
 Model as code and interop:
-  shares: {starsim: 25, camdl: 6, emulsion: 5, memilio: 3, epipack: 2, atomica: 2, siminf: 2, other: 25, new: 30}
+  shares: {starsim: 25, camdl: 6, emulsion: 5, memilio: 3, epipack: 2, atomica: 2, siminf: 2, epidemics: 2, other: 22, new: 31}
   notes:
-    starsim: the Python script as the model; a saved sim with its version; to_json for results
+    starsim: the Python script as the model; a saved sim with its version; to_json for results; its dict input (a type and the parameters that differ) as the JSON form of a module
     camdl: a flat list of named flows between the source and the run; saying what cannot be carried over
     emulsion: its models as the main import test
     memilio: its SBML reader, the one working format-to-framework importer in the review
     epipack: spontaneous versus contact-mediated kinds, which sort a rate on import
     atomica: named combinations of states, kept by name in the code an import writes
     siminf: variables that are not people
-    other: SBML (the import and export format, and why every export must list what it lost); MIRA (import through one meta-model)
-    new: one reader per framework, then one path through generated code that is the user's to keep; rules for sorting a general rate into a transition; an incomplete import that runs, lists what is missing, and hands it to an AI assistant; per-declaration lossy-export warnings; the vignette test
+    epidemics: working with the packages around it (epiparameter delays, socialmixr contacts, incidence data), which ss.converters.epiverse reads and writes
+    other: SBML (an import and export format, and why every export must list what it lost); MIRA (import through one meta-model); Epiverse-TRACE packages (epiparameter, socialmixr, incidence2, epichains); the Hubverse submission format (to_hub)
+    new: one reader per framework, then one path through generated code that is the user's to keep; an exporter for every imported format, so any two frameworks convert through Starsim (starsim convert); a JSON form written in the words of the code, read by writing that code and checked by round trip; rules for sorting a general rate into a transition; an incomplete import that runs, lists what is missing, and hands it to an AI assistant; per-declaration lossy-export warnings; the translation test
 
 Deterministic compartmental (ODE):
   shares: {starsim: 19, epipack: 12, camdl: 10, summer2: 10, odin: 8, memilio: 8, atomica: 3, other: 3, new: 27}
@@ -205,10 +208,10 @@ Deterministic compartmental (ODE):
     camdl: the same model text on ODE and stochastic backends; Erlang stages
     summer2: the model run in JAX for speed and gradients
     odin: generating the right-hand side from the model graph; delay() and its comparison for fixed delays
-    memilio: LCT models as the precedent for Erlang stages; IDE models for dwell times as they are (solver='ide')
+    memilio: LCT models as the precedent for Erlang stages; IDE models for dwell times as they are (ode(dwells='exact'))
     atomica: the transition matrix view
-    other: MIRA; the linear chain trick; the renewal equation
-    new: solver='auto' choosing ODE or agents and saying why; homogeneous mixing with no /N; automatic Erlang stages with approx=; a conveyor of whole steps for a fixed delay; a branching process as a switch on the same model (branching=True)
+    other: MIRA; the linear chain trick; the renewal equation (EpiEstim, EpiNow2)
+    new: solver='auto' choosing ODE or agents and saying why; homogeneous mixing with no /N; automatic Erlang stages, noted unless approximations='allow'; a conveyor of whole steps for a fixed delay; a branching process as a switch on the same model (branching=True)
 
 Stochastic compartmental:
   shares: {camdl: 16, starsim: 16, siminf: 16, epipack: 11, odin: 3, eon: 3, other: 12, new: 23}
@@ -223,27 +226,30 @@ Stochastic compartmental:
     new: exact, tau-leaping, and chain-binomial solvers from one flat program, with the same draws in every kernel; validity checks as notes; depletion turned off for any declared model (branching=True)
 
 Agent-based:
-  shares: {starsim: 64, individual: 6, laser: 4, epiworld: 3, emod: 3, siminf: 3, epihiper: 1, other: 1, new: 15}
+  shares: {starsim: 61, individual: 6, laser: 4, epiworld: 3, emod: 3, siminf: 3, eon: 3, epipack: 2, epihiper: 1, other: 1, new: 13}
   notes:
-    starsim: the whole architecture (per-agent arrays, UIDs, one module abstraction, the ordered loop, select-thin-act, scheduled events, per-agent common random numbers)
+    starsim: the whole architecture (per-agent arrays, UIDs, one module abstraction, the ordered loop, select-thin-act, scheduled events, per-agent common random numbers, dynamic rescaling)
     individual: select-thin-act as the core operation; scheduled targeted events
     laser: Numba for the loop at the heart of a step (ss.jit); queue-based scheduling; optional preallocation
     epiworld: multiplicative, non-overwriting modifiers
     emod: Individual Properties as the agent form of a dimension
     siminf: counts kept alongside individuals
+    eon: agents on a network taken event by event in continuous time (abm(step='events')), as fast_SIR does
+    epipack: event-by-event runs on a network, with thinning for contacts whose state changed; its network models as the agreement test for events
     epihiper: set algebra over agents
     other: Mesa AgentSet
-    new: one declaration with an agent realization; every dimension as an agent property; count states inside an agent model; a joint draw for competing hazards; half-step rates, so agents agree with compartments; agents made only for the infected in a branching process
+    new: one declaration with an agent realization; every dimension as an agent property; count states inside an agent model; a joint draw for competing hazards; rates for those who arrive mid-step (step='midstep'), so agents agree with compartments; agents made only for the infected in a branching process; modules by events and by steps on the same agents, with counter-based draws per agent
 
 Solver choice and paradigm conversion:
-  shares: {emulsion: 12, starsim: 12, epipack: 10, camdl: 10, memilio: 10, summer2: 6, siminf: 1, other: 7, new: 32}
+  shares: {emulsion: 12, starsim: 12, epipack: 10, camdl: 10, memilio: 10, summer2: 6, eon: 2, siminf: 1, other: 7, new: 30}
   notes:
     emulsion: switching paradigm with one word on the same model; its models as agreement tests
     starsim: the agent solver and the Sim API that solver= hangs off; kernels in Numba and Rust, kept in step
-    epipack: one process list run deterministically, stochastically, and on networks
+    epipack: one process list run deterministically, stochastically, and on networks (now also agents by events)
     camdl: several backends from one text; always saying when something cannot run; dt-convergence audit
     memilio: the four axes (aggregation, stochasticity, dwell time, space); Erlang stages and IDE as the dwell-time conversions
     summer2: JAX as the path for large ODE models and for gradients
+    eon: the network approximation has to be named, since there are many; continuous-time agents on a network as a choice of how agents run
     siminf: one small vocabulary across compartmental and network forms
     other: Catalyst.jl; MIRA and SBML; the partner-change approximation of networks
-    new: solver='auto' never approximating mixing or individuals; the standard approximation with a one-line note; describe() saying what can run and why; the engine chosen from the model's size alone, so a seed always gives the same run
+    new: solver='auto' never approximating mixing or individuals; the standard approximation with a one-line note; describe() saying what can run and why; the engine chosen from the model's size alone, so a seed always gives the same run; each solver an object with only its own options (ss.solvers.ode(dwells=), abm(step=))

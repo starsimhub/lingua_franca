@@ -17,13 +17,13 @@ People have to want to write models in this language for any of this to matter. 
 
 ## One build step for every importer
 
-An importer reads another framework's model into an `ss.converters.Source`: its states, parameters, flows as rate expressions in the source's own terms, stratifications, outcomes, and what it could not translate. `ss.converters.write()` writes a source as Starsim code (a declared `ss.Disease` and its `ss.Sim`) by the same rules for every format (below), and `ss.converters.build()` runs that code to make the sim, so each framework needs one reader, and there is one path: the foreign model, then code, then the sim. Starsim never turns a sim back into code. An exporter writes a sim's compartmental form in another format, read from the built model. There are no direct framework-to-framework converters.
+An importer reads another framework's model into an `ss.converters.Source`: its states, parameters, flows as rate expressions in the source's own terms, stratifications, outcomes, and what it could not translate. `ss.converters.write()` writes a source as Starsim code (a declared `ss.Disease` and its `ss.Sim`) by the same rules for every format (below), and `ss.converters.build()` runs that code to make the sim, so each framework needs one reader, and there is one path: the foreign model, then code, then the sim. Starsim never turns a sim back into code. An exporter writes a sim's compartmental form in another format, read from the built model; each importer has an exporter beside it as its reverse (except epidemics, which is import only). So any two frameworks convert through Starsim (`starsim convert model.R --to=summer2`, below), with no direct converter between any pair.
 
 ```
-EMULSION, odin, SBML, SimInf,
-flepiMoP, summer2, Atomica, camdl,  ─▶ reader ─▶ ss.converters.Source ─▶ write() ─▶ code ─▶ run ─▶ sim ─▶ SBML, odin (ss.export_to(sim, format))
-EpiModel, epipack, epydemix,
-epymorph, MEmilio                                                          (sim.imported.code)
+EMULSION, odin, SBML, SimInf,                                                                      every format on the left
+flepiMoP, summer2, Atomica, camdl,  ─▶ reader ─▶ ss.converters.Source ─▶ write() ─▶ code ─▶ run ─▶ sim ─▶ but epidemics
+EpiModel, epipack, epydemix,                                                                       (ss.export_to(sim, format))
+epymorph, MEmilio, epidemics, JSON                                         (sim.imported.code)
 ```
 
 ## Import
@@ -46,7 +46,7 @@ An importer SHOULD:
 3. **Keep going.** Something that does not map onto a built-in piece is kept as a literal expression or a function (below), not dropped and not refused.
 4. **List what it could not translate at all**, by name (`ImportIncomplete`), in `sim.imported.incomplete`, and at the end of the code it writes. Every key of the source the importer does not read is listed, not dropped.
 
-An incomplete import is not refused. It runs without the listed parts, warning again when it is first run, and it is finished by a person or an AI assistant with the `import-model` skill: the warning ends with the instruction to give the assistant (also kept as `sim.imported.prompt`), and the skill's "Finishing an incomplete import" works through the list and checks the result with the `validate-import` skill. A part that needs a feature Starsim does not have is left listed and reported as a gap, not forced.
+An incomplete import is not refused. It runs without the listed parts, warning again when it is first run, and it is finished by a person or an AI assistant with the `convert-model` skill: the warning ends with the instruction to give the assistant (also kept as `sim.imported.prompt`), and the skill's "Finishing an incomplete import" works through the list and checks the result as its `references/validate.md` says. `starsim convert <file> --ai` starts that agent from the shell. A part that needs a feature Starsim does not have is left listed and reported as a gap, not forced.
 
 ### Classifying rates on import
 
@@ -69,7 +69,7 @@ Rules 2 and 3 are guesses about what the source meant, and the difference matter
 | Source | `format=` | What it reads |
 |---|---|---|
 | **EMULSION** | `'emulsion'` (YAML) | Each state machine as a disease, with its numbers in EMULSION's time unit; the solver follows the aggregation type (`binomial` for compartments, `abm` for individuals and hybrid models); minimum stays as `min_stay=` |
-| **odin** | `'odin'` (the R DSL) | `deriv()` and `update()` equations split into signed terms and paired into flows; `rbinom()` draws as a chain binomial; `lambda`, `if`, contact matrices, seasonality, and counts |
+| **odin** | `'odin'` (the R DSL, odin2 too) | `deriv()` and `update()` equations split into signed terms and paired into flows; `rbinom()` draws as a chain binomial; `lambda`, `if`, contact matrices, seasonality, and counts |
 | **SBML** | `'sbml'` (XML) | Species as states, reactions as transitions, classified by the rules above |
 | **SimInf** | `'siminf'` (an R script with `mparse()` or a predefined model) | The transitions, run by `gillespie`; several nodes as a stratification of places, with the scheduled events as a movement register (`ss.geo.Mobility(data=...)`); the continuous state `v` as a state that is not people |
 | **flepiMoP** | `'flepimop'` (the config YAML) | Compartment products, `proportional_to` rates, the outcomes chain as `ss.outcome`, `seir_modifiers` (every scenario kept in `sim.imported.scenarios`), and drawn parameters with their distributions as priors |
@@ -82,8 +82,9 @@ Rules 2 and 3 are guesses about what the source meant, and the difference matter
 | **epipack** | `'epipack'` (a JSON dump from `starsim/converters/epipack.py` run as a script, or the model) | The reaction processes of `EpiModel`, `SymbolicEpiModel`, and a well-mixed `StochasticEpiModel`; the run's solver and end time, if one was recorded; a network as its mean degree, which is listed as not translated |
 | **epymorph** | `'epymorph'` (a JSON dump from `starsim/converters/epymorph.py` run as a script) | The compartments and edges of a RUME; its parameters as resolved, by place and in time; its initial numbers; and its movement clauses run and averaged into commuting (`ss.geo.Mobility`); a RUME with several strata is refused |
 | **MEmilio** | `'memilio'` (a JSON dump from `starsim/converters/memilio.py` run as a script) | The ODE models (`osir`, `oseir`, `oseirdb`, `osecir`), alone, on a mobility graph (as places with commuting), or in a parameter study (its distributions as priors) |
+| **epidemics** | `'epidemics'` (an R script, read from the JSON that `dump_epidemics.R` writes by running it) | `model_default()` (an SEIR with vaccination): its contact matrix scaled as epidemics scales it, as `ss.contacts()`; its groups as a stratification; interventions on contacts or rates as modifiers by group; vaccination as a transition from S to V. Its other models are not translated |
 
-A Starsim 3 model is not imported: its modules written as code still run (with the names removed from Starsim 4 changed, as the migration guide and the `migrate-starsim3` skill say), and turning `step()` logic into declared transitions is done by hand with the `import-model` skill. LASER and the other models MEmilio has are translated by hand, with the skill's guides. Each importer is tested against its framework's examples (`tests/test_interop_*.py`) and in the switching demos (`tests/switching/` in the lingua_franca repo).
+A Starsim 3 model is not imported: its modules written as code still run (with the names removed from Starsim 4 changed, as the migration guide and the `migrate-starsim3` skill say), and turning `step()` logic into declared transitions is done by hand with the `convert-model` skill. LASER and the other models MEmilio has are translated by hand, with the skill's guides. Each importer and exporter is tested against its framework's examples (`tests/devtests/io/` in Starsim; `ss.converters.tested` gives the versions each exporter was run in) and in the switching demos (`tests/switching/` in the lingua_franca repo).
 
 ### What the importers cannot translate yet
 
@@ -98,6 +99,7 @@ sim = ss.Sim(sir, unit='day')
 
 ss.export_to(sim, 'sbml', filename='model.xml')
 ss.export_to(sim, 'odin', filename='model.R')
+ss.export_to(sim, 'summer2', filename='model_summer2.py')
 ```
 
 The code is the complete form of a model ([14-model-spec.md](14-model-spec.md)). The exporters read the built model (each disease's graph and engine), not a serialized form. Starsim's own JSON form (`'json'`) carries a declared model as written, stratifications and all, and is read back by writing its code ([14-model-spec.md](14-model-spec.md#the-json-form)); every other format carries less, and each export MUST print what was left out or changed, one line per declaration (`LossyExport`):
@@ -113,7 +115,17 @@ LossyExport: exported to SBML: 3 states, 2 transitions, as 13 species and 12 rea
 
 An export does not fail because something cannot be carried; it writes what it can and lists the rest. A model with functions in it exports its declared parts and lists the functions as not exported.
 
-Petri nets and the other frameworks' formats are not exported (`docs/admin/deferred.md`, "Won't do"). SBML and odin are written from the compartmental form of the model (what `sir.equations()` prints), with the numbers in the sim's unit (SBML's `timeUnits`): a dwell time that is not exponential is written as its Erlang stages, a stratification as one group, both listed, and a network as its mean contacts in the rate of each transmission (a `contacts` parameter). A parameter that varies in time (`ss.seasonal`, `ss.timeseries`) is written as its formula in the time. Both read back with `ss.import_from()`, except a rate that varies in time, which the importers list as not translated. `ss.export_to(sim, format)` returns the text without writing a file.
+Every importer but epidemics has an exporter beside it, as its reverse (`ss.converters.exporters`): SBML and odin; EpiModel and SimInf (R scripts); summer2, epydemix, epipack, epymorph, and MEmilio (Python scripts that build the model with the framework); camdl and EMULSION (their model files); flepiMoP (a config and the data files it names); Atomica (a framework workbook); and Starsim's JSON. Each has been run in its framework and compared with Starsim's results. Petri nets are not exported (`docs/admin/deferred.md`, "Won't do"). All but the JSON form are written from the compartmental form of the model (what `sir.equations()` prints), with the numbers in the sim's unit (SBML's `timeUnits`): a dwell time that is not exponential is written as its Erlang stages, a stratification as one group, both listed, and a network as its mean contacts in the rate of each transmission (a `contacts` parameter). A parameter that varies in time (`ss.seasonal`, `ss.timeseries`) is written as its formula in the time, where the format can carry it. Each reads back with `ss.import_from()`, except a rate that varies in time, which the importers list as not translated. MEmilio's models are fixed, so its export is an SIR or SEIR, or an error. `ss.export_to(sim, format)` returns the text without writing a file.
+
+`ss.converters.to_hub(msim)` writes the runs of a MultiSim as a forecast hub submission (by scenario, as quantiles or samples); it reads results alone, however they were made.
+
+## From the command line
+
+`starsim convert model.R` converts a model between Starsim and another framework, or between two others: the source format is told from the file (or `--from=`), `--to=` names the target (Starsim code by default), and options it does not know go to the importer (`--databook=` for Atomica). It imports, then exports, so it says what it could not carry in either direction. `starsim import` and `starsim export` are its shorthands, and `--ai` has an AI coding agent do it with the `convert-model` skill, for a framework with no importer or to finish an incomplete one.
+
+## Epiverse-TRACE
+
+Besides the epidemics importer, `ss.converters.epiverse` connects to the rest of Epiverse-TRACE's packages for outbreak analytics. In: `parameter()` turns an estimate from epiparameter (an incubation period, serial interval, delay, or offspring distribution) into a Starsim distribution, and `contacts()` reads a socialmixr contact matrix. Out: `linelist()` gives a sim's cases as a line list (for linelist, cleanepi, and cfr), `incidence()` its counts over time (for incidence2), and `chains()` and `offspring()` who infected whom (for epichains and superspreading; agents only).
 
 The diagram is a Mermaid flowchart, from `sir.diagram()`, with each arrow labeled with its transition's name and value (`recovery: 10 days`) and, for a transition with `p=`, the share that takes it. It is a string of the flowchart's text (`print()` gives it), which a notebook draws: JupyterLab and Quarto draw it from a Markdown block. There is no drawn (Matplotlib) diagram: Mermaid is drawn by GitHub, Quarto, JupyterLab, and most Markdown viewers.
 
