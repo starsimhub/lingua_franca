@@ -1,6 +1,6 @@
 # A lingua franca for epi modeling
 
-**Version:** 4.0.0rc7 | **Date:** 2026-11-28 | **Status:** [Prerelease](https://pypi.org/project/starsim/#history)
+**Version:** 4.0.0rc7 | **Date:** 2026-12-04 | **Status:** [Prerelease](https://pypi.org/project/starsim/#history)
 
 ## Introduction
 
