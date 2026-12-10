@@ -15,13 +15,13 @@ authorship:
 | **Version reviewed** | 3.6.0 (2026-08-28), re-checked against 3.7.2 (2026-10-06). Code here is updated to run on 4.0 |
 | **License** | MIT |
 | **Code** | <https://github.com/starsimhub/starsim> |
-| **Docs** | <https://starsim.org/v4>, including [Import/export](https://starsim.org/v4/user_guide/building_import.html); the comparison with other frameworks is [here](../models/comparison.qmd) |
+| **Docs** | <https://docs.starsim.org>, including [Import/export](https://docs.starsim.org/user_guide/library_import.html); the comparison with other frameworks is [here](../models/comparison.qmd) |
 | **Paper** | Methods paper in preparation; Kerr et al. (2024), SciPy talk, [10.25080/ukpu4584](https://doi.org/10.25080/ukpu4584); predecessor Covasim in *PLOS Comp Biol* [10.1371/journal.pcbi.1009149](https://doi.org/10.1371/journal.pcbi.1009149) |
 | **Ecosystem** | ~12 first-party disease models (STIsim, HPVsim, TBsim, FPsim, RSVsim, Rotasim, …) built on `ss.Module` and running in the same `ss.Sim` loop |
 
 *Conflict of interest note: this project was written by Starsim's maintainers, and it became Starsim 4. So read the limitations section first.*
 
-*This entry reviews Starsim 3, the starting point for the design, and its limitations are those of Starsim 3. Notes marked "Starsim 4" say what has since changed. How to use Starsim today is in the [docs](https://starsim.org/v4).*
+*This entry reviews Starsim 3, the starting point for the design, and its limitations are those of Starsim 3. Notes marked "Starsim 4" say what has since changed. How to use Starsim today is in the [docs](https://docs.starsim.org).*
 
 ## What it's for
 
@@ -89,7 +89,7 @@ The three `define_*` calls are the interesting part. They are **declarations wit
 
 The step methods are ordinary Python operating on arrays with one entry per agent.
 
-**Starsim 4.** The same model can now be declared as states and transitions, and then run as an ODE, chain binomial, Gillespie, or agent-based model. See [Writing models](https://starsim.org/v4/user_guide/building_writing.html):
+**Starsim 4.** The same model can now be declared as states and transitions, and then run as an ODE, chain binomial, Gillespie, or agent-based model. See [Writing models](https://docs.starsim.org/user_guide/building_writing.html):
 
 ```python
 S, I, R = ss.states('S I R')
@@ -148,7 +148,7 @@ On top of that, Starsim implements **common random numbers** at the agent level.
 
 This works well, and it also has limits: sampling without replacement, joint draws, and anything that cannot be written as a per-agent inverse CDF fall outside the common random numbers guarantee, and the code has to mark those paths.
 
-`ss.MultiSim` and `ss.parallel()` handle replicates and scenarios. In Starsim 3, `ss.Calibration` wrapped Optuna. Starsim 4 replaces it with [`sim.fit()`](https://starsim.org/v4/user_guide/calibration_fitting.html).
+`ss.MultiSim` and `ss.parallel()` handle replicates and scenarios. In Starsim 3, `ss.Calibration` wrapped Optuna. Starsim 4 replaces it with [`sim.fit()`](https://docs.starsim.org/user_guide/calibration_fitting.html).
 
 ## Populations and mixing
 
@@ -172,7 +172,7 @@ Starsim 3 had a well-developed intervention vocabulary, built as a small family 
 
 The split between product and delivery is the right one and should survive into the design. Eligibility was a Python function of the sim, which can say anything but cannot be saved as data, drawn, or checked. Anything the classes did not cover (a conditional cascade, a stock-limited campaign, an adaptive trigger) was a custom `Intervention` subclass.
 
-**Starsim 4.** These classes are replaced by `ss.vaccinate()`, `ss.screen()`, and `ss.treat()`, with products `ss.Vaccine`, `ss.Diagnostic`, and `ss.Treatment`, and eligibility as a condition (`where=ss.ppl.age < 5`). See [Interventions](https://starsim.org/v4/user_guide/interventions_interventions.html).
+**Starsim 4.** These classes are replaced by `ss.vaccinate()`, `ss.screen()`, and `ss.treat()`, with products `ss.Vaccine`, `ss.Diagnostic`, and `ss.Treatment`, and eligibility as a condition (`where=ss.ppl.age < 5`). See [Interventions](https://docs.starsim.org/user_guide/interventions_interventions.html).
 
 ## Execution order
 
@@ -203,7 +203,7 @@ sim.plot()
 
 ## Worked example
 
-A two-disease model with demographics, a connector, and an intervention, which is what Starsim was built for. This version uses the example diseases in `starsim.library`, as STIsim has not yet moved to Starsim 4. See [Connectors](https://starsim.org/v4/user_guide/interventions_connectors.html):
+A two-disease model with demographics, a connector, and an intervention, which is what Starsim was built for. This version uses the example diseases in `starsim.library`, as STIsim has not yet moved to Starsim 4. See [Connectors](https://docs.starsim.org/user_guide/interventions_connectors.html):
 
 ```python
 import starsim as ss

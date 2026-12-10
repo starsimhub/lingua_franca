@@ -7,7 +7,7 @@ authorship:
 
 # Approaches
 
-A review of the current approaches used in the epi modeling landscape, based on the [disease modeling landscape](https://starsim.org/disease_modeling_landscape). The project owes a great deal to these frameworks. This folder records what it learned from each, for the design. For how they compare with Starsim today, and when one of them is the better choice, see the Starsim docs: [Modeling landscape](https://starsim.org/v4/user_guide/library_landscape.html) and the [conversion guides](https://starsim.org/v4/user_guide/conversion/index.html).
+A review of the current approaches used in the epi modeling landscape, based on the [disease modeling landscape](https://starsim.org/disease_modeling_landscape). The project owes a great deal to these frameworks. This folder records what it learned from each, for the design. For how they compare with Starsim today, and when one of them is the better choice, see the Starsim docs: [Modeling landscape](https://docs.starsim.org/user_guide/intro_starsim.html#should-i-use-starsim) and the [conversion guides](https://docs.starsim.org/user_guide/library_import.html).
 
 ## Purpose
 

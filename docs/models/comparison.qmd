@@ -6,7 +6,7 @@ authorship:
   note: Written by AI, around the comparison table from the earlier "Coming from another framework" page. Moved from the Starsim docs' "Modeling landscape" page on Nov 11 by AI
 ---
 
-This page is for modelers who use another framework and are weighing Starsim. Each framework below has a page of its own, showing a model from that framework written both ways, how their results agree, how long each takes, and what works and what does not yet. For importing a model in general, see [Import/export](https://starsim.org/v4/user_guide/building_import.html) in the Starsim docs; for Starsim 3 code, see the [migration guide](https://starsim.org/v4/migration/v3_v4.html).
+This page is for modelers who use another framework and are weighing Starsim. Each framework below has a page of its own, showing a model from that framework written both ways, how their results agree, how long each takes, and what works and what does not yet. For importing a model in general, see [Import/export](https://docs.starsim.org/user_guide/library_import.html) in the Starsim docs; for Starsim 3 code, see the [migration guide](https://docs.starsim.org/migration/v3_v4.html).
 
 ## How Starsim compares
 
@@ -26,7 +26,7 @@ Each framework with a page here, compared on a model from its own documentation 
 | [EMULSION](emulsion/index.qmd) | Fewer in both | Faster | 2 of 5 pass | Importing the quickstart; newborns by prototype give too few animals; births between strata as compartments |
 | [LASER](laser/index.qmd) | Fewer in both | **Slower** at national scale (England and Wales); faster the first time and about the same to rerun for the hub and spoke, which passes only with a tenth of the agents | 2 of 3 pass | Speed per agent at national scale |
 | [NumPy](numpy/index.qmd) | Fewer | About the same (13 ms against 0.7 ms), under the limit | No demo | Speed for a small model run once |
-| [Starsim v3](https://starsim.org/v4/migration/v3_v4.html) | | | 4 of 4 pass | Declared diseases as agents are slower than code |
+| [Starsim v3](https://docs.starsim.org/migration/v3_v4.html) | | | 4 of 4 pass | Declared diseases as agents are slower than code |
 
 ## How these numbers were made
 

@@ -63,7 +63,7 @@ camdl ships diagnostics that "almost nothing else in the review offers": a Richa
 
 ## The specification
 
-[11-random.md](../design/11-random.md) specifies the random number streams (one per distribution, and one per module for a stochastic compartmental run, each seeded from the sim's seed and its name), common random numbers by agent slot (`ss.options.crn`), what records a run, and `sim.check_dt()`. Why a model is its code, with no separate spec, is in [14-model-spec.md](../design/14-model-spec.md). The docs show how to use these in [Random numbers](https://starsim.org/v4/user_guide/mechanics_random.html).
+[11-random.md](../design/11-random.md) specifies the random number streams (one per distribution, and one per module for a stochastic compartmental run, each seeded from the sim's seed and its name), common random numbers by agent slot (`ss.options.crn`), what records a run, and `sim.check_dt()`. Why a model is its code, with no separate spec, is in [14-model-spec.md](../design/14-model-spec.md). The docs show how to use these in [Random numbers](https://docs.starsim.org/user_guide/mechanics_random.html).
 
 ## Trade-offs
 

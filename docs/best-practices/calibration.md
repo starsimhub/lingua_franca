@@ -63,7 +63,7 @@ calib.calibrate()
 
 Most of that restates something a declared model knows. The bounds belong to the parameter. `build_sim` exists because the calibration does not know where `beta` lives. `extract_fn` names a result that already has a name. `conform='prevalent'` says prevalence is a stock rather than a flow, which the result knows. And the user has to pick a likelihood (`ss.Normal`, with a variance) before fitting anything.
 
-The same fit in Starsim 4 is the bounds on `beta`, a data file whose column is named after the result, and `sim.fit()` ([13-inference.md](../design/13-inference.md) shows the two side by side, and the docs show how in [Fitting a model](https://starsim.org/v4/user_guide/calibration_fitting.html)).
+The same fit in Starsim 4 is the bounds on `beta`, a data file whose column is named after the result, and `sim.fit()` ([13-inference.md](../design/13-inference.md) shows the two side by side, and the docs show how in [Fitting a model](https://docs.starsim.org/user_guide/calibration_fitting.html)).
 
 ### The method depends on the model
 

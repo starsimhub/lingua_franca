@@ -55,7 +55,7 @@ An ODE means exponential dwell times, and, per finding 7 of the [landscape revie
 
 ## The specification
 
-The disease declaration is in [03-states-and-transitions.md](../design/03-states-and-transitions.md), with dwell times, `stages=`, `equations()`, `R0()`, the transition table, and results that are fractions (`I.frac`, or a ratio declared on the disease, [09-results.md](../design/09-results.md)). What `solver='auto'` does, the ODE and its integrators, Erlang stages for other dwell times, and the approximations an explicit `solver='ode'` makes are in [12-backends.md](../design/12-backends.md). Homogeneous mixing by default and mixing pools are in [06-routes.md](../design/06-routes.md). The docs show how to choose and run a solver in [Solvers and backends](https://starsim.org/v4/user_guide/running_solvers.html).
+The disease declaration is in [03-states-and-transitions.md](../design/03-states-and-transitions.md), with dwell times, `stages=`, `equations()`, `R0()`, the transition table, and results that are fractions (`I.frac`, or a ratio declared on the disease, [09-results.md](../design/09-results.md)). What `solver='auto'` does, the ODE and its integrators, Erlang stages for other dwell times, and the approximations an explicit `solver='ode'` makes are in [12-backends.md](../design/12-backends.md). Homogeneous mixing by default and mixing pools are in [06-routes.md](../design/06-routes.md). The docs show how to choose and run a solver in [Solvers and backends](https://docs.starsim.org/user_guide/running_solvers.html).
 
 ## Trade-offs
 

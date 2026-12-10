@@ -33,7 +33,7 @@ Because of this, we acknowledge our indebtedness to the broader disease modeling
 
 Although the lingua franca aims to reflect a "consensus" view of disease modeling approaches, we needed a concrete basis to start from. We used Starsim as the basis for the lingua franca for two reasons. First, because we're biased (a downside of human involvement in these projects!). Second, because agent-based modeling is the most complex paradigm; all models can be expressed as agent-based models, and of course real diseases act on agents (humans and/or other animals), so in a sense agent-based models are already a disease modeling lingua franca, even though the majority of epi models are written as ODEs in practice.
 
-The draft lingua franca is currently in prerelease as Starsim v4 (so "lingua franca", "Starsim", and "v4" are all synonyms) in November 2026. You can see the [current code](https://github.com/starsimhub/starsim/tree/v4) and the draft [PR #1437](https://github.com/starsimhub/starsim/pull/1437). The prerelease version is also available on [PyPI](https://pypi.org/project/starsim/#history); you can try it out with `pip install starsim --pre`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
+The lingua franca was released as Starsim 4.0.0 in December 2026 (so "lingua franca", "Starsim", and "v4" are all synonyms). You can see the [code](https://github.com/starsimhub/starsim), and install it from [PyPI](https://pypi.org/project/starsim/) with `pip install starsim`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
 
 ## Project structure
 
@@ -58,7 +58,7 @@ To run the tests and benchmark, install this repo with `pip install -e . --group
 
 The site's source is in `docs/`, and is built with `quarto render docs`. `scripts/` holds what the pages call as they are rendered, `skills/` the skills that review v4, and `tests/reviews/` the targets they check and their reports.
 
-The [status page](docs/admin/implementation.md) tracks how much has been implemented so far (pretty much everything by ths point). This site explains how and why the design came about; to use Starsim v4, see its [documentation](https://starsim.org/v4/).
+The [status page](docs/admin/implementation.md) tracks how much has been implemented so far (pretty much everything by ths point). This site explains how and why the design came about; to use Starsim v4, see its [documentation](https://docs.starsim.org/).
 
 ## The design record
 

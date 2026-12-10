@@ -94,7 +94,7 @@ The reasons for an ordered loop over queued updates:
 
 ## The specification
 
-[07-effects.md](../design/07-effects.md) specifies `ss.modify` (targets, how modifiers combine, base and effective values, `sim.what_modifies()`), conditions, and plain code in `step()`. The order of calls in a step, competing hazards, and deferred removals are in [10-execution.md](../design/10-execution.md), deliveries triggered by another module's events in [08-interventions.md](../design/08-interventions.md), and the module class in [01-objects.md](../design/01-objects.md). The docs show how to write these in [Connectors](https://starsim.org/v4/user_guide/interventions_connectors.html).
+[07-effects.md](../design/07-effects.md) specifies `ss.modify` (targets, how modifiers combine, base and effective values, `sim.what_modifies()`), conditions, and plain code in `step()`. The order of calls in a step, competing hazards, and deferred removals are in [10-execution.md](../design/10-execution.md), deliveries triggered by another module's events in [08-interventions.md](../design/08-interventions.md), and the module class in [01-objects.md](../design/01-objects.md). The docs show how to write these in [Connectors](https://docs.starsim.org/user_guide/interventions_connectors.html).
 
 ## Trade-offs
 

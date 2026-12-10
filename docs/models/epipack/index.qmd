@@ -81,7 +81,7 @@ Three things to check after importing:
 
 Models set by their ODEs or matrices (`SymbolicODEModel`, `MatrixEpiModel`) have no processes to read, and are refused.
 
-See [Import/export](https://starsim.org/v4/user_guide/building_import.html) for importing in general: checking an import, keeping it as code, and finishing one that is incomplete.
+See [Import/export](https://docs.starsim.org/user_guide/library_import.html) for importing in general: checking an import, keeping it as code, and finishing one that is incomplete.
 
 ## Further reading
 

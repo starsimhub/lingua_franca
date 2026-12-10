@@ -92,7 +92,7 @@ The parameters and initial numbers are read after epymorph resolves them, so val
 
 A RUME with several strata (a `MultiStrataRUME`) is refused: each stratum divides by its own people, and exposure of that kind does not move between places here, so in a test it did not spread between places at all. The same applies to one edge whose rate divides by only some of the people, which is listed; check it if the model has movement.
 
-See [Import/export](https://starsim.org/v4/user_guide/building_import.html) for importing in general: checking an import, keeping it as code, and finishing one that is incomplete.
+See [Import/export](https://docs.starsim.org/user_guide/library_import.html) for importing in general: checking an import, keeping it as code, and finishing one that is incomplete.
 
 ## Further reading
 

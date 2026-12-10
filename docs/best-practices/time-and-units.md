@@ -52,7 +52,7 @@ camdl's `error[E300]: transition 'infection' rate has wrong dimension` with `rat
 
 ## The specification
 
-[02-types.md](../design/02-types.md) specifies the time types (`ss.Duration`, `ss.per`, `ss.prob`, `ss.freq`, with `ss.days` to `ss.years`, `ss.perday` to `ss.peryear`, `ss.prob(0.1, 'day')`, `ss.freqperday` to `ss.freqperyear`, `ss.day` to `ss.year`, and `ss.date`), arithmetic between them (meaningless arithmetic and wrong dimensions raise a `TypeError` naming the two types), bare numbers and where the unit comes from, and time in a sim. Per-module timesteps and the ordered loop are in [10-execution.md](../design/10-execution.md). The docs show how to use these in [Time](https://starsim.org/v4/user_guide/building_time.html).
+[02-types.md](../design/02-types.md) specifies the time types (`ss.Duration`, `ss.per`, `ss.prob`, `ss.freq`, with `ss.days` to `ss.years`, `ss.perday` to `ss.peryear`, `ss.prob(0.1, 'day')`, `ss.freqperday` to `ss.freqperyear`, `ss.day` to `ss.year`, and `ss.date`), arithmetic between them (meaningless arithmetic and wrong dimensions raise a `TypeError` naming the two types), bare numbers and where the unit comes from, and time in a sim. Per-module timesteps and the ordered loop are in [10-execution.md](../design/10-execution.md). The docs show how to use these in [Time](https://docs.starsim.org/user_guide/building_time.html).
 
 ## Trade-offs
 

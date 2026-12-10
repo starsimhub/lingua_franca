@@ -61,7 +61,7 @@ summer2 has `Multiply` and `Overwrite`. Its own implications section asks "consi
 
 ## The specification
 
-[05-dimensions.md](../design/05-dimensions.md) specifies `stratify` on a model or on the sim (in place by default, `inplace=False` for a copy), its dimensions and their options (`ss.levels()`, with `states=`, `who=`, `kind=`, `mobility=`, and `fractions=`), the kinds of dimension, `ss.transfer`, strains carried together (`ss.Strains`, with `ss.immunity`), the agent-based and compartmental readings of one declaration, and reading stratified results (`select()`, `by()`). Values by stratum are `ss.by` ([04-parameters.md](../design/04-parameters.md)), and places and mobility are in [06-routes.md](../design/06-routes.md). The docs show how to use these in [Stratification](https://starsim.org/v4/user_guide/building_stratification.html).
+[05-dimensions.md](../design/05-dimensions.md) specifies `stratify` on a model or on the sim (in place by default, `inplace=False` for a copy), its dimensions and their options (`ss.levels()`, with `states=`, `who=`, `kind=`, `mobility=`, and `fractions=`), the kinds of dimension, `ss.transfer`, strains carried together (`ss.Strains`, with `ss.immunity`), the agent-based and compartmental readings of one declaration, and reading stratified results (`select()`, `by()`). Values by stratum are `ss.by` ([04-parameters.md](../design/04-parameters.md)), and places and mobility are in [06-routes.md](../design/06-routes.md). The docs show how to use these in [Stratification](https://docs.starsim.org/user_guide/building_stratification.html).
 
 ## Trade-offs
 

@@ -82,9 +82,9 @@ def notifications():
 
 def jax_logdensity(sim, x):
     """ The log-density that NUTS samples in JAX, and the one from a run of the sim, at the same values """
-    fitted, set_pars, _, _ = ss.gradients.entries(sim) # The fitted parameters, and a function that restarts the sim with values of them
-    density = ss.gradients.Density(sim, fitted, x, set_pars, likelihood=lik)
-    jax = ss.gradients.jax()
+    fitted, set_pars, _, _ = ss.internals.gradients.entries(sim) # The fitted parameters, and a function that restarts the sim with values of them
+    density = ss.internals.gradients.Density(sim, fitted, x, set_pars, likelihood=lik)
+    jax = ss.internals.gradients.jax()
     with jax.enable_x64(True):
         in_jax = float(density(jax.numpy.asarray(x)))
     set_pars(x)

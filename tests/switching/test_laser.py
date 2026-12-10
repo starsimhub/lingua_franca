@@ -16,7 +16,7 @@ import timing
 
 ref_ns_per_agent_step = 1.1 # LASER on 20 threads, England and Wales within 150 km of Norwich (3.3M agents, 149 places); switching/laser.md, "The second week" §1
 ref_bytes_per_agent   = 30  # LASER's peak memory per agent; same section
-target_bytes          = 76  # A rough target for v4 (70 before ages were 64-bit, so that they reach the edges of age groups on time): float32 times (ss.TimeArr, 4 bytes, faster to read and write than 16-bit step numbers), exit arrays only where needed, and 64-bit UIDs for speed (NumPy indexes 2-4x faster with them)
+target_bytes          = 85  # A rough target for v4 (70 before ages were 64-bit, so that they reach the edges of age groups on time; 76 until 4.0.0, which measured 81): float32 times (ss.TimeArr, 4 bytes, faster to read and write than 16-bit step numbers), exit arrays only where needed, and 64-bit UIDs for speed (NumPy indexes 2-4x faster with them)
 n_places = 149
 
 

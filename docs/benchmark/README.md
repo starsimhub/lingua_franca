@@ -28,10 +28,10 @@ Each full run saves how long the suite, each stage, and each model took to `timi
 
 ## Running it
 
-1. **Install Starsim v4 with its Rust kernels.** You need Python, [Rust](https://rustup.rs), and a clone of the [`v4` branch](https://github.com/starsimhub/starsim/tree/v4):
+1. **Install Starsim v4 with its Rust kernels.** You need Python, [Rust](https://rustup.rs), and a clone of [Starsim](https://github.com/starsimhub/starsim):
 
     ```bash
-    git clone -b v4 https://github.com/starsimhub/starsim
+    git clone https://github.com/starsimhub/starsim
     pip install -e starsim
     (cd starsim/starsim/solvers/rust && ./build)
     ```

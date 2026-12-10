@@ -107,7 +107,7 @@ If testing is not in the model ("about half of infections are reported, five day
 
 ## The specification
 
-[09-results.md](../design/09-results.md) specifies the automatic results (a count named after each state, and a flow named after each transition, with its running total as `.cum`), results declared as arithmetic on states, stratified results as one result with dimensions (`select()`, `by()`), `ss.outcome`, data attached by name (`ss.simdata`, with `aliases=` and `ignore_extra=`), results of many runs, and the infection log. Fitting to the data, the default goodness of fit, and likelihoods on outcomes are in [13-inference.md](../design/13-inference.md). The docs show how to use these in [Results](https://starsim.org/v4/user_guide/building_results.html) and [Outcomes](https://starsim.org/v4/user_guide/building_outcomes.html).
+[09-results.md](../design/09-results.md) specifies the automatic results (a count named after each state, and a flow named after each transition, with its running total as `.cum`), results declared as arithmetic on states, stratified results as one result with dimensions (`select()`, `by()`), `ss.outcome`, data attached by name (`ss.simdata`, with `aliases=` and `ignore_extra=`), results of many runs, and the infection log. Fitting to the data, the default goodness of fit, and likelihoods on outcomes are in [13-inference.md](../design/13-inference.md). The docs show how to use these in [Results](https://docs.starsim.org/user_guide/building_results.html) and [Outcomes](https://docs.starsim.org/user_guide/building_outcomes.html).
 
 ## Trade-offs
 

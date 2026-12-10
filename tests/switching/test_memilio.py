@@ -130,7 +130,7 @@ def test_memilio_projection():
     p05, p50, p95 = isy.quantiles([0.05, 0.5, 0.95]).max(1)
     assert q.shape[0] == 5 and p05 < p50 < p95, 'The runs should differ, since each draws its own beta'
     peaks = np.asarray(isy.values).max(axis=1)
-    order = np.argsort(msim.run_pars.scale.values)
+    order = np.argsort(msim.runs.scale.values)
     assert np.all(np.diff(peaks[order]) > 0), 'Each run should have the scale it drew: the peak rises with it'
     # MEmilio's study (median peak 9,763) draws every parameter, not only beta, so its median is not this one's: the peak is
     # steeply convex in the scale (3,164 at 0.75, 11,568 at 1, 49,583 at 1.25), so ten draws give a median of 6,000 to 21,000; MEmilio's own ten-run median varies from 9,763 to 16,459 between repeats (W12)

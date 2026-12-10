@@ -62,7 +62,7 @@ A distribution in a parameter slot means one of two things, and the slot says wh
 
 ## The specification
 
-[04-parameters.md](../design/04-parameters.md) specifies `ss.par` (with `bounds=`, `prior=`, `source=`, and `doc=`), the forms a value can take (a number, a typed quantity, a distribution, `ss.timeseries`, `ss.seasonal`, `ss.by`, or a function), values kept outside the model (`ss.Sim(pars=values)`, with `values` read from a file), and named data (`ss.people`, `ss.contacts`, `ss.geo.geography`, from `starsim_data`). The distributions and the units of bare numbers are in [02-types.md](../design/02-types.md), and fitting with bounds and priors in [13-inference.md](../design/13-inference.md). The docs show how to use these in [Parameters](https://starsim.org/v4/user_guide/building_parameters.html) and [Distributions](https://starsim.org/v4/user_guide/mechanics_distributions.html).
+[04-parameters.md](../design/04-parameters.md) specifies `ss.par` (with `bounds=`, `prior=`, `source=`, and `doc=`), the forms a value can take (a number, a typed quantity, a distribution, `ss.timeseries`, `ss.seasonal`, `ss.by`, or a function), values kept outside the model (`ss.Sim(pars=values)`, with `values` read from a file), and named data (`ss.people`, `ss.contacts`, `ss.geo.geography`, from `starsim_data`). The distributions and the units of bare numbers are in [02-types.md](../design/02-types.md), and fitting with bounds and priors in [13-inference.md](../design/13-inference.md). The docs show how to use these in [Parameters](https://docs.starsim.org/user_guide/building_parameters.html) and [Distributions](https://docs.starsim.org/user_guide/mechanics_distributions.html).
 
 ## Trade-offs
 
