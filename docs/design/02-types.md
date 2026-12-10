@@ -105,7 +105,7 @@ A bare number after `@` is a rate, never a duration, because "at" reads as "at r
 
 A slot that can be filled in more than one way (`ss.Transition` takes `dur=` or `rate=`) is decided by which keyword was used, never by the value. The slots and their types are listed in [17-vocabulary.md](17-vocabulary.md).
 
-A typed value (`ss.perday(0.05)`) keeps its own unit and is converted to the sim's. A bare number takes the sim's unit. A rate or duration of zero needs no unit (`beta=0`) wherever a typed value is expected.
+A typed value (`ss.perday(0.05)`) keeps its own unit and is converted to the sim's. A bare number is in the unit given with `unit=`; without it, in the unit of the typed value it stands in for (the parameter's default, or a typed value given with `pars=`; a crude rate of births, deaths or migration of everyone is per year), else in the sim's unit. A rate or duration of zero needs no unit (`beta=0`) wherever a typed value is expected.
 
 ### The sim's unit
 
@@ -114,7 +114,7 @@ A typed value (`ss.perday(0.05)`) keeps its own unit and is converted to the sim
 | | What is given | The sim's unit |
 |---|---|---|
 | 1 | `unit='day'` | what it says |
-| 2 | typed values in the model's diseases, declared or written as code (`dur=ss.days(10)`, or a disease's typed `dt`) | their unit; if they differ, the finest, with a warning when nothing gives the step; if they differ and the model has bare numbers, the unit of the diseases that have them, when those agree (a disease's bare `beta` is in the days of its own durations, beside births per year), else an error asking for `unit=` (which unit the bare numbers are in cannot be guessed). Births and deaths of the whole population (`demographics=`, held by a disease) count only when the disease has no other typed values |
+| 2 | typed values in the model's diseases, declared or written as code (`dur=ss.days(10)`, or a disease's typed `dt`) | their unit; if they differ, the finest, with a warning when nothing gives the step; if they differ and the model has bare numbers of its own (not in place of a typed value), an error asking for `unit=` (which unit the bare numbers are in cannot be guessed); the same error if the model has such bare numbers and the run is written in another unit (a typed `start`, `stop` or `dur`, dates, or calendar years), in either direction. Births and deaths of the whole population (`demographics=`, held by a disease) count only when the disease has no other typed values |
 | 3 | `start=` or `stop=` as a date, such as `start='2020-01-01'` | days |
 | 4 | a typed `dt` or a typed `start` or `stop`, such as `dt=ss.weeks(1)` | its unit |
 | 5 | `start=` or `stop=` as a year, such as `start=2020, stop=2030` | years |
@@ -125,7 +125,7 @@ The model's unit is a property of the model, so its own typed values come before
 
 A function that gives a rate or a duration (`rate=fn`, `dur=fn`) and returns a bare number, in a model whose unit comes from its typed values (rule 2), raises a `TypeError` when the sim runs, saying to return a typed value or give `unit=`: which unit the function meant cannot be guessed, and reading it in the inferred unit gave silent wrong answers when a typed value elsewhere was in weeks (ST33, decided 2026-10-22). Zero is accepted, and with `unit=` given (or no typed values) a bare number is in the sim's unit, as elsewhere.
 
-The rule is the same whether a disease is declared or written as code. The other modules' typed values are their own defaults or settings, which say nothing of the unit of the model's bare numbers, so they count only when nothing else gives a unit. A bare number given for a parameter of a module written as code keeps the unit of its default, as in Starsim 3, with a warning when that differs from the sim's; the networks' `dur=` is in the sim's unit (`ss.RandomNet(dur=5)`, `ss.SexualNet(dur=5)`).
+The rule is the same whether a disease is declared or written as code. The other modules' typed values are their own defaults or settings, which say nothing of the unit of the model's bare numbers, so they count only when nothing else gives a unit. A bare number given for a parameter with a typed default keeps the unit of its default, declared or written as code (`ss.SIR(beta=0.1)` is per day, `ssl.AgentSIR(beta=0.1)` per year), unless `unit=` is given, when it is in that unit; the same for a value given by name (`ss.Sim(pars=)`, `sim.new()`, `ss.parallel(pars=)`, a fit). With `unit='day'`, a bare crude birth or death rate is per day: above 1 per person per year, `ss.birth()` and `ss.death()` warn, and `ss.Births` and `ss.Deaths` raise.
 
 Whenever the unit comes from rules 2 to 6 it is a guess about what the bare numbers meant, so the sim says where it came from, at `init()` and in `describe()`:
 

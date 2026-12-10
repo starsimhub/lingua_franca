@@ -125,7 +125,7 @@ Every importer but epidemics has an exporter beside it, as its reverse (`ss.conv
 
 ## Epiverse-TRACE
 
-Besides the epidemics importer, `ss.converters.epiverse` connects to the rest of Epiverse-TRACE's packages for outbreak analytics. In: `parameter()` turns an estimate from epiparameter (an incubation period, serial interval, delay, or offspring distribution) into a Starsim distribution, and `contacts()` reads a socialmixr contact matrix. Out: `linelist()` gives a sim's cases as a line list (for linelist, cleanepi, and cfr), `incidence()` its counts over time (for incidence2), and `chains()` and `offspring()` who infected whom (for epichains and superspreading; agents only).
+Besides the epidemics importer, `ss.converters.r_epi` connects to R packages for outbreak analytics (most from Epiverse-TRACE; socialmixr from epiforecasts, incidence2 from RECON). In: `parameter()` turns an estimate from epiparameter (an incubation period, serial interval, delay, or offspring distribution) into a Starsim distribution, and `contacts()` reads a socialmixr contact matrix. Out: `linelist()` gives a sim's cases as a line list (for linelist, cleanepi, and cfr), `incidence()` its counts over time (for incidence2), and `chains()` and `offspring()` who infected whom (for epichains and superspreading; agents only).
 
 The diagram is a Mermaid flowchart, from `sir.diagram()`, with each arrow labeled with its transition's name and value (`recovery: 10 days`) and, for a transition with `p=`, the share that takes it. It is a string of the flowchart's text (`print()` gives it), which a notebook draws: JupyterLab and Quarto draw it from a Markdown block. There is no drawn (Matplotlib) diagram: Mermaid is drawn by GitHub, Quarto, JupyterLab, and most Markdown viewers.
 

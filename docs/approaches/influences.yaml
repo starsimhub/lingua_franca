@@ -179,7 +179,7 @@ Calibration and inference:
     odin: the likelihood beside its quantity; particle MCMC; wrapping inference engines rather than bundling them
     summer2: exact gradients through the ODE with JAX
     epydemix: ABC-SMC for stochastic compartmental models
-    metacast: Latin hypercube sampling and PRCC as sim.sensitivity()
+    metacast: Latin hypercube sampling and PRCC as sim.sensitivity_analysis()
     siminf: ABC and particle methods for stochastic models
     epiworld: likelihood-free fitting of agent-based models
     epymorph: particle-filter fitting
@@ -196,7 +196,7 @@ Model as code and interop:
     epipack: spontaneous versus contact-mediated kinds, which sort a rate on import
     atomica: named combinations of states, kept by name in the code an import writes
     siminf: variables that are not people
-    epidemics: working with the packages around it (epiparameter delays, socialmixr contacts, incidence data), which ss.converters.epiverse reads and writes
+    epidemics: working with the packages around it (epiparameter delays, socialmixr contacts, incidence data), which ss.converters.r_epi reads and writes
     other: SBML (an import and export format, and why every export must list what it lost); MIRA (import through one meta-model); Epiverse-TRACE packages (epiparameter, socialmixr, incidence2, epichains); the Hubverse submission format (to_hub)
     new: one reader per framework, then one path through generated code that is the user's to keep; an exporter for every imported format, so any two frameworks convert through Starsim (starsim convert); a JSON form written in the words of the code, read by writing that code and checked by round trip; rules for sorting a general rate into a transition; an incomplete import that runs, lists what is missing, and hands it to an AI assistant; per-declaration lossy-export warnings; the translation test
 
@@ -234,7 +234,7 @@ Agent-based:
     epiworld: multiplicative, non-overwriting modifiers
     emod: Individual Properties as the agent form of a dimension
     siminf: counts kept alongside individuals
-    eon: agents on a network taken event by event in continuous time (abm(step='events')), as fast_SIR does
+    eon: agents on a network taken event by event in continuous time (abm(stepping='events')), as fast_SIR does
     epipack: event-by-event runs on a network, with thinning for contacts whose state changed; its network models as the agreement test for events
     epihiper: set algebra over agents
     other: Mesa AgentSet
@@ -252,4 +252,4 @@ Solver choice and paradigm conversion:
     eon: the network approximation has to be named, since there are many; continuous-time agents on a network as a choice of how agents run
     siminf: one small vocabulary across compartmental and network forms
     other: Catalyst.jl; MIRA and SBML; the partner-change approximation of networks
-    new: solver='auto' never approximating mixing or individuals; the standard approximation with a one-line note; describe() saying what can run and why; the engine chosen from the model's size alone, so a seed always gives the same run; each solver an object with only its own options (ss.solvers.ode(dwells=), abm(step=))
+    new: solver='auto' never approximating mixing or individuals; the standard approximation with a one-line note; describe() saying what can run and why; the engine chosen from the model's size alone, so a seed always gives the same run; each solver an object with only its own options (ss.solvers.ode(dwells=), abm(stepping=))

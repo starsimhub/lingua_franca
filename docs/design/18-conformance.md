@@ -162,7 +162,7 @@ Each error, warning, and note SHOULD have a minimal example that triggers it, wi
 - For an ODE run, the gradient of the results with respect to each parameter, from automatic differentiation, agrees with a finite-difference gradient (`test_gradients.py::test_gradient`).
 - `fit.sim` is a run sim with the fitted values, and the original sim is unchanged.
 - `ss.fitting.compare_models` compares models by their prediction of held-out data, with one measure for all (`test_transitions.py::test_likelihood`).
-- Staged fitting and `sim.sensitivity()` run (`test_contracts_inference.py::test_staged_and_sensitivity`).
+- Staged fitting and `sim.sensitivity_analysis()` run (`test_contracts_inference.py::test_staged_and_sensitivity`).
 
 ### 13. North star
 

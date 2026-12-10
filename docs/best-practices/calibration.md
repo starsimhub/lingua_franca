@@ -91,7 +91,7 @@ By contrast, [summer2](../approaches/summer2.md), [epipack](../approaches/epipac
 
 ## The specification
 
-[13-inference.md](../design/13-inference.md) specifies all of this: `sim.fit()` and its arguments, data attached by name, goodness of fit and likelihoods, how the method is chosen, gradients, staged fitting, what the fit reports, `sim.sensitivity()`, and `ss.fitting.compare_models()`. Parameters with bounds and priors are in [04-parameters.md](../design/04-parameters.md), and results and outcomes in [09-results.md](../design/09-results.md).
+[13-inference.md](../design/13-inference.md) specifies all of this: `sim.fit()` and its arguments, data attached by name, goodness of fit and likelihoods, how the method is chosen, gradients, staged fitting, what the fit reports, `sim.sensitivity_analysis()`, and `ss.fitting.compare_models()`. Parameters with bounds and priors are in [04-parameters.md](../design/04-parameters.md), and results and outcomes in [09-results.md](../design/09-results.md).
 
 ## Trade-offs
 

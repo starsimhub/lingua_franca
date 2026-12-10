@@ -445,7 +445,7 @@ The work from [the review's plan](../review_oct17/implementation.md), by phase. 
 
 ### Phase 7, started early: inference
 
-- [x] ABC-SMC (`method='abc-smc'`, `ss.calibration.abc_smc()`), staged fitting (`method=` a list, `W1303`), `sim.sensitivity()` (Latin hypercube and partial rank correlations), `ss.binom()` and `ss.bernoulli()` as likelihoods, `ss.parallel(sim, priors=True)` (`ss.calibration.prior_draws()`), `fit.project()`, `msim.to_df(quantiles=)`, `msim.to_hub()`, and the spread of Optuna's best trials (Cliff's note in `13`). The flepiMoP importer gives a drawn parameter its distribution as its prior. IF2 is deferred until N27.
+- [x] ABC-SMC (`method='abc-smc'`, `ss.calibration.abc_smc()`), staged fitting (`method=` a list, `W1303`), `sim.sensitivity_analysis()` (Latin hypercube and partial rank correlations), `ss.binom()` and `ss.bernoulli()` as likelihoods, `ss.parallel(sim, priors=True)` (`ss.calibration.prior_draws()`), `fit.project()`, `msim.to_df(quantiles=)`, `msim.to_hub()`, and the spread of Optuna's best trials (Cliff's note in `13`). The flepiMoP importer gives a drawn parameter its distribution as its prior. IF2 is deferred until N27.
 
 ### Phase 5: one system (first round)
 
