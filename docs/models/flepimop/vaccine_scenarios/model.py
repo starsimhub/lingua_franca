@@ -22,9 +22,9 @@ onset       = E >> I @ 1/4
 recovery    = I >> R @ gamma
 vaccination = S >> V @ nu_pess + nu_opt
 waning      = V >> S @ omega_pess + omega_opt
-cases       = ss.outcome(p_case*onset, delay=ss.days(5))
-hosp        = ss.outcome(0.05*onset, delay=ss.days(7), dur=ss.constant(10, unit='days'))
-deaths      = ss.outcome(0.2*hosp, delay=ss.days(14))
+cases       = ss.outcome(p_case*onset, delay=ss.constant(5, unit='days'))
+hosp        = ss.outcome(0.05*onset, delay=ss.constant(7, unit='days'), dur=ss.constant(10, unit='days'))
+deaths      = ss.outcome(0.2*hosp, delay=ss.constant(14, unit='days'))
 transitions = [infection, onset, recovery, vaccination, waning]
 seir = ss.Disease(*transitions, cases, hosp, deaths, init_n=dict(E=ss.by(patch=[5, 0])))
 away = [[0.5*share for share in row] for row in commute] # Travelers are away for half the day

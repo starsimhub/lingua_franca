@@ -123,7 +123,7 @@ def test_study(tmp_path):
 
     # Drawn from the priors, as MEmilio's study draws them
     msim = ss.parallel(sim, n_runs=10, priors=True)
-    run_pars = msim.run_pars
+    run_pars = msim.runs
     assert run_pars['damping'].between(0.2, 0.6).all() and run_pars['TimeExposed'].between(2.5, 4.0).all()
     assert run_pars['TransmissionProbabilityOnContact_draw[1]'].nunique() == 10, 'Each run should draw its own value for each age group'
     return msim
