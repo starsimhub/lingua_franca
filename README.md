@@ -64,7 +64,7 @@ The [status page](docs/admin/implementation.md) tracks how much has been impleme
 
 This repo contains the design record of Starsim v4. Key files include:
 
-1. [Constitution](docs/admin/constitution.md): the most important principles of v4.
+1. [Constitution](https://docs.starsim.org/contributing/constitution.html): the most important principles of v4 (in the Starsim docs).
 2. [Targets](tests/reviews/targets.md): what v4 aspires to achieve.
 3. [Design](docs/design/): the detailed design.
 4. [Deferred](docs/admin/deferred.md): what we won't do immediately.
