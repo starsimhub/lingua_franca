@@ -1,11 +1,17 @@
 """
-Draw what the lingua franca owes to each framework, from `influences.yaml`. The page
-that shows it (docs/approaches/influences.qmd) calls these functions as it is rendered:
+Work out and draw what Starsim v4 shares with each framework, from `influences.yaml`. The
+page that shows it (docs/approaches/influences.qmd) calls these functions as it is rendered:
 
-    overall()    One bar per framework: its share of the whole design, averaged over the areas
+    overall()    One bar per framework: its share of the whole
+    similarity() One bar per framework: how similar v4 is to it, before any credit is shared
+    paradigms()  The shares of the items for agents, for compartments, and for both
     heatmap()    One row per area and one column per framework, shaded by share
+    items()      Every item, with how much of it is new and the frameworks closest to it
 
-To see what either one writes:
+`influences.yaml` has how similar each item of v4 is to each framework's version of it (0-100).
+`credit()` turns these into shares. Every item counts the same.
+
+To see what they write:
 
     python scripts/influences.py
 """
@@ -17,26 +23,69 @@ names = dict( # How each framework's name is written, and its review in this fol
     atomica='Atomica', camdl='camdl', emod='EMOD', emulsion='EMULSION', eon='EoN', epidemics='epidemics',
     epihiper='EpiHiper', epimodel='EpiModel', epipack='epipack', epiworld='epiworld', epydemix='Epydemix',
     epymorph='epymorph', flepimop='flepiMoP', individual='individual', laser='LASER', memilio='MEmilio',
-    metacast='MetaCast', odin='odin', pandemic_simulator='Pandemic Simulator', siminf='SimInf', starsim='Starsim', summer2='summer2', tlo='Thanzi la Onse', vivarium='Vivarium',
+    metacast='MetaCast', odin='odin', pandemic_simulator='Pandemic Simulator', siminf='SimInf', starsim='Starsim 3', summer2='summer2', tlo='Thanzi la Onse', vivarium='Vivarium',
+)
+unreviewed = dict( # Frameworks without a review here, which are added up as "Other"
+    catalyst='Catalyst', epidemik='epidemik', epiestim='EpiEstim', epiilm='EpiILM', epinow2='EpiNow2', ergm='ergm', gleam='GLEAM', hubverse='hubverse',
+    hybridmodels='hybridModels', kendrick='Kendrick', mesa='Mesa', mira='MIRA', ndlib='NDlib', nosoi='nosoi', openabm='OpenABM', openmalaria='OpenMalaria',
+    optima='Optima', petab='PEtab', pomp='pomp', pyabc='pyABC', pyross='PyRoss', repasthpc='Repast HPC', sbml='SBML', simpactcyan='SimpactCyan', stan='Stan', stdsim='STDSIM', 
+    synthpops='SynthPops', vahana='Vahana',
 )
 extras = dict(other='Other', new='New') # Not frameworks with a review: shown last, in gray
 
 
+def credit(like, covered):
+    """
+    Share one item between the frameworks that have it, given its similarity to each, and how much
+    of it they all have between them (`covered`, with Starsim 3 included), from 0 to 100.
+
+    Starsim 3 is what v4 was built from, so it gets its similarity in full. The others share the rest
+    of what is covered, in proportion to their similarity, and what is not covered is new.
+    """
+    base = like.get('starsim', 0)
+    others = {key: val for key, val in like.items() if key != 'starsim'}
+    if not others: # Nobody to credit for anything else
+        covered = base
+    shares = {key: (covered - base)*val/sum(others.values()) for key, val in others.items()}
+    return shares | dict(starsim=base, new=100 - covered)
+
+
 def load():
-    """ The areas, with each one's shares scaled to add to 100 """
-    areas = sc.loadyaml(root / 'influences.yaml')
-    for area in areas.values():
-        total = sum(area['shares'].values())
-        area['shares'] = {key: 100*val/total for key, val in area['shares'].items()}
+    """ The areas, each with its items and shares (the mean over its items), with frameworks without a review added up as "other" """
+    areas = {}
+    for name, items in sc.loadyaml(root / 'influences.yaml').items():
+        shares = {}
+        for item in items.values():
+            item['shares'] = credit(item['like'], item['covered'])
+            for key, val in item['shares'].items():
+                key = key if key in names or key == 'new' else 'other'
+                shares[key] = shares.get(key, 0) + val/len(items)
+        areas[name] = dict(items=items, shares=shares)
     return areas
 
 
 def totals(areas):
-    """ Each framework's share of the whole design, with every area weighted equally, largest first and the extras last """
+    """ Each framework's share of the whole, largest first and the extras last """
     keys = {key for area in areas.values() for key in area['shares']}
-    share = {key: sum(area['shares'].get(key, 0) for area in areas.values())/len(areas) for key in keys}
+    n_items = sum(len(area['items']) for area in areas.values())
+    share = {key: sum(area['shares'].get(key, 0)*len(area['items']) for area in areas.values())/n_items for key in keys}
     order = sorted([key for key in keys if key not in extras], key=lambda key: -share[key]) + [key for key in extras if key in keys]
     return {key: share[key] for key in order}
+
+
+def similarity(n=12):
+    """ A bar chart of how similar v4 is to each of the closest frameworks, before any credit is shared """
+    items = [item for area in load().values() for item in area['items'].values()]
+    like = {}
+    for item in items:
+        for key, val in item['like'].items():
+            like[key] = like.get(key, 0) + val/len(items)
+    out = ['```{=html}', '<div class="influence-bars">']
+    for key in sorted(like, key=lambda key: -like[key])[:n]:
+        name = label(key) if key in names else unreviewed.get(key, key)
+        out += [f'<div class="name">{name}</div>', f'<div class="track"><div class="bar" style="width:{like[key]:.1f}%"></div><span>{like[key]:.0f}</span></div>']
+    out += ['</div>', '```']
+    return '\n'.join(out)
 
 
 def label(key, link=True, folder=''):
@@ -62,6 +111,17 @@ def overall():
     return '\n'.join(out)
 
 
+def why(key, area):
+    """ The items behind a framework's share of an area, largest first, for the hover text """
+    parts = {}
+    for name, item in area['items'].items():
+        for source, val in item['shares'].items():
+            if source == key or (key == 'other' and source not in names and source != 'new'):
+                parts[name if key != 'other' else f'{unreviewed.get(source, source)}, {name}'] = val
+    best = sorted([name for name in parts if parts[name]], key=lambda name: -parts[name])[:4]
+    return 'Most from: ' + '; '.join(best)
+
+
 def cell(key, val, top, tip):
     """ One cell of the heatmap: shaded by the share, with what was taken on hover """
     if not val:
@@ -82,16 +142,44 @@ def heatmap(folder=''):
     out += [f'<th><div>{label(key, folder=folder)}</div></th>' for key in keys]
     out += ['</tr></thead><tbody>']
     for name, area in areas.items():
-        out += [f'<tr><th>{html.escape(name)}</th>']
+        out += [f'<tr><th title="{len(area["items"])} items">{html.escape(name)}</th>']
         for key in keys:
             val = area['shares'].get(key, 0)
-            out += [cell(key, val, top, f'{label(key, link=False)}, {name}: {val:.0f}%. ' + area['notes'].get(key, ''))]
+            out += [cell(key, val, top, f'{label(key, link=False)}, {name}: {val:.0f}%. ' + why(key, area))]
         out += ['</tr>']
     out += ['<tr class="overall"><th>Overall</th>'] # Shaded on the same scale as the areas, so it is paler
-    out += [cell(key, share[key], top, f'{label(key, link=False)}: {share[key]:.1f}% of the whole design, with each area counted equally') for key in keys]
+    out += [cell(key, share[key], top, f'{label(key, link=False)}: {share[key]:.1f}% of the whole design, ') for key in keys]
     out += ['</tr></tbody></table></div>', '```']
     return '\n'.join(out)
 
+
+def paradigms():
+    """ A table of the largest shares among the items for agents, for compartments, and for both """
+    items = [item for area in load().values() for item in area['items'].values()]
+    out = ['| Items for | Number | Starsim 3 | Other frameworks | New |', '|---|---:|---:|---:|---:|']
+    for kind in ['agents', 'compartments', 'both']:
+        these = [item['shares'] for item in items if item['paradigm'] == kind]
+        starsim, new = [sum(shares.get(key, 0) for shares in these)/len(these) for key in ['starsim', 'new']]
+        out += [f'| {kind.capitalize()} | {len(these)} | {starsim:.0f}% | {100 - starsim - new:.0f}% | {new:.0f}% |']
+    return '\n'.join(out)
+
+
+def items():
+    """ A table of every item, with how much of it is new and the frameworks closest to it """
+    out = ['| Item | What it is | New | Closest (similarity) |', '|---|---|---:|---|']
+    for name, area in load().items():
+        out += [f'| **{name}** | | **{area["shares"]["new"]:.0f}%** | |']
+        for title, item in area['items'].items():
+            like = item['like']
+            best = sorted(like, key=lambda key: -like[key])[:4]
+            closest = ', '.join(f'{names.get(key) or unreviewed.get(key, key)} ({like[key]})' for key in best)
+            out += [f'| {title} | {item["what"]} | {item["shares"]["new"]:.0f}% | {closest} |']
+    return '\n'.join(out)
+
+
 if __name__ == '__main__':
     print(overall())
+    print(similarity())
+    print(paradigms())
     print(heatmap())
+    print(items())

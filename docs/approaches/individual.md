@@ -21,7 +21,7 @@ authorship:
 
 ## What it's for
 
-`individual` is a toolkit for building fast individual-based models in R. It contains **no epidemiology at all**: no compartments, no diseases, no networks, no transmission. It provides typed per-agent variables backed by bitsets, a scheduled-event mechanism, and a simulation loop, and the modeler writes everything else.
+`individual` is a toolkit for building fast individual-based models in R. It contains **almost no epidemiology**: no compartments, diseases, or networks, and one ready-made infection process (`infection_age_process`, with an age contact matrix). It provides typed per-agent variables backed by bitsets, a scheduled-event mechanism, and a simulation loop, and the modeler writes everything else.
 
 It is here as the **minimum**: the building blocks an agent-based epidemiological model needs, with nothing above them. Every other agent-based framework here can be read as `individual` plus some epidemiological vocabulary.
 
@@ -86,7 +86,7 @@ There are also ready-made processes (`bernoulli_process`, `fixed_probability_mul
 
 This is the most important detail. Processes do not change state directly; they **queue** updates (`health$queue_update(...)`), which the loop applies after every process has run. So every process in a step sees the same start-of-step state, and the result does not depend on the order of processes.
 
-`individual` is the only agent-based framework in the review that does this. Starsim's `Loop`, EpiModel's `module.order`, and Vivarium's priorities make the order explicit, and it still matters. Here it does not.
+Few agent-based frameworks in the review do this (EpiHiper's transmission is another). Starsim's `Loop`, EpiModel's `module.order`, and Vivarium's priorities make the order explicit, and it still matters. Here it matters only if two processes update the same person in one step, when the last one wins.
 
 ## Bitsets as the population algebra
 
@@ -110,7 +110,7 @@ Using the exponential CDF to convert a rate to a per-step probability is correct
 ## Strengths
 
 - **Minimal and complete.** Five building blocks, and `malariasimulation`, one of the most detailed disease models in the field, is built on them.
-- **Order does not matter**, through queued updates. This is the strongest correctness property of any agent-based framework in the review.
+- **Order rarely matters**, through queued updates (only if two processes update the same person). This is the strongest correctness property of any agent-based framework in the review.
 - **Bitsets for selecting groups**: fast, and a direct match for how modelers think about who is eligible.
 - **Thinning at random** (`$sample(rate = p)`) to go with selection.
 - **`TargetedEvent` with delays**: schedule a future change for specific individuals, a natural way to express dwell times, and what Starsim does with `ti_*` arrays.
@@ -121,9 +121,9 @@ Using the exponential CDF to convert a rate to a per-step probability is correct
 
 ## Limitations
 
-- **No epidemiology.** Nothing for disease, networks, transmission, interventions, or demographics. Every model is written from the building blocks, and two models of the same thing may share no structure.
+- **Almost no epidemiology.** Apart from the one infection process, nothing for disease, networks, transmission, interventions, or demographics. Every model is written from the building blocks, and two models of the same thing may share no structure.
 - **The model is entirely code.** Processes are R functions, so a model cannot be read by software, saved as data, drawn, or converted.
-- **No support for transmission.** The tutorial's `foi <- beta * I / N` is homogeneous mixing by hand, and contact structure is left to the modeler.
+- **Little support for transmission.** The tutorial's `foi <- beta * I / N` is homogeneous mixing by hand, and contact structure is left to the modeler.
 - **Unitless time**, with the `dt` convention documented but not enforced.
 - **Few result tools** beyond `Render`, which collects numbers a process gives it.
 - **No inference, calibration, or scenario tools.**

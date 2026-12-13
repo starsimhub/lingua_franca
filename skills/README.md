@@ -9,6 +9,8 @@ Skills that measure v4 against [targets.md](../tests/reviews/targets.md). Each o
 | `/v4.canon` | The textbook canon (Keeling and Rohani, Vynnycky and White) | `tests/reviews/<date>/canon.md` |
 | `/v4.naive` | The naive-user benchmark | `tests/reviews/<date>/naive.md` |
 
+`/v4.influences` is different: it measures how much of v4 resembles earlier frameworks, not v4 against its targets. It can be given to an outside agent, so its folder stands alone, and the rules and report below don't apply to it.
+
 `<date>` is the day's folder in `tests/reviews/`, e.g. `oct31`. The files a skill reuses (models, benchmarks, harnesses) are in its `references/` folder and are maintained there: when the v4 API changes, update them in place, so the next run starts from a working copy.
 
 ## Rules for every review

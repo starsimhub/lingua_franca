@@ -13,7 +13,7 @@ The specification of the epi modeling lingua franca, following the practices arg
 
 Where `approaches` describes what existing frameworks do and `best-practices` takes a position on what they should do, `design` says what this language is: the objects a model is made of, what they mean, how a model is run and fitted, how it is saved, what the library says when something is wrong, and the tests that hold the design to its claims.
 
-The measure of success is the north star from the [root README](../README.md): **a model should never be easier to write without the lingua franca than with it.**
+The measure of success is the north star from the [root README](../index.qmd): **a model should never be easier to write without the lingua franca than with it.**
 
 ## How to read these
 
@@ -25,19 +25,19 @@ The documents are a specification. MUST, SHOULD, and MAY are used where a requir
 
 The general policy is to guess a sensible default and print it, not to raise an error. A guess fills in what is missing and never reinterprets what was given ([best-practices/principles.md](../best-practices/principles.md#guessing-defaults)); the guesses are listed in [03-states-and-transitions.md](03-states-and-transitions.md#what-is-guessed).
 
-Each document starts with a pointer to the `best-practices` document that justifies it. Code is written against Starsim (`import starsim as ss`), because [the base for the lingua franca is Starsim](../README.md); where the specification differs from Starsim's current behavior, it says so. Decisions that are still guesses are collected in [19-open-questions.md](19-open-questions.md).
+Each document starts with a pointer to the `best-practices` document that justifies it. Code is written against Starsim (`import starsim as ss`), because [the base for the lingua franca is Starsim](../index.qmd); where the specification differs from Starsim's current behavior, it says so. Decisions that are still guesses are collected in [19-open-questions.md](19-open-questions.md).
 
 ## Contents
 
 ### Start here
 
-- [00-overview.md](00-overview.md): the whole language in one example, what a model is made of, and what happens at build time.
+- [00-overview.md](00-overview.md): the whole language in one example, what a model is made of, and what happens at build time, and how the code is organized.
 
 ### The language
 
 - [01-objects.md](01-objects.md): the class hierarchy, capitalization, constructing a model, how things get their names, `ss.Sim` (one sim is one run; many runs are an `ss.MultiSim`), and `describe()`.
 - [02-types.md](02-types.md): Starsim's durations, rates, probabilities, and frequencies; how bare numbers get their units, and time in timesteps when nothing has a unit; time in a sim; distributions.
-- [03-states-and-transitions.md](03-states-and-transitions.md): the core. States, the one transition class and its three spellings, rates that mention states, dwell times, branching, functions in any slot, the places outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), transmission written as code, and states that are not people (reservoirs and vector populations).
+- [03-states-and-transitions.md](03-states-and-transitions.md): the core. States, the one transition class and the two ways to write it, rates that mention states, dwell times, branching, functions in any slot, the places outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), transmission written as code, and states that are not people (reservoirs and vector populations).
 - [04-parameters.md](04-parameters.md): `ss.par`, the forms a value can take, values by stratum, values kept outside the model, and named data.
 - [05-dimensions.md](05-dimensions.md): stratification by age, space, risk, or strain; `stratify` on a model or on the whole sim, in place by default; `ss.transfer`.
 - [06-routes.md](06-routes.md): who meets whom. The force of infection, networks and mixing pools, counts used literally, layers, mobility, and geography.
@@ -48,7 +48,7 @@ Each document starts with a pointer to the `best-practices` document that justif
 ### Running and fitting
 
 - [10-execution.md](10-execution.md): the ordered loop, what runs when, competing hazards, per-module timesteps, and building the sim.
-- [11-random.md](11-random.md): random number streams, common random numbers, the run hash, and convergence checks.
+- [11-random.md](11-random.md): random number streams, common random numbers, run identity, and convergence checks.
 - [12-backends.md](12-backends.md): solvers. `solver='auto'`, the solvers, the standard approximations and how they are reported, and the try-it rule for functions.
 - [13-inference.md](13-inference.md): `sim.fit()`, goodness of fit, how the fitting method is chosen, sensitivity, and model comparison.
 
@@ -68,7 +68,7 @@ Each document starts with a pointer to the `best-practices` document that justif
 
 1. **The model is data.** States, transitions, and parameters are objects, so the diagram, the equations, the stratified model, and the exports all come from the same thing; the model itself is its code. [14-model-spec.md](14-model-spec.md)
 2. **The solver is chosen for you and can be changed.** `solver='auto'` picks the simplest solver that represents the model faithfully, an ODE if it can be one and agents otherwise, and says which. It never approximates the mixing; the one thing it does unasked is represent a non-exponential dwell time by Erlang stages, and it says so. `solver=` asks for another. [12-backends.md](12-backends.md)
-3. **Approximations are named when they happen.** Asking for a solver the model does not natively fit uses the standard approximation and prints one line saying so; `approximations='allow'` silences the line, and `approximations='error'` makes the approximation an error instead. [12-backends.md](12-backends.md#approximations)
+3. **Approximations are named when they happen.** Asking for a solver the model does not natively fit uses the standard approximation and prints one line saying so; `ss.options.approximations = 'allow'` silences the line, and `'error'` refuses the approximation (so `'auto'` runs agents). [12-backends.md](12-backends.md#approximations)
 4. **Defaults are guessed and printed.** `describe()` shows every guess, marked as one. [01-objects.md](01-objects.md#describe)
 5. **The vocabulary is small and counted.** [17-vocabulary.md](17-vocabulary.md)
 6. **A model is never easier to write without the lingua franca than with it.** For each translation, the lingua franca version takes no more lines of model code than the original framework's; that is the hard target. Run time is reported as two numbers, the first run in a fresh process and the best of five repeated runs, each failing only if it is more than 2x and more than 1 s slower than the original's. Failing rows are published. [18-conformance.md](18-conformance.md#13-north-star)

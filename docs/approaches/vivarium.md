@@ -139,7 +139,7 @@ Starsim gets the same capability from per-agent slots and hashed distribution na
 
 - **Recently renamed and moved.** `vivarium` → `vivarium-engine`, in a monorepo, with the reviewed repository archived. Code using the old import path has to change.
 - **Not an infectious disease framework.** No transmission, contact structure, networks, or force of infection. `SIS_DiseaseModel` in the examples is driven by an incidence *rate*, not contact with infectious simulants.
-- **Behavior is Python.** The YAML lists components but does not define them. Disease structure, rates, and effects are code.
+- **Behavior is Python.** In the engine, the YAML lists components but does not define them. A companion package, `vivarium_public_health`, can define a disease's states and transitions in YAML.
 - **pandas state table.** Readable, but slow compared with array-based frameworks (Starsim, LASER, epiworld), and memory-hungry at scale.
 - **Steep learning curve.** Pipelines, lifecycle phases, population views, lookup tables, artifacts, and resources are a lot to learn before the first line of epidemiology.
 - **Built around IHME and GBD data.** Data interfaces assume artifacts indexed by age, sex, year, and location.

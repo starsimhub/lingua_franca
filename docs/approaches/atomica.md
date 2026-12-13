@@ -100,7 +100,7 @@ That is the entire model. No code.
 
 ## Time
 
-Annual or sub-annual steps set in the framework; parameters carry `Format` (Duration in years, Rate per year) so units are declared even though they are not checked arithmetically. Data is entered by calendar year in the databook.
+Annual or sub-annual steps set in the framework; parameters carry `Format` (Duration in years, Rate per year) so units are declared, and set how a value is converted to a step, even though arithmetic on them is not checked. A timed compartment holds people for an exact duration. Data is entered by calendar year in the databook.
 
 ## Programs and optimization
 
@@ -126,7 +126,7 @@ This is an unusual kind of intervention vocabulary: an intervention is a *funded
 - **Deterministic compartmental only.** No stochasticity, no agents, no networks.
 - **No stratification operator.** Populations are a separate axis handled by the databook; anything else means more compartments.
 - **The `Function` column is an expression in a string**, in a small language of its own parsed by `function_parser.py`. The `foi` example above shows how quickly that gets hard to read. It is the way out when the tables are not enough, and it is where a spreadsheet model stops being easy to follow.
-- **`Format` is documentation, not enforcement.** Nothing checks that a Duration is used where a duration is expected.
+- **`Format` is only partly enforced.** It sets how a value is converted to a step, and some flows (out of sources, junctions, and timed compartments) must have the right one, but units are not checked through a `Function`.
 - **No inference beyond calibration** to time series; no observation model.
 - **Small development community**, and documentation aimed at Atomica's own user base rather than at general modelers.
 - **No public paper.**

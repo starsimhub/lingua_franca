@@ -49,10 +49,11 @@ with np.errstate(divide='ignore'):
 np.fill_diagonal(gravity, 0)
 gravity *= 0.044565/gravity.sum(axis=1).mean() # Scaled so that the mean share exported is 0.0446,
 gravity *= np.minimum(1, 0.2/gravity.sum(axis=1))[:, None] # and no place exports more than 0.2
-measles.stratify(patch=ss.levels(towns, mobility=ss.geo.Mobility(gravity, kind='force')))
+measles.stratify(patch=towns)
+coupling = ss.contacts(patch=gravity.T + np.diag(1 - gravity.sum(axis=1))) # What each place (row) receives from each, whatever their sizes, as in LASER
 importation = ss.Delivery(S >> I, capacity=3, when=ss.schedule(every=ss.days(30), start=ss.days(30))) # 3 people every 30 days, chosen from everyone susceptible
 people = ss.People(int(pop.sum()), age_data=np.array([ages, pyramid]).T)
-sim = ss.Sim(measles, people=people, interventions=importation, unit='day', stop=years*365)
+sim = ss.Sim(measles, people=people, networks=coupling, interventions=importation, unit='day', stop=years*365)
 
 if __name__ == '__main__':
     sim.run()

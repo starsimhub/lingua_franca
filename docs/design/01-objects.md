@@ -21,7 +21,7 @@ ss.Module                   lifecycle: init → step → finalize; owns states, 
  ├── ss.Disease             any disease: states that people are in and the transitions between them (declared), code, or both
  │    └── ss.AgentDisease   a disease written as code, transmitted over networks (beta, rel_sus, rel_trans); agents only (Starsim 3's ss.Infection)
  ├── ss.Network             who contacts whom: ss.RandomNet, ss.SexualNet, ...
- ├── ss.MixingPool          group-level mixing; also ss.MixingPools, which ss.contacts makes
+ ├── ss.MixingPool          group-level mixing; also ss.networks.MixingPools, which ss.contacts makes
  ├── ss.Demographics        births, deaths, pregnancy, migration
  ├── ss.Product             ss.Vaccine, ss.Diagnostic, ss.Treatment (08-interventions.md)
  ├── ss.Intervention        events and deliveries: ss.Event, ss.Delivery, ss.vaccinate, ss.screen, ss.treat (08-interventions.md)
@@ -46,7 +46,7 @@ ss.Result                   a named time series, with a dimension per stratifica
 | | Examples |
 |---|---|
 | CamelCase | `ss.Sim`, `ss.MultiSim`, `ss.People`, `ss.Module`, `ss.Disease`, `ss.Network`, `ss.RandomNet`, `ss.MixingPool`, `ss.geo.Mobility`, `ss.Intervention`, `ss.Connector`, `ss.Analyzer`, `ss.Event`, `ss.Delivery`, `ss.fitting.Fit`; the two graph classes `ss.State` and `ss.Transition`; the products `ss.Vaccine`, `ss.Diagnostic`, `ss.Treatment` |
-| lowercase | time (`ss.days`, `ss.perday`), distributions (`ss.normal`, `ss.lognormal`), `ss.par`, `ss.states`, `ss.unborn`, `ss.dead`, `ss.outside`, `ss.birth`, `ss.death`, `ss.migration`, `ss.transfer`, `ss.modify`, `ss.outcome`, `ss.by`, `ss.timeseries`, `ss.seasonal`, `ss.schedule`, `ss.on`, `ss.capacity`; deliveries `ss.vaccinate`, `ss.screen`, `ss.treat`; solvers `ss.solvers.ode`, `ss.solvers.abm`, ...; loaders `ss.population`, `ss.contacts`, `ss.data`; functions `ss.parallel`, `ss.fitting.compare_models` |
+| lowercase | time (`ss.days`, `ss.perday`), distributions (`ss.normal`, `ss.lognormal`), `ss.par`, `ss.states`, `ss.unborn`, `ss.dead`, `ss.outside`, `ss.birth`, `ss.death`, `ss.migration`, `ss.transfer`, `ss.modify`, `ss.outcome`, `ss.by`, `ss.timeseries`, `ss.seasonal`, `ss.schedule`, `ss.on`, `ss.capacity`; deliveries `ss.vaccinate`, `ss.screen`, `ss.treat`; solvers `ss.solvers.ode`, `ss.solvers.abm`, ...; loaders `ss.population`, `ss.contacts`, `ss.lifetable`; functions `ss.parallel`, `ss.fitting.compare_models` |
 
 Methods that describe the model are `describe()`, `diagram()`, and `equations()`. Methods about results keep their Starsim names: `plot()`, `summarize()`, `to_df()`.
 
@@ -98,7 +98,7 @@ sir = ss.Disease(
 )
 ```
 
-The grouped keywords and the short forms build the same module and may be mixed: every positional form has a keyword alternative. `transitions`, `results`, and `outcomes` are therefore reserved and cannot be used as member names (a `ValueError`).
+The grouped keywords and the short forms build the same module and may be mixed: every positional form has a keyword alternative. `transitions`, `results`, and `outcomes` are therefore reserved and cannot be used as member names (an error).
 
 What a keyword's value is decides what it becomes:
 
@@ -117,13 +117,13 @@ The keyword is the name. When there is no keyword, a transition's name is looked
 1. the keyword it was passed under (`ss.Disease(infection=...)`);
 2. its own `name=` argument (`ss.Transition(S, I, rate=beta * I, name='infection')`);
 3. the name of the variable it is bound to in the code that called the constructor (`infection = S >> I @ beta * I` then `ss.Disease(infection, recovery)`);
-4. a fallback built from its endpoints: `S_to_I`, and for a transition to or from outside the model, as written (`I >> ss.dead` is `I_to_dead`, `ss.unborn >> S` is `unborn_to_S`).
+4. a fallback: `infection` for a model's only transmission, and for any other transition one built from its endpoints, `I_to_R`, and for a transition to or from outside the model, as written (`I >> ss.dead` is `I_to_dead`, `ss.unborn >> S` is `unborn_to_S`).
 
-Rule 3 is found by looking for the object among the caller's local and global variables, once, when `ss.Disease(...)` (or `ss.Sim(...)`, for modules) is called; nothing else looks, and a string does not name a variable. It is a convenience and it can miss: a transition written inline (`ss.Disease(S >> I @ beta * I)`) or built in a loop has no variable, so it gets the fallback name, and `describe()` shows the names that were used. If two fallback names collide, the later ones get a numeric suffix (`S_to_I_2`). An object bound to two variables takes the fallback name too.
+Rule 3 is found by looking for the object among the caller's local and global variables, once, when `ss.Disease(...)` (or `ss.Sim(...)`, for modules) is called; nothing else looks, and a string does not name a variable. It is a convenience and it can miss: a transition written inline (`ss.Disease(S >> I @ beta * I, I >> R @ dur)`) or built in a loop has no variable, so it gets the fallback name, and `describe()` shows the names that were used. If two fallback names collide, the later ones get a numeric suffix (`S_to_I_2`). An object bound to two variables takes the fallback name too.
 
-States and `ss.par` objects are named by the same lookup, with one difference for states: there is no fallback. A state from `S, I, R = ss.states(3)` or `S = ss.State()` has no name until the module is built, and gets it from rules 1 to 3; one that cannot be matched to a keyword, a `name=`, or exactly one variable raises a `ValueError`, which says to use `ss.states('S I R')` or `ss.State(name='S')`. A state from `ss.states('S I R')`, or declared in a class body, already has its name. A module's name, of any kind, is its `name=` (or the key it is given under, `networks=dict(main=...)`), else the variable it was assigned to when it was made (`campaign = ss.vaccinate(...)`, read from the instruction that stores it, so a loop variable or `sim.new()` that later holds it does not change it), else the variable it is bound to where it is passed to `ss.Sim` (unless that is a name the sim already uses, as `interventions` is in `def run(interventions): ss.Sim(interventions=interventions)`), else its default name: the lowercased class name as in Starsim, or for a plain `ss.Disease`, the initials of its states (this is why `sir = ss.Disease(...)` gives `sim.diseases.sir` and `sim.results.sir`). A variable that would name several modules (one assigned in a loop) names none of them, and inferred names that clash are numbered (`sir`, `sir_1`); only given names that clash raise. A module can also be found by its default name when no other module of its kind has it (`sim.diseases.sir`, `sim.sir`, `sim.results.sir`, a path such as `'sir.I'`, a beta by route keyed `randomnet`), whatever it is called; an ambiguous default name raises, listing the candidates, and a missing name raises, listing each module's name and where it came from (`m` (named from the variable `m` in `make_sim()`)). Since a module's name seeds its random streams, renaming its variable changes a run's draws. A product that a delivery makes from its keywords (`ss.vaccinate(efficacy=0.9, ...)`) is named for its kind (`vaccine`) if that name is free, else for its delivery (`campaign_product`), without a warning. A product with a default name that its delivery took from their shared variable (`bcg = ss.vaccinate(BCG(), ...)`, where `BCG` is a subclass of `ss.Vaccine`) is named for the delivery and its kind (`bcg_vaccine`).
+States and `ss.par` objects are named by the same lookup, with one difference for states: there is no fallback. A state from `S, I, R = ss.states(3)` or `S = ss.State()` has no name until the module is built, and gets it from rules 1 to 3; one that cannot be matched to a keyword, a `name=`, or exactly one variable raises a `ValueError`, which says to use `ss.states('S I R')` or `ss.State(name='S')`. A state from `ss.states('S I R')`, or declared in a class body, already has its name. A module's name, of any kind, is its `name=` (or the key it is given under, `networks=dict(main=...)`), else the variable it was assigned to when it was made (`campaign = ss.vaccinate(...)`, read from the instruction that stores it, so a loop variable or `sim.new()` that later holds it does not change it), else the variable it is bound to where it is passed to `ss.Sim` (unless that is a name the sim already uses, as `interventions` is in `def run(interventions): ss.Sim(interventions=interventions)`), else its default name: the lowercased class name as in Starsim, or for a plain `ss.Disease`, the initials of its states (this is why `sir = ss.Disease(...)` gives `sim.diseases.sir` and `sim.results.sir`). A variable that would name several modules (one assigned in a loop) names none of them, and inferred names that clash are numbered (`sir`, `sir_1`); only given names that clash raise. A module can also be found by its default name when no other module of its kind has it (`sim.diseases.sir`, `sim.sir`, `sim.results.sir`, a path such as `'sir.I'`, a beta by route keyed `randomnet`), whatever it is called; an ambiguous default name raises, listing the candidates, and a missing name raises, listing each module's name and where it came from (`m` (named from the variable `m` in `make_sim()`)). A product that a delivery makes from its keywords (`ss.vaccinate(efficacy=0.9, ...)`) is named for its kind (`vaccine`) if that name is free, else for its delivery (`campaign_product`), without a warning. A product with a default name that its delivery took from their shared variable (`bcg = ss.vaccinate(BCG(), ...)`, where `BCG` is a subclass of `ss.Vaccine`) is named for the delivery (`bcg_product`).
 
-The name is then used everywhere: `sir.infection`, the results, `ss.modify` targets, and messages (random streams use the name given, else the default name numbered within its kind, never the variable's, so naming a variable doesn't change its draws). Names are Python identifiers and are unique within a module. Two members given the same explicit name raise a `ValueError`, and a name that collides with an attribute of `ss.Module` (`step`, `init_pre`, `results`, `pars`, `describe`, `stratify`, `name`, `dt`, and so on) raises a `ValueError`.
+The name is then used everywhere: `sir.infection`, the results, `ss.modify` targets, and messages (random streams use the name given, else the default name numbered within its kind, never the variable's, so naming a variable doesn't change its draws). Names are Python identifiers and are unique within a module. Two members given the same explicit name raise a `ValueError`, and a name that collides with an attribute of `ss.Module` (`step`, `init_pre`, `describe`, `R0`, and so on) raises a `ValueError`; the constructor's own keywords (`name`, `dt`, `init`, ...) are read as what they are.
 
 ### The class form
 
@@ -166,8 +166,8 @@ class TB(ss.Disease):
         foi = p.beta*self.active
         self.define_transitions(
             transmission = self.susceptible >> self.infection @ foi,
-            progression  = self.infection >> self.active @ p.progression,
-            recovery     = self.active >> self.recovered @ p.recovery,
+            progression  = self.infection >> self.active @ p.rate_active,
+            recovery     = self.active >> self.recovered @ p.rate_recovery,
         )
         if relapse: # Only some versions of the model have it
             self.define_states(ss.State('Will relapse', name='relapsing'))
@@ -183,7 +183,7 @@ Code can also read and write the states of a declared disease run as agents, as 
 
 ### Library models
 
-Starsim's `dict(type='sir', beta=0.1)` and `ss.SIR(beta=0.1)` are kept as the way to ask for a model from the library. A library model is an ordinary module: `ss.SIR`, `ss.SIS`, and `ss.SEIR` are declared in the class form, with Starsim 3's keywords, so `describe()` prints them in full and `equations()` works on them. Starsim 3's versions written as code are `ssl.AgentSIR`, `ssl.AgentSIS`, and `ssl.AgentSEIR` (subclasses of `ss.AgentDisease`): teaching examples of what the declared models do under the hood, with no advantage over them. `ss.SIR`, `ss.SIS`, and `ss.SEIR` mark their infected states (`infected=True`), so they have the results `infected` and `prevalence`. An instance of a declared disease takes extra states, transitions, and outcomes beside its class's, a member of the class standing for the instance's copy: `ssl.Measles(cases=ss.outcome(0.5*ssl.Measles.onset))`, or `ssl.Measles(V, ss.Transition(ssl.Measles.S, V, rate=r))`.
+Starsim's `dict(type='sir', beta=0.1)` and `ss.SIR(beta=0.1)` are kept as the way to ask for a model from the library. A library model is an ordinary module: `ss.SIR`, `ss.SIS`, and `ss.SEIR` are declared in the class form, with Starsim 3's keywords, so `describe()` prints them in full and `equations()` works on them. Starsim 3's versions written as code are `ssl.AgentSIR`, `ssl.AgentSIS`, and `ssl.AgentSEIR` (subclasses of `ss.AgentDisease`): teaching examples of what the declared models do under the hood, with no advantage over them. `ss.SIR`, `ss.SIS`, and `ss.SEIR` mark their infected states (`infected=True`), so they have the results `infected` and `prevalence`. An instance of a declared disease takes extra states, transitions, and outcomes beside its class's, a member of the class standing for the instance's copy: `ssl.Measles(cases=ss.outcome(0.5*ssl.Measles.onset))`, or `ss.SIR(V, ss.Transition(ss.SIR.S, V, rate=r))`.
 
 The dict *tuple* shorthand from the first draft, `dict(infection=('S -> I', 0.05))`, is not part of the language. Guessing the kind of transition from the type of a bare value was ambiguous (it misclassifies SIRS, for example), and the operator form is as short.
 
@@ -211,7 +211,7 @@ ss.Sim(
     n_agents  = None,            # number of simulated agents, if it runs as agents; alone, an error for a compartmental run
     # --- when ---
     start     = None,            # a date or a year (a calendar), or a time from 0; decides how every bare time is read (02-types.md)
-    stop      = None,            # a time, read as the start is; none: 50 units (or steps) after the start
+    stop      = None,            # a time, read as the start is; none: 100 days after the start for a run in days, else 50 units (or steps)
     dur       = None,            # instead of stop, the length of the run (the stop is the start plus it)
     dt        = None,            # default timestep; modules may have their own
     unit      = None,            # unit for bare numbers; none anywhere means time is in timesteps (02-types.md)
@@ -223,15 +223,17 @@ ss.Sim(
     interventions = None,
     connectors    = None,
     analyzers     = None,
+    modules       = None,        # modules of any kind, sorted by it, as those given first are
+    custom        = None,        # modules of no standard kind
     data      = None,            # a file, a dataframe, or ss.SimData(...), with columns named like results (09-results.md)
     pars      = None,            # values of the model's parameters by name, and nothing else (04-parameters.md)
     group_results = None,        # the results to keep by group, e.g. ['I', 'cases']; the totals are always kept (09-results.md)
     label     = None,
-    **kwargs,                    # less common settings, e.g. aging=; and parameters of the model by name
+    **kwargs,                    # less common settings, e.g. aging=, branching=, copy_inputs=; and parameters of the model by name
 )
 ```
 
-Only the model is required; every other argument has a default that is guessed and printed. The keywords are Starsim's (`networks`, `n_agents`, `total_pop`, `rand_seed`, `data`), with `unit`, `solver`, `approximations`, `stratify`, and `group_results` added. One difference from Starsim today: the first positional argument is the model rather than a `pars` dict. A dict in that position is still read as Starsim reads it. `pars=` holds the model's parameters (`ss.Sim(sir, pars=dict(beta=0.1))`) and, as in Starsim 3, the sim's settings and modules, told apart by name (a name is a setting only if no parameter of the model has it; a keyword given outright wins over the same setting in `pars=`; a name that is neither raises a `KeyError`; restored 2026-11-07), and a parameter of the model can also be given as a keyword (`ss.Sim(sir, beta=0.1)`), as in `pars=`, if no setting of the sim has its name (changed 2026-11-15). Modules of any kind are given as arguments, sorted by kind (`ss.Sim(sir, net, my_module)`; there is no `modules=`); those of no standard kind are `sim.custom`, as are those given as `custom=`, and every module is `sim.modules`, a list. A removed keyword raises a `TypeError` naming what replaces it.
+Only the model is required; every other argument has a default that is guessed and printed. The keywords are Starsim's (`networks`, `n_agents`, `total_pop`, `rand_seed`, `data`), with `unit`, `solver`, `stratify`, and `group_results` added. One difference from Starsim today: the first positional argument is the model rather than a `pars` dict. A dict in that position is still read as Starsim reads it. `pars=` holds the model's parameters (`ss.Sim(sir, pars=dict(beta=0.1))`) and, as in Starsim 3, the sim's settings and modules, told apart by name (a name is a setting only if no parameter of the model has it; a keyword given outright wins over the same setting in `pars=`; a name that is neither raises a `KeyError`; restored 2026-11-07), and a parameter of the model can also be given as a keyword (`ss.Sim(sir, beta=0.1)`), as in `pars=`, if no setting of the sim has its name (changed 2026-11-15). Modules of any kind are given as arguments, sorted by kind (`ss.Sim(sir, net, my_module)`, or a list as `modules=`); those of no standard kind are `sim.custom`, as are those given as `custom=`, and every module is `sim.modules`, a list. A removed keyword raises a `TypeError` naming what replaces it.
 
 Transitions given to the sim (`ss.Sim(infection, recovery)`, `ss.Sim([infection, recovery])`, or `ss.Sim(diseases=[infection, recovery])`) are one disease, as `ss.Disease(infection, recovery)` is, named from its states (`sir`). The results of that disease, or of one the sim names from its states (`ss.Sim(ss.Disease(...))`), are also at the top of the sim's results (`sim.results.I` is `sim.results.sir.I`), if there is one such disease. Each module is also an attribute of the sim (`sim.sir` is `sim.diseases.sir`), unless the sim has an attribute of that name, which warns.
 
@@ -258,7 +260,7 @@ The options that only agents have are options of their solver: `ss.solvers.abm(r
 
 `solver='auto'` picks the simplest, fastest representation that runs the model faithfully: if every piece has a compartmental form the model runs as a deterministic ODE, otherwise as agents. The choice and the reason are printed. A model becomes agent-based by containing something agent-based (an individual-level network, `n_agents=`, a per-agent function or attribute, a module written as code that keeps a value for each person) or by asking (`solver='abm'`); being written as code is not itself a reason, so a sim of modules written as code with nothing per person has no agents. `'auto'` never approximates the mixing and never drops individual-level structure. The one thing it does unasked is represent a non-exponential dwell time by Erlang sub-stages, so a lognormal duration does not by itself force an agent-based run, and it says so. When a solver is asked for explicitly and the model does not natively fit it, the library uses the standard approximation where there is one and says so in one line.
 
-The names are `'ode'`, `'binomial'` (chain-binomial), `'gillespie'` (the exact continuous-time stochastic solver, which stays exact however many events a run takes), `'tau'` (tau-leaping: close to exact, and much faster for a run of many events), and `'abm'`. Any other name raises an error that lists them. A solver's options are given with the solver itself, in `ss.solvers` (not at the top level), each taking only its own: `ss.solvers.ode(integrator=, substeps=, dwells=)`, `ss.solvers.binomial(substeps=)`, and `ss.solvers.abm(stepping=)` (`ss.solvers.gillespie()` and `ss.solvers.tau()` have none); a name is the same solver with its defaults. A declared module can have its own way of running as agents, `ss.Disease(..., solver=ss.solvers.abm(stepping='wholestep'))`. After `sim.init()`, `sim.solver` is the solver that runs, with its options, so which one it is is tested with `isinstance(sim.solver, ss.solvers.abm)` (`str(sim.solver)` is its name); `sim.pars.solver` is `'auto'` or a solver. Once the sim is initialized, the solver is fixed, and `sim.new(solver=...)` makes a fresh copy with another. `sim.solvers()` (and `sir.solvers()` for one module) prints which solvers can run the model, before anything runs. See [12-backends.md](12-backends.md).
+The names are `'ode'`, `'binomial'` (chain-binomial), `'gillespie'` (the exact continuous-time stochastic solver, which stays exact however many events a run takes), `'tau'` (tau-leaping: close to exact, and much faster for a run of many events), and `'abm'`. Any other name raises an error that lists them. A solver's options are given with the solver itself, in `ss.solvers` (not at the top level), each taking only its own: `ss.solvers.ode(integrator=, substeps=, dwells=)`, `ss.solvers.binomial(substeps=)`, and `ss.solvers.abm(stepping=, rescale=, keep_times=)` (`ss.solvers.gillespie()` and `ss.solvers.tau()` have none); a name is the same solver with its defaults. A declared module can have its own way of running as agents, `ss.Disease(..., solver=ss.solvers.abm(stepping='wholestep'))`. After `sim.init()`, `sim.solver` is the solver that runs, with its options, so which one it is is tested with `isinstance(sim.solver, ss.solvers.abm)` (`str(sim.solver)` is its name); `sim.pars.solver` is `'auto'` or a solver. Once the sim is initialized, the solver is fixed, and `sim.new(solver=...)` makes a fresh copy with another. `sim.solver_reason` says why it was chosen, and `sim.describe()` what keeps the sim from running as compartments. See [12-backends.md](12-backends.md).
 
 `ss.options.approximations` controls what happens when something is approximated: by default a one-line note is printed (and kept in `sim.notes`), `'allow'` says the approximation is intended and keeps the note without printing it, and `'error'` makes any approximation an error (`CapabilityError`); under `solver='auto'` it means a model with a non-Erlang dwell time runs as agents instead ([12-backends.md](12-backends.md#approximations)).
 
@@ -286,15 +288,15 @@ There is no replicate count on `ss.Sim`, and `sim.run()` always runs one and ret
 |---|---|
 | `sim.init()` | builds the model: resolves defaults, checks, picks the unit and the solver ([00-overview.md](00-overview.md#what-happens-at-build-time)) |
 | `sim.run(until=None, verbose=None)` | runs it, calling `init()` first if needed (and again from the start, if it has run), up to `until=` if given; returns the sim |
-| `sim.restart(pars=, rand_seed=)` | takes it back to its start, with new values if given, without running it (`sim.restart(pars=...).run()`) |
+| `sim.restart(pars=, rand_seed=, allow_rebuild=)` | takes it back to its start, with new values if given, without running it (`sim.restart(pars=...).run()`) |
 | `sim.new(**kwargs)` | a fresh, uninitialized copy of the sim as it was before it was initialized, with any keywords changed (`sim.new(solver='abm')`); setting `sim.pars` on an initialized sim raises, pointing here, and other changes made to it belong to that run only (its data and `jax` are kept, as are values set by `restart()`) |
-| `sim.describe()` | the resolved model as text, with every guess marked ([below](#describe)) |
+| `sim.describe()`, `sim.diagram()`, `sim.equations()` | the resolved model as text, with every guess marked ([below](#describe)); its states and transitions as a diagram; and its ODEs |
 | `sim.stratify(age=..., ...)` | stratifies every module by a property of people; the same as `stratify=` ([05-dimensions.md](05-dimensions.md)) |
 | `sim.what_modifies(x)` | lists what changes a quantity ([below](#the-module-contract)) |
 | `sim.plot()`, `sim.summarize()`, `sim.to_df()` | results, as in Starsim ([09-results.md](09-results.md)) |
 | `sim.fit()` | fits parameters that have bounds to results that have data ([13-inference.md](13-inference.md)) |
 
-Age, sex, and place are properties of people, and every module in a sim has to agree on them, so they are stratified once, on the sim. A dimension that belongs to one disease (strain, drug resistance) is stratified on that disease with `sir.stratify(...)`. The sim works on its own copies of the modules it is given, as in Starsim, so one `sir` can be passed to several sims, and the one that ran is read from the sim (`sim.sir`); a condition on a module given (`(sir.I == 1).uids` after the run) says so. `ss.Sim(copy_inputs=False)` runs the modules given themselves instead, for code that keeps them (as a port of another framework's model does); such a sim can't be run again or copied with `sim.new()`, and its modules can't be given to another sim.
+Age, sex, and place are properties of people, and every module in a sim has to agree on them, so they are stratified once, on the sim. A dimension that belongs to one disease (strain, drug resistance) is stratified on that disease with `sir.stratify(...)`. The sim works on its own copies of the modules it is given, as in Starsim, so one `sir` can be passed to several sims, and the one that ran is read from the sim (`sim.sir`); a condition on a module given (`(sir.S | sir.I).uids` after the run) says so. `ss.Sim(copy_inputs=False)` runs the modules given themselves instead, for code that keeps them (as a port of another framework's model does); such a sim can be run again and copied with `sim.new()`, but its modules can't be given to another sim.
 
 ## Lifecycle
 
@@ -309,13 +311,13 @@ Every module has the same lifecycle, and it is Starsim's:
 | Each step | `step()` | read the current state and change it; a declared disease takes all of its transitions here |
 | Each step, at a birth | `on_birth(parents, children)` | set up the newborns (e.g. traits from their parents), wherever they are born (`ss.Births`, `ss.Pregnancy`, a declared birth); a module that needs nothing doesn't define it |
 | Each step | `on_death(uids)` | react to the people who died or left this step, once each has one cause (`people.cause_of_death`); a disease takes them out of its states. Not called in a step with no deaths |
-| Each step | `record_events()` | record the results about what happened in the step (e.g. doses, births, new infections), at its end; a module that defines `update_results()` is refused (a `TypeError`) |
+| Each step | `record_events()` | record the results about what happened in the step (e.g. doses, births, new infections), at its end; a module that defines Starsim 3's `update_results()`, which is never called, gets a warning saying to split it into these two |
 | Each step | `finish_step()` | tidy up |
 | End | `finalize()` | finalize results |
 
 A module that only has states, transitions, parameters, and results does not define any of these.
 
-A module written as code declares its parameters (`ss.par`), its per-agent values (arrays), and its distributions in its class body, as a declared disease does, each instance getting its own (or in `__init__()`, with `define_pars()` and `define_states()`). The arrays are `ss.FloatArr`, `ss.IntArr`, `ss.BoolArr` (a boolean whose count is a result, counted with the others in one pass over the agents, unless `result=False`, for a flag the module uses itself or an array with several columns), and `ss.CatArr`, a categorical state (a district, a wealth quintile), stored as integer codes and read, compared and set by category (`arr == 'urban'`, `arr[uids] = 'urban'`, `arr.labels()`, and `arr.index()`, each one's position in the categories, to count by category or look up a value for each). An integer given to it is a code, since that is what `arr[uids]` returns (so `arr[children] = arr[mothers]` works); integer categories (wealth quintiles 1 to 5) need no codes, so they are stored as they are (`arr == 3` is category 3), and only a mix of integer and other categories is refused. A module that does something on a calendar, rather than every step, gives itself an `ss.schedule` (`ss.schedule(every=ss.months(3))`, `ss.schedule(at=['2025-01-01', '2026-01-01'])`, or a function of the date, `ss.schedule(lambda now: now.month == 1)`) and asks it in `step()` (`if self.poll.due():`, the number of its times in the step); a module can have several, so they are not timesteps of their own ([10-execution.md](10-execution.md#per-module-timesteps)).
+A module written as code declares its parameters (`ss.par`), its per-agent values (arrays), and its distributions in its class body, as a declared disease does, each instance getting its own (or in `__init__()`, with `define_pars()` and `define_states()`). The arrays are `ss.FloatArr`, `ss.IntArr`, `ss.TimeArr` (the time of something), `ss.BoolState` (a boolean whose count is a result, counted with the others in one pass over the agents), `ss.BoolArr` (a boolean with no result, for a flag the module uses itself or an array with several columns), and `ss.CatArr`, a categorical state (a district, a wealth quintile), stored as integer codes and read, compared and set by category (`arr == 'urban'`, `arr[uids] = 'urban'`, `arr.labels()`, and `arr.index()`, each one's position in the categories, to count by category or look up a value for each). An integer given to it is a code, since that is what `arr[uids]` returns (so `arr[children] = arr[mothers]` works); integer categories (wealth quintiles 1 to 5) need no codes, so they are stored as they are (`arr == 3` is category 3), and only a mix of integer and other categories is refused. A module that does something on a calendar, rather than every step, gives itself an `ss.schedule` (`ss.schedule(every=ss.months(3))`, `ss.schedule(at=['2025-01-01', '2026-01-01'])`, or a function of the date, `ss.schedule(lambda now: now.month == 1)`) and asks it in `step()` (`if self.poll.due():`, the number of its times in the step); a module can have several, so they are not timesteps of their own ([10-execution.md](10-execution.md#per-module-timesteps)).
 
 `step()` reads and writes the sim's current state directly. Modules run in a defined order each step (Starsim's: the move of time to this step (from the second on), start of step, stocks, custom modules, demographics, disease state updates, connectors, networks, interventions, diseases (transmission, and every transition of a declared disease), deaths, flows, analyzers, end of step), modules of one type run in the order given, and the order is a data object, `sim.loop`, that can be printed, plotted, and inserted into. Step `k` runs from time point `k` to `k+1`, a step being taken from every time point, the last included, and throughout it, in every module, `sim.ti` is `k`, where its results go (`self.results.x[self.ti]`: its stocks are the state at its start, its flows the totals over it), and `sim.now` is time point `k`, its start. There are no queued updates and no named phases: a module sees whatever the modules before it did this step, so infection, testing, and treatment can all happen within one step if ordered that way. [10-execution.md](10-execution.md) specifies the loop.
 
@@ -347,39 +349,46 @@ Every module implements `describe()`, and `sim.describe()` covers the whole sim.
 10. the notes given at `init()`;
 11. the sim's unit and where it came from, and the loop as a schedule: one line per group of modules in the order they run, with how often each runs (`every day: sir, random network; every year: births, deaths`). The fully unrolled list stays available as `sim.loop` ([10-execution.md](10-execution.md)).
 
-How the model is run, which is about the solver rather than the model (`plan: sir: as compiled code, the whole run in one call`), and each rate and dwell time per step are shown at the end of `sim.describe()`.
+How the model is run, which is about the solver rather than the model (`Solver  sir: as compiled code, the whole run in one call`), and each rate and dwell time per step are shown at the end of `sim.describe()`.
 
-Under a solver that takes whole steps (agents and the chain binomial), a model with transmission also gets two `timing` lines: an infection is dated at the end of its step, and a state's count includes the step people enter it ([02-types.md](02-types.md)). The solvers that follow the rates within a step (the ODE, Gillespie, tau-leaping) do not show them.
+Under a solver that takes whole steps (agents and the chain binomial), a model with transmission also gets two `Timing` lines: an infection is dated at the end of its step, and a state's count includes the step people enter it ([02-types.md](02-types.md)). The solvers that follow the rates within a step (the ODE, Gillespie, tau-leaping) do not show them.
 
-Everything guessed rather than given is marked `[guessed]`, with the rule that produced it. The description is in sections (the sim, each model, mixing and interventions, results and running, and the notes), with each guess at the end of its line. It is returned as text that shows itself (`ss.display.Text`, a string, as `diagram()` is): at an interactive prompt or in a notebook it is shown (as tables, in a notebook), and in a script it is printed with `print(sim.describe())`, as `print(df.head())` is. `equations()`, `sim.what_modifies()`, and `sim.check_dt()` return text the same way.
+Everything guessed rather than given is marked `[Default]` or `[Guessed]`, with the rule that produced it. The description is in sections (the sim, each model, mixing and interventions, results and running, and the notes), with each guess at the end of its line. It is returned as text that shows itself (`ss.internals.display.Text`, a string, as `diagram()` is): at an interactive prompt or in a notebook it is shown (as tables, in a notebook), and in a script it is printed with `print(sim.describe())`, as `print(df.head())` is. `equations()`, `sim.what_modifies()`, and `sim.check_dt()` return text the same way.
 
 ```text
 >>> sim = ss.Sim(sir, stop=100)
 >>> sim.describe()
-Sim: 1 module, 10,000 people [guessed], steps 0 to 100
-  solver       ode                                             [guessed: every part of the model has a compartmental form]
-  unit         none: time is in timesteps                      [nothing in the model has a unit]
+Sim: 1 module, 10,000 people [Default], steps 0 to 100
+  Solver       ode                                             [Guessed: every part of the model has a compartmental form]
+  Unit         None: time is in timesteps                      [Nothing in the model has a unit]
 
 Disease 'sir': 3 states, 2 transitions
-  states       S, I, R
-               I infectious
-               init: init_prev = 0.01; the rest in S
+  States       S, I, R
+               Default state: S
+               Infectious state: I
+               Init: S = 0.99, I = 0.01
+               R0 = 3
 
   infection    S -> I   transmission, from I
                beta = 0.3 per step
-               rate = 0.3 × I.n / N                            [homogeneous mixing]
+               rate = 0.3 × I.n / N                            [Homogeneous mixing]
   recovery     I -> R   spontaneous
-               time in I ~ exponential(mean = 10 steps)          [guessed: scalar duration]
+               time in I ~ exponential(mean = 10 steps)        [Default: exponential, for a single duration]
 
 Mixing and interventions
-  mixing       homogeneous, 1 contact per step                 [guessed: no network given]
+  Mixing       Homogeneous, 1 contact per step                 [Default: no network given]
 
 Results and running
-  results      S, I, R, and one flow per transition
-  schedule     every step: sir
+  Results      S, I, R, and one flow per transition; also infected, prevalence
+  Solver       sir: as compiled code, the whole run in one call
+  Timestep     Every step: sir
+
+Per step of sir: 1 step
+  infection    beta = 0.3 per step → 0.3 per step
+  recovery     Rate 0.1 per step → p = 1 - exp(-0.1 × 1) = 0.0952 per step
 ```
 
-A run says, as it starts, what is run and how, in one line (`Sim: sir, 10,000 people, as an ODE, steps 0 to 100`), with R0 under it for a compartmental run and then the notes; as it goes, a bar redrawn in place (in a terminal or a notebook; elsewhere, a line every tenth of the run); and as it ends, how long it took, with each disease's infections and their peak (`Done in 0.03 s; sir: 9,309 infections; at most 3,036 infectious, on 27`). A MultiSim says how many runs of which scenarios it ran, and its runs say nothing, unless `verbose=` is given.
+A run says, as it starts, what is run and how, in one line (`Sim: sir, 10,000 people, as an ODE, steps 0 to 100`), with the notes under it; as it goes, a bar redrawn in place (in a terminal or a notebook; elsewhere, a line every tenth of the run); and as it ends, how long it took, with each disease's infections and their peak (`Done in 0.03 s; sir: 9,309 infections; at most 3,036 infectious, on step 27`). A MultiSim says how many runs of which scenarios it ran, and its runs say nothing, unless `verbose=` is given.
 
 Give the sim a unit (`unit='day'`, a typed `dt`, or dates) and the same lines read `0.3 per day` and `mean = 10 days`, with the source of the unit shown ([02-types.md](02-types.md#bare-numbers)).
 
@@ -387,7 +396,7 @@ Give the sim a unit (`unit='day'`, a typed `dt`, or dates) and the same lines re
 
 - Two models written in different forms are the same model if they give the same results; there is no hash or comparison function ([14-model-spec.md](14-model-spec.md)), and `==` on two modules is Python's identity.
 - `copy()` is deep for the model and shallow for data references, so a copied model that fetched `ss.population('Kenya')` does not fetch it again.
-- `stratify()` changes the model in place and returns it, so it can be chained or passed straight to `ss.Sim`. `sir.stratify(age=..., inplace=False)` returns a stratified copy and leaves `sir` alone, for comparing the two side by side. Stratifying twice by the same dimension is an error ([05-dimensions.md](05-dimensions.md)).
+- `stratify()` changes the model in place and returns it, so it can be chained or passed straight to `ss.Sim`. `sir.stratify(age=..., inplace=False)` returns a stratified copy and leaves `sir` alone, for comparing the two side by side. Stratifying twice by the same dimension is an error, unless it is the same stratification, which does nothing and is noted ([05-dimensions.md](05-dimensions.md)).
 
 ## Not included
 

@@ -103,7 +103,7 @@ Types also do more than catch errors: the inference tools transform parameters a
 
 ## Stochasticity and reproducibility
 
-Three solvers: Gillespie (exact continuous time), chain binomial (Euler-multinomial discrete time), and ODE. **The same model runs on all three.** `overdispersed()` adds extra-demographic noise, and `deterministic()` gives deterministic flows within a stochastic model.
+Three solvers: Gillespie (exact continuous time), chain binomial (Euler-multinomial discrete time), and ODE. **The same model runs on all three**, with exceptions (for example, Gillespie refuses time-varying rates). `overdispersed()` adds extra-demographic noise, and `deterministic()` gives deterministic flows within a stochastic model.
 
 Runs are stored by their exact inputs, so an identical re-run comes from the cache, and results cannot be silently overwritten. Paired scenarios share random numbers, as in Starsim, but at the level of the run and not the agent.
 
@@ -182,7 +182,7 @@ Stratification is the hard part, and the error messages record what was learned.
 - **Alpha, and two languages.** An OCaml front end and Rust back end mean a heavier install than `pip install`, and the interface is still changing.
 - **Small user base.** The decisions are good, but a handful of projects have tested them, not a whole field.
 - **Being explicit makes models longer.** With no hidden multiplication, the user writes `* Pop` factors and full indices by hand. That is the right trade for correctness, at some cost in approachability.
-- **Bare names change meaning.** After stratification, bare names mean global totals, and stratification rewrites global formulas into per-stratum ones. The user has to hold two readings of one name.
+- **Stratifying means rewriting.** A bare name is always the total over strata, and a transition between stratified compartments has to be written with indices (E377), so adding a dimension changes every transition it touches.
 - **Indexing by position is unsafe when dimensions share level names.** camdl checks that a level belongs to the dimension in that slot, but not which dimension an index *variable* came from, so `I[r, a]` with the two crossed passes silently. The spec documents this and recommends named indexing.
 
 ## Implications for the lingua franca

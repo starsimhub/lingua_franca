@@ -21,7 +21,7 @@ authorship:
 
 ## What it's for
 
-epiworld is a fast agent-based epidemic engine (the documentation claims ~30 million agent-days per second), packaged as a header-only C++ library with thin R and Python interfaces. Its two distinguishing features are **several simultaneous diseases** and **a separation of viruses and tools**, which treats pathogens and interventions as the same kind of object attached to agents.
+epiworld is a fast agent-based epidemic engine (the documentation claims ~30 million agent-days per second), packaged as a header-only C++ library with thin R and Python interfaces. Its two distinguishing features are **several viruses in one model** and **a separation of viruses and tools**, which treats pathogens and interventions as the same kind of object attached to agents.
 
 It matters here because `epiworldR` and `epiworldpy` are two front ends over one engine, not parallel implementations, so **a model means the same thing in both languages**. Nothing else in the review can claim that.
 
@@ -63,7 +63,7 @@ Two features stand out.
 
 | Concept | epiworld name | Notes |
 |---|---|---|
-| Agent | agent | With a status (state index), a set of viruses, and a set of tools |
+| Agent | agent | With a status (state index), at most one virus, and a set of tools |
 | State | `add_state(model, name, update_fun)` | Name plus update function; indexed by integer |
 | **Virus** | `virus(name, ...)` with its own rates and `virus_set_state` | A built-in transmissible object attached to agents; a model can carry many |
 | **Tool** | `tool(...)` | A built-in *protective* object attached to agents (vaccine, mask, treatment) with its own effects on susceptibility, transmissibility, recovery, and death |
@@ -77,12 +77,12 @@ Two features stand out.
 
 ## The virus/tool duality
 
-This is the idea most worth taking. An agent carries two collections:
+This is the idea most worth taking. An agent carries two kinds of object:
 
-- **Viruses**: transmissible objects with infection probability, recovery rate, death probability, and a mapping to states.
+- **A virus** (at most one at a time): a transmissible object with infection probability, recovery rate, death probability, and a mapping to states.
 - **Tools**: protective objects with multiplicative effects on susceptibility, transmissibility, recovery, and death.
 
-An agent's susceptibility depends on its tools, and its transmissibility on its viruses and tools. Several diseases and interventions then combine automatically: adding a second virus does not change the first, and a mask reduces susceptibility to all of them.
+An agent's susceptibility depends on its tools, and its transmissibility on its viruses and tools. Several diseases and interventions then combine automatically: a mask reduces susceptibility to every virus. Since an agent has only one virus at a time, two viruses compete for hosts, and co-infection can't be represented.
 
 This differs from Starsim, where diseases are modules with their own state and interventions change that state. For "several pathogens, several protective measures, all multiplicative", it is arguably neater. It is less general (a tool is four multipliers, not arbitrary behavior), and that is why the pieces combine so well.
 
@@ -93,7 +93,7 @@ Discrete steps, unitless. No dates, no dimensional types. Rates are per-step pro
 ## Strengths
 
 - **One engine, two languages, the same results.** A model in `epiworldR` and in `epiworldpy` is the same C++ computation. This is the best multi-language design in the review, and header-only C++ kept it cheap.
-- **Several diseases by design**, through the collection of viruses.
+- **Several competing viruses** in one model, each with its own rates.
 - **Viruses and tools**: pathogens and protective measures as built-in objects on agents, with multiplicative effects that combine automatically.
 - **Three transmission structures over one engine** (network, fully connected, and mixing matrix), chosen by model class. The same disease runs as an ABM or a mixing-matrix model, which is Starsim's route idea, arrived at independently.
 - **Ready-made update functions** (`update_fun_rate`, `update_fun_susceptible`) for common state behaviors.
@@ -109,7 +109,8 @@ Discrete steps, unitless. No dates, no dimensional types. Rates are per-step pro
 - **Update functions are C++ or R functions.** The ready-made ones are simple; anything custom is code, and custom R code crosses into C++.
 - **Tools are limited to four multiplicative effects.** That is why they combine, and anything else (a diagnostic with a result, a treatment with a duration, a screening cascade) needs different machinery.
 - **No dimensional types, no dates, unitless steps.**
-- **Networks are inputs.** An edge list is supplied, and there is no way to describe a network to generate (compare EpiModel's `netest`).
+- **Networks are mostly inputs.** Besides an edge list, there are only small-world and block-model generators (compare EpiModel's `netest`).
+- **One virus per agent**, so no co-infection.
 - **No observation model.** LFMCMC compares summary statistics.
 - **Single institution, modest adoption**, though CRAN and JOSS give it more visibility than most of its size.
 - **A model is a sequence of calls** (`add_state`, `add_param`, `virus_set_state`), not a document.

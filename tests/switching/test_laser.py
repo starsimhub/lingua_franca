@@ -51,13 +51,14 @@ def make_sim(total, days=30, declared=False):
         name      = 'measles',
         **deaths,
     )
-    measles.stratify(patch=ss.levels(ss.geo.geography(names=d.names, populations=d.popsize, distances=d.dist), mobility=ss.geo.Mobility(d.gravity, kind='force')))
+    measles.stratify(patch=ss.geo.geography(names=d.names, populations=d.popsize, distances=d.dist))
+    coupling = ss.contacts(patch=d.gravity.T + np.diag(1 - d.gravity.sum(axis=1))) # What each place (row) receives from each, whatever their sizes, as in LASER
     seeding = None
     if declared: # Three people seeded every 30 days; and age groups, for the life table as compartments
         measles.stratify(age=[0, 5, 15, 30, 50, 70])
         seeding = ss.Delivery(measles.S >> measles.I, capacity=3, when=ss.schedule(every=ss.days(30), start=ss.days(30)), name='seeding')
     people = ss.People(int(d.popsize.sum()), age_data=np.array([ages, pyramid]).T)
-    return ss.Sim(measles, people=people, interventions=seeding, unit='day', stop=days, verbose=0)
+    return ss.Sim(measles, people=people, networks=coupling, interventions=seeding, unit='day', stop=days, verbose=0)
 
 
 def test_laser_declared():

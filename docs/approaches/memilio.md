@@ -79,7 +79,7 @@ Three features stand out.
 | **SDE** | Diffusion-approximation stochasticity | Approximation valid only at moderate-to-large populations |
 | **Graph-ODE / metapop** | Nodes with explicit mobility, including traveler states in transit | Mobility formulation matters (there is a paper on exactly this) |
 | **ABM** | Individual agents with locations and activity-driven contacts | Cost, and calibration difficulty |
-| **Hybrid** | Agents where resolution is needed, metapopulation elsewhere | Coupling semantics at the boundary |
+| **Hybrid** | Agents where or when resolution is needed, a metapopulation or ODE elsewhere (the one that ships switches over time, from agents to ODE) | Coupling semantics at the boundary |
 
 MEmilio has a published paper for nearly every one of these, including *"the Linear Chain Trick in epidemiological models: implications of underlying assumptions for numerical solutions"*. The choice between them is a modeling decision with consequences, and the library is built so they can be compared.
 
@@ -95,7 +95,7 @@ Simulation time is `ScalarType` with an explicit `dt` passed to `simulate()`, an
 
 ## Interventions
 
-Interventions are **dampings on the contact matrix**: `contact_matrix[0].add_damping(0.6, SimulationTime(12.5))` reduces contacts to 60% from day 12.5, and dampings can be combined. Vaccination and testing are extra compartments in the `secirvvs` and `secirts` variants.
+Interventions are **dampings on the contact matrix**: `contact_matrix[0].add_damping(0.6, SimulationTime(12.5))` reduces contacts by 60% from day 12.5, and dampings can be combined. Vaccination and testing are extra compartments in the `secirvvs` and `secirts` variants.
 
 Epydemix's contact-layer interventions are the same design, with the same scope and limit.
 
@@ -114,10 +114,10 @@ Epydemix's contact-layer interventions are the same design, with the same scope 
 
 ## Limitations
 
-- **The model is C++ template code.** Adding a compartment means writing a new model class. There is no model-definition language, and a model cannot be saved or read as data.
+- **The model is C++ template code.** Adding a compartment means writing a new model class. A separate tool, the Model Generator, writes simple ODE models from YAML or TOML, but there is no model-definition language for the rest.
 - **Every model family is a separate implementation.** `ode_seir`, `lct_secir`, `ide_seir`, and `sde_sir` are different C++ classes with different parameters. No single description generates them. This is the gap this project aims to fill, and MEmilio shows how much it costs: a large, well-funded, multi-year effort wrote each paradigm separately.
 - **Hard to get started.** C++17 templates, CMake, and a large API.
-- **No intervention vocabulary** beyond contact-matrix dampings.
+- **No general intervention vocabulary.** Contacts are reduced by dampings, on given dates or when incidence crosses a threshold in a place; testing, masks, quarantine, and vaccination are each built into particular models.
 - **No observation model.** Comparison to data happens outside the library.
 - **Rates are not dimensionally typed**, though time partially is.
 

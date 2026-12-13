@@ -131,7 +131,7 @@ This takes transitions as data further than anything else here: because the mode
 - **The unification is incomplete.** `StochasticEpiModel` uses `set_link_transmission_processes` / `set_node_transition_processes`, and `EpiModel` uses `set_processes`, so a network model is written differently.
 - **No stratification function.** Age structure means writing out `S_child`, `S_adult`, and every process between them by hand, the opposite of summer2.
 - **No dimensional types, no units.**
-- **No intervention vocabulary.** Interventions are time-varying rates.
+- **No intervention vocabulary.** Interventions are time-varying rates, or conditional link transmission for contact tracing.
 - **No observation model or inference.**
 - **Networks need a manually installed C++ package** (`SamplableSet`) for acceptable speed.
 - **Fixed points and eigenvalues do not scale.** Symbolic analysis works for a few compartments and not for a stratified model, where the derivation by hand would also be hardest.

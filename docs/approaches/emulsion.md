@@ -129,7 +129,7 @@ Every element carries a `desc:`, and parameters may carry a `source:` naming the
 | Organization level | `levels:` with `aggregation_type` and `contains` | `compartment`, `IBM`, `hybrid`, `metapopulation`; levels nest (individual → herd → metapopulation) |
 | Process | `processes:` per level | Names the state machines (or grouped processes) that run at that level |
 | State machine | `state_machines:` | States and transitions: the core model structure |
-| Transition | `{from:, to:, rate:}` or `{... proba:}` or `{... duration:}` | **Three ways to specify timing**, converted to the time step automatically |
+| Transition | `{from:, to:, rate:}` or `{... proba:}`, or a `duration:` on the state being left | **Three ways to specify timing**, converted to the time step automatically |
 | Parameter | name with `value`, `desc`, `source` | `value` may be a number or an expression over other parameters and aggregates |
 | Aggregate | `total_I`, `total_population` | Automatically available names for state totals |
 | Prototype | `prototypes:` | Named bundles of initial attribute values: a template for creating individuals |
@@ -156,7 +156,7 @@ No other framework in the review does this. Starsim, EpiModel, and epiworld have
 - **Paradigm as a declared property of a level.** `aggregation_type: compartment | IBM | hybrid` on an otherwise identical model. This proves in practice that the project's central idea can work.
 - **The model is a document.** YAML that people can read, compare between versions, and review without programming. Transitions, the state machine, and initial conditions are all data.
 - **Several levels, each with its own paradigm.** Individual → herd → metapopulation.
-- **Three ways to give timing on a transition**: rate, probability, or duration, converted by the engine.
+- **Three ways to give timing**: a rate or probability on a transition, or a duration on a state, converted by the engine.
 - **Documentation in the model**: `desc:` on everything, and `source:` on parameters recording where a value came from.
 - **Prototypes**: named bundles of initial attributes, a neat way to say "create 100 healthy individuals and 1 infected one".
 - **Parameters as expressions** over other parameters and automatic totals (`total_I`, `total_population`), so the force of infection is visible and not hidden in the engine.
@@ -165,13 +165,13 @@ No other framework in the review does this. Starsim, EpiModel, and epiworld have
 
 ## Limitations
 
-- **YAML makes checking hard.** Checks stop at the file format, expressions sit in strings (`value: 'transmission_I * total_I / total_population'`), there is no editor support or type checking, and errors come from a YAML parser. A dedicated language, like camdl's, avoids these at the cost of readers having to learn it.
+- **YAML makes checking hard.** Beyond the file format, only some mistakes are caught (unknown names, inconsistent splits), expressions sit in strings (`value: 'transmission_I * total_I / total_population'`), there is no editor support or type checking, and errors come from a YAML parser. A dedicated language, like camdl's, avoids these at the cost of readers having to learn it.
 - **No dimensional types.** A rate's units are in its `desc:` string.
 - **The force of infection is written by hand.** `transmission_I * total_I / total_population` is correct here, but nothing checks it, and nothing knows that this transition is an infection. camdl catches this kind of missing-`/N` error.
 - **Totals appear without being declared**, such as `total_I` and `total_population`.
 - **Code add-ons handle what YAML cannot**, and a model using them is no longer only a document.
 - **Small community, on INRAE's GitLab**, mainly in veterinary and plant epidemiology, so it is less known outside that field.
-- **The paradigm switch has undocumented limits.** The examples show `compartment`/`IBM`/`hybrid` on the same simple SIR. What happens with individual attributes that have no compartmental counterpart is not stated in the material reviewed, and this project needs that answered.
+- **The paradigm switch has undocumented limits.** The examples show `compartment`/`IBM`/`hybrid` on the same simple SIR, and the code refuses conditions and aggregate variables in a compartment model. What happens with individual attributes that have no compartmental counterpart is not stated in the material reviewed, and this project needs that answered.
 
 ## Implications for the lingua franca
 

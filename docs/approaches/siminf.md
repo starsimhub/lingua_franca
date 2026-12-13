@@ -12,7 +12,7 @@ authorship:
 | **Language** | R, with generated C compiled at model-definition time |
 | **Paradigms** | Stochastic compartmental (continuous-time Markov chain, Gillespie) on a network of nodes, with scheduled events |
 | **Specification style** | Transitions as strings (`"S -> propensity -> I"`) parsed and compiled to C |
-| **Version reviewed** | 10.1.0 |
+| **Version reviewed** | 10.1.0, re-checked against 11.2.0 |
 | **License** | GPL-3 |
 | **Code** | <https://github.com/stewid/SimInf> |
 | **Docs** | <https://CRAN.R-project.org/package=SimInf> |
@@ -98,7 +98,7 @@ So a real animal-movement register (200,000 dated transfers between holdings) ca
 
 ## Time
 
-`tspan` is the vector of times at which output is recorded. The process is continuous-time Gillespie, so there is no `dt` and no conversion from rates to probabilities. Events are dated by time index.
+`tspan` is the vector of times at which output is recorded. The process is continuous-time Gillespie, so there is no `dt` and no conversion from rates to probabilities. Events and output times can be day numbers or dates.
 
 Continuous time avoids the conversion errors of discrete-time frameworks, at a cost in scale, since Gillespie's cost grows with the number of events.
 
@@ -114,7 +114,7 @@ No dimensional types; propensities are C expressions, and their units are up to 
 - **Real movement data can drive the metapopulation.** No mobility model is needed when a register exists.
 - **Continuous-time Gillespie**, so no time-step conversion errors.
 - **Inference built in**: ABC, particle filter, particle MCMC.
-- **`package_skeleton()`** turns a model into an R package, a good idea for reproducibility that nothing else here offers.
+- **`package_skeleton()`** turns a model into an R package, a good idea for reproducibility that only odin2 and dust2 also offer here.
 - **OpenMP parallelism** across replicates and nodes.
 
 ## Limitations
@@ -123,10 +123,10 @@ No dimensional types; propensities are C expressions, and their units are up to 
 - **The `E` and `N` matrices are hard to read.** Seeing what an event does means reading two matrices alongside the events table. This is the hardest part of an otherwise clear design, and it holds the most important logic.
 - **Gillespie only.** No ODE limit, tau-leaping, or agent-based mode, so large populations are expensive.
 - **No agents.** Individuals in a node are identical, and heterogeneity means adding compartments.
-- **No dimensional types**, and no calendar dates in the core (times are indices).
+- **No dimensional types.**
 - **No intervention vocabulary** beyond events; interventions are parameter changes or scheduled transfers.
 - **Every model is compiled**, so a working C compiler is required.
-- **No observation model**; inference compares to compartment counts through user-supplied functions.
+- **A limited observation model**, given when fitting and not in the model: a Poisson, binomial, or uniform distribution of a count, or a function.
 
 ## Implications for the lingua franca
 

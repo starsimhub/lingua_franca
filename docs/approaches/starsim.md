@@ -135,7 +135,7 @@ Separating *rate*, *probability*, and *frequency* is unusual and worth keeping. 
 
 Durations and rates compose with dates: `ss.date` subclasses `pd.Timestamp`, so a sim can run on real calendar dates, and `ss.datedur` handles the month-length problem that pure float-year arithmetic gets wrong. A `Timeline` gives the same time as `tvec`, `timevec`, `yearvec` (float years), and `datevec` (dates). That is several parallel forms, but output can be had in whatever form the data use.
 
-**Per-module time steps.** Each module has its own `Timeline`, so a within-host progression module can run at `dt = 1 day` while a demographic module runs at `dt = 1 year` in the same sim. The `Loop` interleaves them by absolute time. We found nothing else in the landscape that does this, and it is good evidence that a lingua franca should not assume one global `dt`.
+**Per-module time steps.** Each module has its own `Timeline`, so a within-host progression module can run at `dt = 1 day` while a demographic module runs at `dt = 1 year` in the same sim. The `Loop` interleaves them by absolute time. Only Thanzi La Onse comes close, with a frequency for each event, and it is good evidence that a lingua franca should not assume one global `dt`.
 
 ## Stochasticity and reproducibility
 

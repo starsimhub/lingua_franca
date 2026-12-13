@@ -197,6 +197,7 @@ Each references **Concepts**: a name, a display name, `identifiers` (a mapping o
 5. **A library of model operations**: `stratify`, `rewrite_rate_law`, `simplify_rate_laws`, `aggregate_parameters`, `counts_to_dimensionless`, `deactivate_templates`, `add_observable_pattern`, and `get_observable_for_concepts`. This becomes possible once a model is data, and this project will need it.
 6. **Many formats in and out**: SBML, Petri-net AMR, RegNet AMR, StockFlow AMR, ACSets, bilayer, system dynamics (Vensim/Stella), PySB, and `sympy_ode` (extracting ODE systems from papers). The AMR JSON schemas are designed for exchange, with a `semantics` / `metadata` split.
 7. **`counts_to_dimensionless`**, a named operation that converts a model between counts and proportions, is the kind of step the lingua franca will need, and only MIRA names it.
+8. **It writes Starsim models** (since November 2026), in Starsim's JSON form, which `ss.import_from()` reads.
 
 **Why not a full review:** MIRA translates and transforms models. You do not write models in it, and it has no simulation engine, intervention vocabulary, or observation model. But **it is the closest prior work to this project's goal of conversion**, its Templates can be reused directly, and the project should consider its ontology-identified Concepts.
 

@@ -12,12 +12,12 @@ authorship:
 | **Language** | Python with Numba (and C/OpenMP where needed) |
 | **Paradigms** | Agent-based, spatial/metapopulation, discrete time; large-scale (national to continental) |
 | **Specification style** | A model is a `LaserFrame` of agent properties plus a list of **components**, each with an init and a step function |
-| **Version reviewed** | `laser-core` 0.6.x |
+| **Version reviewed** | `laser-core` 0.6.x, re-checked against 1.0.5 |
 | **License** | MIT |
 | **Code** | <https://github.com/laser-base/laser-core> |
 | **Docs** | <https://docs.idmod.org/projects/laser/en/latest/> |
 | **Paper** | — |
-| **Ecosystem** | `laser-core` plus disease packages: `laser-polio`, `laser-measles` |
+| **Ecosystem** | `laser-core` plus `laser-generic` (SI to SEIRS models, vital dynamics, and immunization) and disease packages: `laser-polio`, `laser-measles`, `laser-cholera` |
 | **Note** | Not in the landscape database; included because it is an IDM framework whose design point differs materially from Starsim's |
 | **Moving to Starsim** | [Conversion guide](../models/laser/index.qmd) |
 
@@ -105,7 +105,7 @@ The migration library is the clearest difference: `gravity`, `competing_destinat
 
 ## Time
 
-Unitless integer timesteps, with dates left to the disease packages (`laser-polio` has date utilities in `utils.py`). There are no dimensional types.
+Unitless integer timesteps, with dates left to the disease packages (`laser-measles` and `laser-cholera` take them). There are no dimensional types.
 
 Scheduling uses `SortedQueue`, a priority queue of future events. `individual`'s `TargetedEvent` and Starsim's `ti_*` arrays do the same thing for the same reason: to avoid checking all agents for something that applies to few.
 
@@ -123,7 +123,7 @@ Scheduling uses `SortedQueue`, a priority queue of future events. `individual`'s
 
 ## Limitations
 
-- **No epidemiological vocabulary in the core.** Diseases, transmission, networks, and interventions are in `laser-polio` and `laser-measles`, written per model. `laser-core` is closer to `individual` than to Starsim in what it provides.
+- **No epidemiological vocabulary in the core.** Diseases, transmission, networks, and interventions are in `laser-generic` and the disease packages. `laser-core` is closer to `individual` than to Starsim in what it provides.
 - **Components declare nothing.** A component does not state which properties it reads or writes, has no lifecycle beyond init and step, and is ordered only by its place in the list.
 - **Order matters, and is not explained.** The list is the order of execution, and nothing states what that order depends on.
 - **Shared state.** All components write columns of one `LaserFrame`. This is fast, and it is what Vivarium's `PopulationView` and value pipelines exist to control.

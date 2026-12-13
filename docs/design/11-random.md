@@ -25,7 +25,7 @@ Consequences:
 
 This is Starsim's mechanism, kept. One shared stream would make every scenario comparison noisier than it needs to be.
 
-**How a draw is made.** Every draw goes through one exact library (`ss.solvers.backends.draws`, compiled by Numba, hidden from users): each count or value is a function of one uniform, by inversion of its CDF where that is cheap (binomial and Poisson up to a mean of 30, negative binomial, exponential, Weibull, normal, lognormal, uniform, discrete choices), so it is monotone in the uniform, which suits common random numbers; otherwise (larger means, gamma, beta) by a rejection sampler whose own uniforms come from a stream seeded by that uniform, so the same uniform still gives the same draw. Uniforms are counter-based (SplitMix64 of a key and an index, the same hash as an agent's CRN uniform). A stochastic compartmental run draws one uniform a count from its generator, and for many groups (`ss.solvers.backends.kernels.row_groups`, 50) a row of counts from one key, with vectorized code. A per-agent draw with CRN is the inverse CDF at the agent's uniform, compiled for the common distributions, and SciPy's for the rest (gamma, beta) and above a mean of 30, so it stays monotone. None of the common distributions is much slower than NumPy's own sampler (measured 2026-10-22; [oct25/backlog/perf_jax.md](../oct25/backlog/perf_jax.md)).
+**How a draw is made.** Every draw goes through one exact library (`ss.solvers.numba.draws`, compiled by Numba, with a copy in Rust that gives the same numbers; hidden from users): each count or value is a function of one uniform, by inversion of its CDF where that is cheap (binomial and Poisson up to a mean of 30, negative binomial, exponential, Weibull, normal, lognormal, uniform, discrete choices), so it is monotone in the uniform, which suits common random numbers; otherwise (larger means, gamma, beta) by a rejection sampler whose own uniforms come from a stream seeded by that uniform, so the same uniform still gives the same draw. Uniforms are counter-based (SplitMix64 of a key and an index, the same hash as an agent's CRN uniform). A stochastic compartmental run draws one uniform a count from its generator, and for many groups (`ss.solvers.numba.compartmental.row_groups`, 50) a row of counts from one key, with vectorized code. A per-agent draw with CRN is the inverse CDF at the agent's uniform, compiled for the common distributions, and SciPy's for the rest (gamma, beta) and above a mean of 30, so it stays monotone. None of the common distributions is much slower than NumPy's own sampler (measured 2026-10-22).
 
 The name MUST come from the declaration's path in the model (its module and attribute names), not from a Python object identity or the order of construction, so that the same model written in either spelling, or in the class form, produces the same draws.
 
@@ -36,7 +36,7 @@ With common random numbers (CRN), the same agent making the same decision gets t
 A per-agent draw is made from the agent's slot and the distribution's stream, so agent 7's uniform for a given decision does not depend on how many other agents drew from that distribution. Each call moves the stream on, so draws are independent between agents, steps, and calls; but an agent who appears twice in the UIDs of one call (two events for one person in a batch) gets the same uniform both times. `rvs(uids, repeats=True)` gives each repeat a uniform of its own (from its own stream, so still common random numbers). It is not checked by default: UIDs from Starsim never repeat, and checking every call would slow draws by 20 to 40%.
 
 - **The slot is the only key.** It is the persistent per-agent index that Starsim already maintains for this purpose: one integer to hash, and it identifies the same agent across scenarios that start from the same population. A newborn's slot is drawn from its parent's stream, so the same birth gets the same slot in both scenarios.
-- **`ss.Sim(crn=False)`** turns CRN off for one sim (`ss.options.crn = False` for every sim), as in Starsim today, for analyses that want independent runs or that compare structurally different models across which agent identity means nothing.
+- **`ss.options.crn = False`** turns CRN off for every sim (`with ss.options.context(crn=False):` for the sims run within the block), as in Starsim 3, for analyses that want independent runs or that compare structurally different models across which agent identity means nothing.
 
 There is no keyword on the sim for this, and no way to key on agent attributes (see [Rejected](#rejected)).
 
@@ -52,9 +52,9 @@ Each built-in module says in its docstring whether it keeps CRN. A module is CRN
 |---|---|
 | Declared diseases (`ss.Disease`, `ss.SIR`, `ss.SEIR`, `ss.SIS`), `ss.Pregnancy`, declared births, deaths, and migration, `ss.geo.Mobility`, mixing pools, deliveries (`ss.Delivery`, `ss.vaccinate()`, `ss.screen()`, `ss.treat()`) and their products | Safe as agents (a compartmental run has no agents to pair) |
 | Diseases written as code (`ss.AgentDisease`, `ssl.AgentSIR` and the other `ssl` diseases), `ss.Births`, `ss.Deaths`, `ss.modify`, analyzers, `ssl.mnch` modules, `ssl.ART` | Safe |
-| `ss.PrenatalNet`, `ss.PostnatalNet`, `ss.BreastfeedingNet`, `ss.RandomNet(method='safe')`, `ssl.DiskNet`, `ssl.StaticNet`, `ssl.NullNet`, `ss.Network` with its edges given | Safe |
+| `ss.PrenatalNet`, `ss.PostnatalNet`, `ss.BreastfeedingNet`, `ss.RandomNet(method='safe')`, `ssl.DiskNet`, `ssl.StaticNet` (and `ssl.SmallWorldNet`, `ssl.ScaleFreeNet`, and `ssl.GridNet`), `ssl.NullNet`, `ss.Network` with its edges given | Safe |
 | `ssl.ClusterNet`, `ssl.HybridNet` | Safe, unless `dynamic=True` and people are born or die |
-| `ss.RandomNet` | Not safe when people are born or die, unless `dynamic=False`: one death rewires almost every edge (pairing by position in a list of all agents) |
+| `ss.RandomNet`, `ssl.GeoNet` | Not safe when people are born or die, unless `dynamic=False`: one death rewires almost every edge (pairing by position in a list of all agents) |
 | `ss.SexualNet`, `ss.DegreeNet` | Not safe when people are born or die: people are paired in turn, so one fewer shifts the partners of those after them |
 | `ssl.HouseholdNet` | Not safe unless `dynamic=False`: the partners who move out are drawn together, without replacement |
 
@@ -82,10 +82,10 @@ sir = ss.Disease(
     init_prev = 0.01,
 )
 sim = ss.Sim(sir, solver='binomial', unit='day', stop=100)
-sim.check_dt()      # halve dt, re-run, and report the change in every result
+sim.check_dt()      # halve the step, re-run, and report the change in every result
 ```
 
-`check_dt()` re-runs the sim at half the timestep (`factor=` for another ratio) and reports how much each result moves, as a share of its largest value. In a run that takes whole steps this covers every effect that is O(dt): the rate-to-probability conversion, the delay of one step between modules, and the effect of module order ([10-execution.md](10-execution.md)). If the results of interest do not move, none of these matters for this model at this timestep. In a stochastic run the change also includes the difference between two runs. It is for sims with declared states and transitions, and does not run automatically; the note that a step is large for a transition names it.
+`check_dt()` re-runs the sim at half the timestep (`factor=` for another ratio; for the chain binomial's default substeps, whose length does not depend on `dt`, with twice as many substeps) and reports how much each result moves, as a share of its largest value. In a run that takes whole steps this covers every effect that is O(dt): the rate-to-probability conversion, the delay of one step between modules, and the effect of module order ([10-execution.md](10-execution.md)). If the results of interest do not move, none of these matters for this model at this timestep. In a stochastic run the change also includes the difference between two runs. It is for sims with declared states and transitions, and does not run automatically; the note that a step is large for a transition names it.
 
 A companion `msim.check_runs()` on a MultiSim, estimating from the variance between runs how many a stated comparison needs, is deferred ([19-open-questions.md](19-open-questions.md#c-deferred-not-in-v1)). With CRN on, a paired comparison of a small change needs fewer runs (how many fewer depends on how far the scenarios diverge), and `check_runs()` is where that would be stated concretely.
 
@@ -95,7 +95,7 @@ A companion `msim.check_runs()` on a MultiSim, estimating from the variance betw
 - **Reporting only the seed.** Necessary, but it does not say which model or parameters were run. The version and the commit do.
 - **A hash of the model as a record of what was run** (`sim.hash()`, removed 2026-10-27). For an analysis that is a script in a repository, the commit or tag already says it, and keeping a normalized form of every model to hash cost more than it told apart.
 - **Common random numbers keyed on agent attributes** (Vivarium's `key_columns: ['entrance_time', 'age']`). The case made for it is comparing populations of different sizes, but a 10,000-agent run and a 100,000-agent run have 90,000 agents with no counterpart, so the runs differ whatever the key. Within one population size the slot already identifies the same agent across scenarios, including agents born during the run. No case was found where attribute keys do better; if one turns up, this can be revisited.
-- **Mandatory CRN.** Some analyses want independent runs; `ss.Sim(crn=False)`, or `ss.options.crn = False` for every sim.
+- **Mandatory CRN.** Some analyses want independent runs: `ss.options.crn = False`.
 - **A strict mode that makes unpaired draws an error.** An unpaired draw keeps its noise, and the comparison is still valid.
 - **Caching results by hash** (camdl's content-addressed runs). It surprises people who expect a re-run to run, a hash cannot see everything custom code depends on, and nobody has asked for it.
 - **Exporting a run as a folder or a package** (SimInf's `package_skeleton()`). A model here is a Python script, which is already the thing to share; `ss.save` covers the rest.

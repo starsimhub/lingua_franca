@@ -9,7 +9,7 @@ authorship:
 
 What has to be tested for the specification's claims to hold, and the models the tests run on.
 
-Justified by [best-practices/paradigm-conversion.md](../best-practices/paradigm-conversion.md) and by the north star in the [root README](../README.md).
+Justified by [best-practices/paradigm-conversion.md](../best-practices/paradigm-conversion.md) and by the north star in the [home page](../index.qmd).
 
 ## The idea
 
@@ -17,7 +17,7 @@ Each claim the specification makes ([README.md](README.md#what-the-specification
 
 The tests are of three kinds:
 
-- **Asserted**: the test fails if the behavior is wrong (the three spellings give the same results; a modifier restores the base value).
+- **Asserted**: the test fails if the behavior is wrong (the two spellings give the same results; a modifier restores the base value).
 - **Recorded**: the result is a published number or table, not a pass or fail (how far an ODE approximation of a network model is from the agent-based run).
 - **Measured against the original**: lines of code and run time for each translation, compared with the framework it came from.
 
@@ -37,7 +37,7 @@ An implementation can be complete in stages. Each level includes the ones before
 
 ## Test suites
 
-Each suite ends with what tests it now. "Not yet tested" means the claim is a hope until a test is written; it is not a claim that the behavior is wrong. The test files are in `tests/`; the model corpus below is `tests/corpus.py`.
+Each suite ends with what tests it now. "Not yet tested" means the claim is a hope until a test is written; it is not a claim that the behavior is wrong. The test files are in the Starsim repo: the core ones in `tests/`, and the slower ones in `tests/devtests/` and `tests/devtests/io/` (a file name can be in both, e.g. `test_deliveries.py`). The model corpus below is `tests/corpus.py`. Tests against other frameworks are in this repo's `tests/` (`conversion/`, `switching/`, `threading/`).
 
 ### 1. Form equivalence
 
@@ -50,24 +50,24 @@ Tested by `test_transitions.py::test_forms` on the SIR (the spellings, a class, 
 
 ### 2. The code and the saved form
 
-- The code an import writes builds the same sim, run on its own, with the same results (`test_io.py::test_code`, on an EMULSION import and on a source with every kind of value an importer gives); an import and its hand translation give the same results (`test_io.py::test_hand`).
-- A sim saved with `ss.save('run.sim', sim)`, before a run or after one, loads with the same results, under every solver (`test_transitions.py::test_load`), and so does every corpus model (`test_io.py::test_save_load`).
+- The code an import writes builds the same sim, run on its own, with the same results (`test_io.py::test_code`, on a source with every kind of value an importer gives); an SIR imported from each format gives the results of the same model written by hand (`test_io.py::test_import`), and an import matches its hand translation (`tests/conversion/` in this repo).
+- A sim saved with `ss.save('run.sim', sim)`, before a run or after one, loads with the same results (`test_transitions.py::test_load`, `test_sim.py::test_save`), and so does one saved partway through (`test_deliveries.py::test_save_load`). Not yet tested on every corpus model.
 - Each export lists what it changed and left out (`ss.errors.LossyExport`): `test_io_export.py` checks the list for Erlang stages, a network, an agent-based sim, and a stratification, and that SBML and odin exports read back with the same results. That the list matches everything missing from the file is not checked.
 
 ### 3. Agreement between solvers, on simple models
 
-For each **simple** corpus model (marked below), every solver is run and compared with the ODE. Agents and the stepped solvers differ from the ODE by an amount of order `dt`, so the comparison is at a fine step (a quarter of a day). The contracts are layered, from exact to statistical:
+For each **simple** corpus model (marked below), every solver is run and compared with the ODE. Agents and the stepped solvers differ from the ODE by an amount of order `dt`, so the comparison is at the model's own step and at a quarter of it. The contracts are layered, from exact to statistical:
 
 | Contract | What is checked | Test |
 |---|---|---|
-| Conservation | Without births, deaths, or flows from or to outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), the number of people is constant, to 1e-9, under `ode`, `binomial`, `gillespie`, and `abm` | `test_contracts.py::test_conservation` |
-| Exact identities | Constant-rate decay under `ode` matches the exponential to 1e-5; a fixed branch share is `p` (exactly under `ode`, within 0.01 under `binomial` and `abm`) | `test_contracts.py::test_identities` |
-| Destinations | The flow to each destination of a transition with several sums to its total, by group too, under every solver; deaths by age along one destination agree with the ODE within 3 standard errors over 20 runs of `binomial`, `gillespie`, and `abm` | `test_results.py::test_destinations`, `test_contracts.py::test_destinations` |
-| Competing exits | Reordering three equal competing exits leaves a third leaving by each, under every solver (including tau-leaping) | `test_contracts.py::test_exit_order` |
-| Stochastic agreement | The mean over time of each state, averaged over a few runs of `binomial`, `gillespie`, and `abm`, is within 5% of the ODE's (wider for some models, each with its reason); a small state is compared with a tenth of the largest | `test_contracts.py::test_solvers_agree` (the simple models; every compartmental corpus model with `pytest -m slow`) |
-| Time in state | A branch probability given the time in the state (an exponential dwell of mean 1 and `p = 1 - exp(-P.time_in)`, so half go each way) within 3 standard errors under `abm`, and a compartmental solver refuses it (`CapabilityError`, and `auto` runs agents); a hazard that grows with it, against a death rate, clears the exact share within 0.01; the agents' expression and a function reading `hpv.P.time_in[uids]` give the same run | `test_transitions.py::test_given_dwell` |
+| Conservation | Without births, deaths, or flows from or to outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), the number of people is constant, to 1e-9, under `binomial`, `gillespie`, and `abm` | `test_contracts.py::test_solvers_agree` (the closed models), `test_joint_states` |
+| Known answers | An SIR's final size is the root of its equation, within 0.005, and a fast epidemic at a daily step follows SciPy's solution to 1e-4 of its peak, under `ode` | `test_transitions.py::test_solvers` |
+| Destinations | The flow to each destination of a transition with several sums to its total, by group too, under every solver | `test_results.py::test_destinations` |
+| Competing exits | Reordering three equal competing exits leaves a third leaving by each, under every solver | `test_contracts.py::test_exits` |
+| Stochastic agreement | The mean over time of each state, averaged over 10 runs of `binomial`, `gillespie`, and `abm`, is the ODE's, within 4 standard errors plus 2% (7% for `binomial`) and an allowance of order `dt`, twice the difference of the ODE's discrete-time model from it; a small state is compared with a tenth of the largest | `test_contracts.py::test_solvers_agree` (every compartmental corpus model) |
+| Time in state | A branch probability given the time in the state, as agents, and refused by a compartmental solver (`CapabilityError`; `auto` runs agents); a clock in a rate | `test_branching.py::test_clocks`, `test_events.py::test_clocks` |
 | Convergence in `dt` | The difference between a stepped solver and the ODE shrinks with `dt`, and `sim.check_dt()` reports it | `test_transitions.py::test_time_values` (one model) |
-| Backend equivalence | A stepped run and a whole run in the kernels draw the same numbers; so do a run stopped and continued, and a run with another sim run in between | `test_contracts.py::test_streams`, `test_streams_across_sims` |
+| Backend equivalence | A stepped run and a whole run in the kernels draw the same numbers; so do a run stopped and continued, and a run with another sim run in between | `test_contracts.py::test_streams` |
 
 The tolerances are stated per test with the reasoning, so that a failure means something. Not yet tested: agreement against known laws with a correction for repeated comparisons, convergence with its observed order, and distributions (peak size and time, dwell times) rather than means. A test at every output time against Monte Carlo standard errors, as an earlier draft asked, is too strong: a finite population and a finite `dt` give a real bias that many runs make significant.
 
@@ -84,12 +84,12 @@ For every approximation in [12-backends.md](12-backends.md#the-standard-approxim
 - with an explicit solver and `ss.options.approximations='error'`, the same request raises `ss.CapabilityError` naming the piece and the approximation that would have been used;
 - with `solver='auto'` and `ss.options.approximations='error'`, the dwell-time model runs as agents, where the dwell time is sampled directly;
 - with `verbose=0` nothing is printed, and the note is still kept in `sim.notes`;
-- `sim.describe()` shows `approx` for that ingredient, before anything is run;
+- `sim.describe()` says what is approximated for that ingredient, before anything is run;
 - a distribution on `beta` or `rel_sus` runs as agents under `'auto'`, and under an explicit `solver='ode'` uses the mean and says so.
 
 For the things with no approximation (contact tracing, transmission trees, agent-only custom code), a compartmental solver raises `ss.CapabilityError` with a message in the shape [15-errors.md](15-errors.md) asks for.
 
-Tested in part by `test_transitions.py::test_auto` and `test_solvers`, `test_kernels.py::test_stages`, and `test_deliveries.py` (agent-only deliveries such as `trace=`); not yet as one suite over every row of the table in 12.
+Tested in part by `test_transitions.py::test_approximations` (each setting of `ss.options.approximations`) and `test_solvers`, `test_kernels.py::test_stages`, and `test_deliveries.py::test_agents_only` (deliveries such as `trace=`); not yet as one suite over every row of the table in 12.
 
 ### 5. Functions: the try-it rule
 
@@ -98,30 +98,30 @@ Tested in part by `test_transitions.py::test_auto` and `test_solvers`, `test_ker
 - Under `'auto'`, the first kind of function leaves the model an ODE and the second makes it agent-based, with the function named in the printed reason.
 - The same three checks for a lazy condition (`eligible = (ppl.age > 65) & ~sir.vaccinated`). A function of the sim that compares ages with a number that is not a bin edge runs in a compartmental model without complaint (each group has the age of its midpoint); the lazy form is checked.
 
-Tested by `test_transitions.py::test_functions` and `test_auto`, `test_deliveries.py::test_conditions`, and the `custom` corpus model in `test_contracts.py::test_solvers_agree` (with `pytest -m slow`).
+Tested by `test_transitions.py::test_functions` and `test_solvers`, `test_deliveries.py::test_conditions`, and the `custom` corpus model in `test_contracts.py::test_solvers_agree`.
 
 ### 6. The ordered loop
 
-- **The loop is shown as a schedule.** `sim.describe()` prints the loop grouped by timestep, one line per module in the order they run; the unrolled list is `sim.loop.to_df()`.
+- **The loop is shown as a schedule.** `sim.describe()` prints the loop grouped by timestep, one line per timestep, with its modules in the order they run; the unrolled list is `sim.loop.to_df()`.
 - **Order is as specified.** `sim.loop.to_df()` matches the table in [10-execution.md](10-execution.md#the-order-of-calls-in-one-step), with modules of one type in the order given.
 - **A within-step chain.** In the screening example of [10-execution.md](10-execution.md#a-within-step-chain), by default interventions come before transmission; after `sim.loop.insert(screen, label='sir.step')`, the screen runs after transmission in the same step, so a person can be infected, tested, and treated on one step (`test_deliveries.py::test_loop_order`, from the order of calls and the results).
 - **Each module sees what earlier ones did.** With `diseases=[syphilis, hiv]` and a modifier of HIV transmissibility conditional on syphilis, a new syphilis infection changes HIV transmission in the same step; with the order reversed, one step later. Not yet tested.
-- **Mutual dependence runs.** Two diseases that each modify the other build and run with no error (the `coinfection` corpus model; `test_deliveries.py::test_coinfection`).
-- **Competing hazards are joint.** Reversing the order of competing transitions out of one state does not change results (suite 3, `test_exit_order`).
+- **Mutual dependence runs.** Two diseases that each modify the other build and run with no error (`test_deliveries.py::test_coinfection_compartments`).
+- **Competing hazards are joint.** Reversing the order of competing transitions out of one state does not change results (suite 3, `test_exits`).
 - **Removals are deferred.** An agent whose death is requested during a step is still visible to every later module in that step and is gone at the next. Not yet tested as such.
 - **Ordering effects are O(dt).** Swapping the order of two modules changes results by an amount that shrinks with `dt` for models where the effect of one module on another within a step is of order `dt` (not, for example, a screen moved before or after the transmission it acts on). Not yet tested.
 
-`test_loop.py` covers the loop's plan, `insert()`, and its plots.
+`test_sim.py::test_loop` covers the loop's steps, `insert()`, and profiling, and `test_module_order` the order of the modules.
 
 ### 7. `ss.modify`
 
-- **Base and effective.** While a modifier is active, reading the array (`sir.rel_sus`) gives the base, and `sir.current_value('rel_sus')` the value with the active modifiers applied (agents only). When the modifier's condition stops holding, or its `when=` schedule ends, the value the engine uses is the base again, exactly, with no bookkeeping by the user (`test_deliveries.py::test_effective`, `test_change`).
-- **Combination.** Set, then multiply, then add, whatever order the modifiers were declared in. Two `set=` modifiers active at the same time give a note, and the later one in the loop is used (`test_deliveries.py::test_modify_where`).
+- **Base and effective.** While a modifier is active, reading the array (`sir.rel_sus`) gives the base, and `sir.current_value('rel_sus')` the value with the active modifiers applied (agents only). When the modifier's condition stops holding, or its `when=` schedule ends, the value the engine uses is the base again, exactly, with no bookkeeping by the user (`test_deliveries.py::test_targets`, `test_change`).
+- **Combination.** Set, then multiply, then add, whatever order the modifiers were declared in. Two `set=` modifiers active at the same time give a note, and the later one in the loop is used (not yet tested).
 - **Assignment goes to the base.** `arr[uids] = x` while a modifier is active changes the base, and the modifier still applies on top (not yet tested).
-- **Any named numeric quantity.** A parameter, `rel_sus` and `rel_trans`, a transition, and a network parameter as a path (`'school.pars.n_contacts'`) work as targets (`test_deliveries.py::test_modify_where`, `test_network_contacts`); a boolean state or a plain number raises a `KeyError` (`test_transitions.py::test_modify`, `test_deliveries.py::test_network_contacts`).
-- **Nothing accepted, then ignored.** A modifier, change, or efficacy that no solver would apply raises a `ValueError` when the sim is built; a disease written as code that overrides `transmit()` gets its modifiers, and a change to an inflow applies under the ODE (`test_deliveries.py::test_applied`).
+- **Any named numeric quantity.** A parameter, `rel_sus` and `rel_trans`, a transition, and a network parameter as a path (`'school.pars.n_contacts'`) work as targets (`test_deliveries.py::test_targets`, `test_connectors.py::test_coded`, `test_diseases.py::test_same_transmission`); a name that is not one raises a `KeyError` (`test_errors.py`).
+- **Nothing accepted, then ignored.** A modifier, change, or efficacy that no solver would apply raises a `ValueError` when the sim is built; a disease written as code that overrides `transmit()` gets its modifiers, and a change to an inflow applies under the ODE (`test_connectors.py` in part).
 - **Acquisition by any rate.** On the Ross-Macdonald model (corpus 12), the bednet idiom `ss.modify(malaria.rel_sus, multiply=0)` and a vaccine of efficacy 1 stop every human infection, `ss.treat` reaches the infected (`Eh`, `Ih`), and `R0()` is the next-generation value with the mosquitoes at their disease-free equilibrium, under `ode` and `abm` (`test_contracts.py::test_acquisition`).
-- **`what_modifies()`** lists every modifier on the target; code that assigns `rel_sus` or `rel_trans` directly is not a modifier, and is not tracked (`test_deliveries.py::test_effective`).
+- **`what_modifies()`** lists every modifier on the target; code that assigns `rel_sus` or `rel_trans` directly is not a modifier, and is not tracked (`test_deliveries.py::test_targets`).
 
 ### 8. Stratification
 
@@ -135,19 +135,19 @@ Tested by `test_transitions.py::test_functions` and `test_auto`, `test_deliverie
 - **Continuous properties stay continuous in an agent-based run** and are binned only for adjustments, conditions, and results.
 - **Space without mobility** builds and runs with no warning.
 
-Tested by `test_transitions.py::test_stratify` (in place, twice, `ss.stratify`, a `ValueError`), `test_dimensions.py` (states that are not people, space, mixing, strains), and `test_deliveries.py::test_vaccinate` and `test_coverage_by_group` (coverage reached in a round, a capacity per day, and coverage over several groups). Not yet tested: `inplace=False` leaving the original's hash unchanged, the aggregation of a contact matrix against one aggregated by hand, and coverage and capacity on 1, 3, and 16 age groups.
+Tested by `test_dimensions.py` (levels, states that are not people, space, mixing, strains) and `test_deliveries.py::test_vaccinate` (coverage reached in a round). Not yet tested: `inplace=False` leaving the original unchanged, the aggregation of a contact matrix against one aggregated by hand, and coverage and capacity on 1, 3, and 16 age groups.
 
 ### 9. Defaults are printed
 
-Every default the library guessed appears in `describe()`, marked `[guessed]` with the rule that produced it. `test_contracts.py::test_guesses_marked` checks, for each row of the guess table in [03](03-states-and-transitions.md#what-is-guessed), one model that triggers the guess (and is marked) and one that does not (and is not); `test_transitions.py::test_describe` checks the text of `describe()` for the SIR. A published expected `describe()` output for each corpus model, diffed so that a change is reviewed, is not yet written.
+Every default the library guessed appears in `describe()`, marked `[Guessed: ...]` with the rule that produced it, or `[Default: ...]`. `test_transitions.py::test_describe` checks the text of `describe()` for a few models. A test of each row of the guess table in [03](03-states-and-transitions.md#what-is-guessed), with one model that triggers the guess (and is marked) and one that does not (and is not), is not yet written. A published expected `describe()` output for each corpus model, diffed so that a change is reviewed, is not yet written.
 
 **Time with no unit.** A model in which nothing has a unit (no `unit=`, no dates, no typed values) runs in timesteps: `stop=100` is 100 steps, `beta=0.3` is per step, results are indexed by step, `describe()` shows no unit, and nothing is printed about days or years. Giving `unit=`, dates, or a typed value gives the sim that unit, and a note says where it came from when it was not given. Typed values with different units alongside bare numbers raise a `TypeError`, since the unit of the bare numbers is not known (`test_transitions.py::test_time`).
 
 ### 10. Reproducibility
 
 - The same model, settings, and seed give identical results on repeated runs on the same machine and library versions, in serial and in parallel (`test_baselines.py`, `test_run.py`).
-- Adding an unrelated module (an analyzer, or a disease that shares no states) does not change another module's draws, whether the run is whole or stepped; two identical modules of one kind have streams of their own (`test_contracts.py::test_streams`), and renaming the variable a module is assigned to does not change its draws (`test_randomness.py::test_names_keep_crn`).
-- With common random numbers, which are keyed on each agent's slot and nothing else, the variance of the difference between a baseline and an intervention scenario is lower than with `ss.options.crn = False` for small perturbations; the pairing weakens once trajectories diverge (`test_randomness.py` checks the streams and `ss.options.crn`; `test_contracts.py::test_crn_pairing` checks, for a declared disease as agents, that the pairing makes the variance of the difference well below that of independent runs. Against `ss.options.crn = False` it is not yet shown: for a declared disease, plain streams keep the scenarios in step too, and over 30 seeds of a small change the two variances were about the same).
+- Adding an unrelated module (an analyzer, or a disease that shares no states) does not change another module's draws, whether the run is whole or stepped; two identical modules of one kind have streams of their own (`test_contracts.py::test_streams`), and renaming the variable a module is assigned to does not change its draws (`test_distributions.py::test_names_keep_crn`).
+- With common random numbers, which are keyed on each agent's slot and nothing else, the variance of the difference between a baseline and an intervention scenario is lower than with `ss.options.crn = False` for small perturbations; the pairing weakens once trajectories diverge (`test_distributions.py` checks the streams, `ss.options.crn`, and that making one agent immune leaves everyone else as they were, which it does not without CRN: `test_crn_one_agent`. The variance itself is not yet tested, and a gain over `ss.options.crn = False` is not yet shown: for a declared disease, plain streams keep the scenarios in step too, and over 30 seeds of a small change the two variances were about the same).
 - A sim is one run. `ss.parallel(sim, n_runs=100)` and `ss.MultiSim(sim, n_runs=100).run()` give runs of the base sim with different seeds, and a result has a run dimension (`.values` is runs by time, `.quantiles()` summarizes across runs) (`test_run.py`, `test_results.py`).
 
 ### 11. Errors
@@ -156,13 +156,13 @@ Each error, warning, and note SHOULD have a minimal example that triggers it, wi
 
 ### 12. Calibration
 
-- On a corpus model with data simulated from known values, each fitting method recovers them: posterior methods cover the truth, and optimizers recover it within a tolerance, with `converged` true (simulation-based calibration, `test_contracts_inference.py::test_sbc`; longer runs with `pytest -m slow`).
-- The JAX log-density equals `sim.loglik()` at three parameter points, to 1e-8, for every corpus model with data; the particle filter's estimate is within its Monte Carlo error of the likelihood and peaks at the same parameter as direct runs (`test_contracts_inference.py::test_jax_loglik`, `test_particle_filter`).
+- On a corpus model with data simulated from known values, each fitting method recovers them: posterior methods cover the truth, and optimizers recover it within a tolerance, with `converged` true (`test_contracts_inference.py::test_sbc`).
+- The JAX log-density equals the sim's log-likelihood (`ss.fitting.loglik()`) at three parameter points, for models with data; the particle filter's estimate is within its Monte Carlo error of the likelihood and peaks at the same parameter as direct runs (`test_contracts_inference.py::test_jax_loglik`, `test_particle_filter`).
 - The printed output names the fitting method and the reason.
 - For an ODE run, the gradient of the results with respect to each parameter, from automatic differentiation, agrees with a finite-difference gradient (`test_gradients.py::test_gradient`).
 - `fit.sim` is a run sim with the fitted values, and the original sim is unchanged.
-- `ss.fitting.compare_models` compares models by their prediction of held-out data, with one measure for all (`test_transitions.py::test_likelihood`).
-- Staged fitting and `sim.sensitivity_analysis()` run (`test_contracts_inference.py::test_staged_and_sensitivity`).
+- `ss.fitting.compare_models` compares models by their prediction of held-out data, with one measure for all (`test_calibration.py::test_stochastic_scoring`).
+- `sim.sensitivity_analysis()` runs (`test_calibration.py::test_fit_start`). Staged fitting (`method=[...]`) is not yet tested.
 
 ### 13. North star
 
@@ -174,7 +174,7 @@ The claim: **a model should never be easier to write without the lingua franca t
 | **Time** | Two numbers for each: the first run in a fresh process, and the best rerun of the same sim, on the same machine, at the same population size, timestep, and duration, taking the original and the lingua franca in turn | Reported. A time fails if the lingua franca is both more than 2x slower and more than 1 s slower. Times are indicative only (they depend on the machine, its load and threading), so each is also called faster, slower, or about the same: about the same if within a factor of 2, or within 0.1 s for a first run (a one-off wait too short to notice) or 1 ms for a rerun (which a fit or sweep repeats thousands of times, so only timer noise is ignored) |
 | **Results** | Compare the translation's results with the original's, to a tolerance stated in the translation | Agree |
 
-The table has one row per translation, failing rows included. A row where the lingua franca is longer or slower is a defect in the design or the implementation and is listed as such, with the reason. It is not hidden, and it is not a reason to drop the translation. The table is published on the "Coming from" pages of the documentation (`docs/coming_from/`).
+The table has one row per translation, failing rows included. A row where the lingua franca is longer or slower is a defect in the design or the implementation and is listed as such, with the reason. It is not hidden, and it is not a reason to drop the translation. The table is published on the home page of this repo's documentation and in [the models' index](../models/index.qmd).
 
 The table SHOULD cover at least one example from each main framework: MEmilio, EpiModel, epydemix, summer2, SimInf, odin, EMULSION, flepiMoP, Atomica, LASER, and Starsim itself.
 
@@ -188,7 +188,7 @@ Not one of the claims, but checked: `test_baselines.py::test_performance_guard` 
 
 ## The corpus
 
-The models are the functions of `tests/corpus.py`, each returning an unrun sim sized to run in seconds, with the solver as a keyword (`corpus.sir(solver='binomial')`); the file also has a small model of each standard pattern of the users in the switching review. Models marked **simple** are used for the solver-agreement test in suite 3 by default; the others with `pytest -m slow`.
+The models are the functions of `tests/corpus.py`, each returning an unrun sim sized to run in seconds, with the solver as a keyword (`corpus.sir(solver='binomial')`); the file also has a small model of each standard pattern of the users in the switching review. Models marked **simple** are exact under every solver. The numbers left out were models tested elsewhere: two diseases that modify each other (`test_deliveries.py`), a sexual network (`test_networks.py`), and a threshold trigger (`test_deliveries.py::test_triggers`).
 
 | # | Model | What it tests |
 |---|---|---|
@@ -200,15 +200,12 @@ The models are the functions of `tests/corpus.py`, each returning an unrun sim s
 | 6 | **An age-stratified SIR with a real contact matrix** (simple) | `stratify` in place and on the sim, `ss.contacts`, aging, a contact matrix aggregated to the model's age groups; `inplace=False` leaves the original untouched |
 | 7 | **A model on patches with gravity mobility**, and the same patches with no mobility | Space as a stratification; commuting as a share of time |
 | 8 | **Vaccination as a stratification plus a transfer** | The disease never mentions vaccination; coverage delivers `f`; capacity is a total |
-| 9 | **Two diseases with `ss.modify` in both directions** (HIV and syphilis) | Mutual dependence; combination rules; base and effective values; `what_modifies()` |
-| 10 | **A sexual-network model** (`ss.SexualNet`) | `'auto'` runs it as agents; `solver='ode'` uses the partner-change model, with a note, and `ss.options.approximations='error'` raises `CapabilityError` |
 | 11 | **Cholera**: one disease whose states include a water reservoir `W` | Counts in rates; `W` declared a count (`ss.State(people=False)`); inflow from `ss.outside` and outflow to `ss.dead`; `'auto'` gives an ODE; adding `n_agents=` makes people agents while the water stays a count; `beta * W` raises a `ValueError` |
 | 12 | **A vector-borne model** (Ross-Macdonald malaria): humans and mosquitoes as states of one disease | Two populations coupled by counts; a seasonal inflow; humans as agents with mosquitoes as three counts; mosquito states left out of `total_pop` and of an age stratification, and split by species with `states=` |
 | 13 | **Screening with follow-up treatment** | The within-step chain: a treatment triggered by the test's outcome (`when=screen.positive`), run after it in the same step; moving a module with `sim.loop.insert` |
 | 14 | **A model with custom code**: a function of the sim in a branch probability that works on age groups | The try-it rule; what `'auto'` chooses. A function that needs `uids` and a `step()` override are in `test_transitions.py::test_functions`, not the corpus |
 | 15 | **A model with outcomes, data, and bounds** (cases, hospitalizations, deaths) | Outcomes as weighted sums of flows with `delay=` and `dur=`; results by name; data matching with `ss.SimData(aliases=)`; `sim.fit()` end to end; `ss.fitting.compare_models` |
-| 16 | **A threshold-triggered intervention**, with `when=` as a function of the sim | `when=` functions. The same policy held for four weeks by an intervention's `step()` (memory) is not yet in the corpus |
-| 17 | **A TB model with a resistance stratification** and acquired resistance as a transfer with `states=` | Strain as a dimension; `ss.transfer` restricted to some states |
+| 17 | **A TB model with drug resistance as a strain** and acquired resistance as a transfer with `states=` | Strains; `ss.transfer` restricted to some states |
 | 18 | **Two diseases in one sim** (flu and RSV) **with age stratified on the sim** | `sim.stratify`; every module gets the same groups; a `ValueError` when two diseases disagree |
 
 ## What these tests do not show

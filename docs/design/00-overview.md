@@ -15,7 +15,7 @@ The language on one page, then the object model behind it. Everything here is sp
 import starsim as ss
 
 # --- ingredients: parameters and states -----------------------------------
-beta = ss.par(0.05, bounds=[0.01, 0.5])     # per day; it has bounds, so it can be fitted
+beta = ss.par(0.012, bounds=[0.002, 0.05])  # per contact; it has bounds, so it can be fitted
 dur  = ss.days(10)
 S, I, R = ss.states(3)                      # named from the variables they are assigned to
 
@@ -23,12 +23,12 @@ S, I, R = ss.states(3)                      # named from the variables they are 
 infection = S >> I @ beta * I               # "S goes to I at rate beta times I"
 recovery  = I >> R @ dur                    # a duration after @ is a mean dwell time
 cases     = ss.outcome(0.5 * infection, delay=ss.days(5))   # half of infections are reported, 5 days later; weekly data is compared with the total over each week
-sir = ss.Disease(infection, recovery, cases, init_prev=0.01)  # names come from the variable names
+sir = ss.Disease(infection, recovery, cases, init_prev=0.0001)  # names come from the variable names
 
 # --- a sim: age groups, the mixing that goes with them, and data attached to results by name
 kw  = dict(stratify=dict(age=[0, 15, 65]), networks=ss.contacts('Kenya'), total_pop=50e6, start='2020-01-01', stop='2021-01-01')
 sim = ss.Sim(sir, data='weekly_cases.csv', **kw)     # the file has a column called 'cases'
-sim.describe()                              # the resolved model, with every guessed default marked (it initializes the sim quietly)
+print(sim.describe())                       # the resolved model, with every guessed default marked (it initializes the sim quietly)
 sim.run()                                   # prints a line saying what is run and how (50,000,000 people, as an ODE), R0, and its notes (e.g. the unit, a day, from the typed values)
 sim.plot()                                  # results, with the data drawn over 'cases'
 
@@ -90,6 +90,7 @@ ss.Sim                          modules, a population, mixing, a timeline, a sol
  ├── people:   ss.People        size, demography, per-agent attributes
  ├── stratifications            dimensions such as age and place (sim.stratify), with ss.geo.Mobility between places
  ├── networks: ss.Network, ss.MixingPool     none given means homogeneous mixing
+ ├── products: ss.Product                what a delivery gives: ss.Vaccine, ss.Diagnostic, ss.Treatment
  ├── modifiers: ss.modify                changes to named quantities while a condition holds, or over time
  ├── loop                       the order modules run in each step (sim.loop)
  └── results                    sim.results, with data attached by name
@@ -127,7 +128,7 @@ Subclassing adds behavior. It does not add vocabulary.
 
 1. **The model is data.** States and transitions are objects, so the diagram, the equations, the stratified model, and the exports are all derived from them. The model itself is its code; besides a saved sim, a declared model can be written as JSON, Starsim's own format, which is read by writing its code ([14-model-spec.md](14-model-spec.md#the-json-form)).
 2. **The solver is chosen for you, and can be changed.** `solver='auto'` picks the simplest, fastest representation that runs the model faithfully: an ODE if every part has a compartmental form, agents otherwise. `solver='ode' | 'binomial' | 'gillespie' | 'tau' | 'abm'` asks for one, and a solver with options is given as one from `ss.solvers` (`solver=ss.solvers.ode(integrator='euler')`). For simple models this is a free run-time choice; for complex models the solver is effectively part of the specification. [12-backends.md](12-backends.md)
-3. **Approximations are stated.** `'auto'` never approximates the mixing and never drops individual-level structure; the one thing it does unasked is represent a non-exponential dwell time by Erlang sub-stages, and it says so. When a solver is asked for that the model does not natively fit, the library uses the standard approximation where one exists and says so in one line; it stops only when there is no sensible approximation. `approximations='error'` makes any approximation an error, and `approximations='allow'` keeps the note in `sim.notes` without printing it. `sir.solvers()` shows which solvers can run a model before anything runs.
+3. **Approximations are stated.** `'auto'` never approximates the mixing and never drops individual-level structure; the one thing it does unasked is represent a non-exponential dwell time by Erlang sub-stages, and it says so. When a solver is asked for that the model does not natively fit, the library uses the standard approximation where one exists and says so in one line; it stops only when there is no sensible approximation. `ss.options.approximations = 'error'` refuses approximations (so `'auto'` runs agents, and a solver asked for by name raises), and `'allow'` keeps the note in `sim.notes` without printing it. `sim.describe()` says which solver was chosen and why before anything runs, and `ss.solvers.solver_table()` lists the rules that decide it.
 4. **Defaults are guessed and printed.** `describe()` shows every guessed dwell-time distribution, unit, and mixing assumption, and which states are people and which are counts. [01-objects.md §`describe()`](01-objects.md#describe)
 
 ## What happens at build time
@@ -139,6 +140,20 @@ Nothing is computed when a model is written. `sim.init()`, which `sim.run()` (an
 3. **Build the population and the results.** The people (agents, or one row per group in a compartmental run), the initial values of every state, the results, and the loop. For a compartmental run with transmission, it prints R0 and the number infectious at the start (`sir: R0 = 3, with 100 infectious at the start`), as a check that the model and its seed are what was meant.
 
 Then `sim.run()` steps through the loop ([10-execution.md](10-execution.md)), in which modules run in a defined, printable order.
+
+## How the code is organized
+
+The implementation (the [`starsim` package](https://github.com/starsimhub/starsim)) has five layers, each building on the ones before it. A model says nothing about how it will run until the third.
+
+| Layer | What it does | In `starsim/` | Specified in |
+|---|---|---|---|
+| 1. Declaration | The words a model is written in, collected into one graph per module, which is completed and checked | `internals/` (`transitions.py`, `expressions.py`, `graph.py`, `parameters.py`, `time.py`, `dimensions.py`, `conditions.py`) | [02](02-types.md)–[05](05-dimensions.md) |
+| 2. Build and orchestration | The sim, its modules, people, results, and loop; many runs | `sim.py`, `run.py`, `people.py`, `results.py`, `internals/loop.py`, `internals/modules.py`, and a file for each kind of module | [01](01-objects.md), [06](06-routes.md)–[11](11-random.md) |
+| 3. Engines | Choosing the solver, then running each graph as a flat program of flows (every compartmental solver steps the same one) or as arrays over agents | `solvers/` (`choose.py`, `compartmental.py`, `agents.py` and its parts, `joint_states.py`) | [10](10-execution.md), [12](12-backends.md) |
+| 4. Speed and gradients | The same runs in compiled code: Numba kernels, with Rust copies that give the same numbers, and the ODE in JAX | `solvers/numba/`, `solvers/rust/`, `solvers/backends/`, `internals/gradients.py` | [12](12-backends.md) |
+| 5. Edges | What builds on a run model: fitting, `describe()` and its relatives, errors, geography and data, importers and exporters, the library, and the command line | `internals/fitting.py`, `internals/display.py`, `internals/errors.py`, `geo.py`, `converters/`, `library/`, and `starsim_cli/` beside the package | [13](13-inference.md)–[16](16-interop.md) |
+
+The developer pages of the Starsim docs describe each layer in detail, starting with [Architecture](https://docs.starsim.org/user_guide/architecture_index.html).
 
 ## Reading order
 

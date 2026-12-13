@@ -12,7 +12,7 @@ authorship:
 | **Language** | Python, over NetworkX |
 | **Paradigms** | Stochastic simulation on networks, **plus** the full hierarchy of analytic ODE approximations to those simulations |
 | **Specification style** | Function calls for the standard models; a pair of directed graphs for custom processes |
-| **Version reviewed** | 1.92 |
+| **Version reviewed** | 1.92, re-checked against 2.1rc1 |
 | **License** | MIT |
 | **Code** | <https://github.com/springer-math/Mathematics-of-Epidemics-on-Networks> |
 | **Docs** | <http://epidemicsonnetworks.readthedocs.io/> |
@@ -91,7 +91,7 @@ Continuous time throughout: Gillespie and the fast event-driven algorithms for s
 - **The model is a pair of directed graphs** that can be read, drawn, and built in code, and that the textbook uses to explain the model.
 - **The spontaneous / neighbor-induced split.** Two kinds of transition, covering SIS, SIR, SEIR, SIRS, competing and cooperating pathogens, and complex multi-status processes. epipack and EpiHiper arrived at the same split independently.
 - **The analytic hierarchy, which runs and can be parameterized from a real network.** Nothing else in the review lets you quantify the cost of a closure assumption.
-- **Conditional / cascading transmission**: `Gillespie_complex_contagion` and conditional link transmission, which is how contact tracing is written.
+- **Conditional / cascading transmission**: `Gillespie_complex_contagion`, in which a node's rate can depend on all its neighbors.
 - **Per-node and per-edge rate heterogeneity**, by attribute weight or by a rate function, with no dependence on status so that the algorithm stays correct.
 - **Fast event-driven algorithms** (`fast_SIR`, `fast_SIS`), orders of magnitude quicker than the general Gillespie implementation.
 - **`estimate_R0` and PGF machinery** for network-theoretic quantities.
@@ -100,12 +100,11 @@ Continuous time throughout: Gillespie and the fast event-driven algorithms for s
 ## Limitations
 
 - **No stratification, no demographics, no interventions.** Rates can vary by node attribute; there is no vocabulary for age structure, births, deaths, vaccination, or treatment.
-- **Networks are inputs.** EoN takes a NetworkX graph. It has no way to describe a network to generate, and no dynamic-network model beyond its temporal-network simulations.
+- **Networks are inputs.** EoN takes a NetworkX graph. It has no way to describe a network to generate, and no dynamic-network model.
 - **The two-graph form takes learning.** Writing "an I–S edge infects the S" as an edge from the pair `('I','S')` to `('I','I')` is precise but needs explaining, and the docstring runs to hundreds of lines.
 - **Only the second node in a pair may change status**, which is stated but limits what can be modeled.
 - **No dimensional types, no dates, no observation model, no inference.**
-- **The analytic and simulation halves have different interfaces.** `Gillespie_simple_contagion(G, H, J, ...)` versus `SIR_heterogeneous_pairwise(Sk0, Ik0, ...)`. The approximations are only implemented for SIS and SIR, not for an arbitrary `H`/`J` process, so the conversion ladder exists for the standard models only.
-- **Maintenance is intermittent**: a five-year gap between 1.1 and 1.2, though 1.92 (2026) is recent.
+- **The analytic and simulation halves have different interfaces.** `Gillespie_simple_contagion(G, H, J, ...)` versus `SIR_heterogeneous_pairwise(Sk0, Ik0, ...)`. Most of the approximations are for SIS and SIR only. Version 2 adds two for an arbitrary `H`/`J` process: heterogeneous pairwise, and edge-based (if nothing returns to a susceptible state).
 
 ## Implications for the lingua franca
 
@@ -114,4 +113,4 @@ Continuous time throughout: Gillespie and the fast event-driven algorithms for s
 3. **Take the rate-modifier restriction seriously.** EoN allows scaling rates per node and per edge but not by node status, as that would break the event-driven algorithm's precomputation. This is a good example of **a solver's limit showing up in the model description**: some rates can be simulated by some algorithms and not others. camdl's capability checks are the general form.
 4. **R₀ from the model plus the network should be a language feature.** `estimate_R0(G, tau, gamma)` and epipack's `get_eigenvalues_at_disease_free_state()` reach the same quantity in two paradigms. If the model is symbolic and the contact structure is declared, the lingua franca can offer this generally, and R₀ is the number the audience asks for.
 5. **A graph is the natural internal form for the disease process.** EoN runs a `DiGraph`, MIRA's `TemplateModel` is a graph, Atomica's transition matrix is an adjacency matrix, and EpiHiper's JSON is an edge list. However it is written, **the disease model is a labeled directed graph over states**, and the design should say so.
-6. **The ladder exists only for standard models.** EoN's approximations cover SIS and SIR, not any `H`/`J` process, because each closure has to be derived. So general paradigm conversion takes a mathematical derivation per class of model, not an automatic step. Where the lingua franca cannot derive a conversion, it should refuse and not approximate silently.
+6. **Most of the ladder exists only for standard models.** Most of EoN's approximations cover SIS and SIR, and only the pairwise and edge-based ones extend to a general `H`/`J` process, because each closure has to be derived. So general paradigm conversion takes a mathematical derivation per kind of closure. Where the lingua franca cannot derive a conversion, it should refuse and not approximate silently.

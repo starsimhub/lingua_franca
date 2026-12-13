@@ -19,11 +19,11 @@ The rule is Starsim's existing one (`ss.Dist` and `ss.normal`, `ss.Rate` and `ss
 
 > **Modules, containers, and base classes are CamelCase. The concrete pieces you put inside a module are lowercase.**
 
-So `ss.Sim`, `ss.MultiSim`, `ss.Disease`, `ss.RandomNet`, `ss.MixingPool`, and `ss.Intervention` are CamelCase, along with the two graph classes `ss.State` and `ss.Transition` and the products `ss.Vaccine`, `ss.Diagnostic`, `ss.Treatment`. Time values, distributions, `ss.par`, `ss.states`, the places outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), the transition constructors, `ss.modify`, `ss.outcome`, the parameter forms, the deliveries, and functions such as `ss.parallel` are lowercase. So are the loaders, which look up named data and return an ordinary object: `ss.population('Kenya')` returns an `ss.People`, and `ss.contacts('Kenya')` a set of `ss.MixingPools`. The tables they read are in `ss.data` (`ss.data.age('Kenya')`, `ss.data.population()`, `ss.data.rates()`, `ss.data.contacts()`, `ss.data.geography()`), which is not listed here, as `ss.geo`'s other names are not.
+So `ss.Sim`, `ss.MultiSim`, `ss.Disease`, `ss.RandomNet`, `ss.MixingPool`, and `ss.Intervention` are CamelCase, along with the two graph classes `ss.State` and `ss.Transition` and the products `ss.Vaccine`, `ss.Diagnostic`, `ss.Treatment`. Time values, distributions, `ss.par`, `ss.states`, the places outside the model (`ss.unborn`, `ss.dead`, `ss.outside`), the transition constructors, `ss.modify`, `ss.outcome`, the parameter forms, the deliveries, and functions such as `ss.parallel` are lowercase. So are the loaders, which look up named data and return an ordinary object: `ss.population('Kenya')` returns an `ss.People`, and `ss.contacts('Kenya')` a set of `ss.MixingPools`. The tables they read are in `ss.internals.data` (`ss.internals.data.age('Kenya')`, `.population()`, `.rates()`, `.contacts()`, `.geography()`), which is not listed here.
 
 ## The names
 
-`ss.` also exports names that are not listed here: the classes and helpers for writing modules as code, `ss.note`, `ss.CapabilityError`, and `ss.AlreadyRunError`. The other errors and warnings that are classes are in `ss.errors` (`ss.errors.AtBound`), the testing and profiling tools in `ss.debugtools`, and everything else in its own submodule (`ss.solvers.Compartmental`, `ss.expressions.Expr`).
+`ss.` also exports names that are not listed here: the classes and helpers for writing modules as code (the arrays `ss.FloatArr`, `ss.IntArr`, `ss.BoolArr`, `ss.BoolState`, `ss.CatArr`, and `ss.TimeArr`, and their base `ss.Arr`; `ss.uids`, `ss.ndict`, `ss.Pars`, `ss.Results`, `ss.Product`, `ss.DynamicNetwork`, `ss.jit`, `ss.register_modules`), small helpers (`ss.demo`, `ss.diff_sims`, `ss.style`, `ss.show`), `ss.warn`, `ss.note`, `ss.CapabilityError`, and `ss.AlreadyRunError`. The other errors and warnings that are classes are in `ss.errors` (`ss.errors.AtBound`), and everything else is in its own submodule: the solvers in `ss.solvers`, the formats in `ss.converters`, the library in `ss.library` (`ssl`), and what users don't need in `ss.internals` (`ss.internals.expressions.Expr`, `ss.internals.debugtools`).
 
 ### Sim and modules
 
@@ -35,14 +35,14 @@ So `ss.Sim`, `ss.MultiSim`, `ss.Disease`, `ss.RandomNet`, `ss.MixingPool`, and `
 | **`ss.person`** | A property of each person, before there are people: `ss.person.age < 15` is a condition, and `expit(b0 + b1*ss.person.urban)` a rate, with each person's value (each group's, as compartments) |
 | `ss.Module` | The one module abstraction; everything below is one |
 | `ss.Disease` | Any disease: declared states and the transitions between them, code (`define_states()`, `step()`), or both. Most states hold people; a reservoir or a vector population is a state that holds a count |
-| **`ss.Strains`** | The strains of a disease, `ss.Disease(..., strains=ss.Strains(['DS', 'RIF'], ...))`, giving `dis.strains`; unpacked into strain objects (`DS, RIF = strains`) for conditions and `move=DS >> (DS, RIF)`. States are shared (one course, sets carried up to `max_strains`) or each strain's own (`shared=False`, or `shared=['Ca']`); strains can also be diseases of their own sharing a natural history (`ss.Strains([hpv16, hpv18])`) |
+| **`ss.Strains`** | The strains of a disease, `ss.Disease(..., strains=ss.Strains(['DS', 'RIF'], ...))`, giving `dis.strains`; unpacked into strain objects (`DS, RIF = strains`) for conditions and `move=DS >> (DS, RIF)`. States are shared: a person has one course, carrying sets of strains up to `max_strains`. Strains with courses of their own are one disease per strain, joined by modifiers or a connector (as `ssl.Dengue`) |
 | **`ss.AgentDisease`** | An `ss.Disease` written as code that runs only as agents, transmitted over the sim's networks (`beta`, `rel_sus`, `rel_trans`, `set_prognoses()`), with hooks overridable one at a time (`transmit()`, `transmissibility()`, `susceptibility()`, `route_betas()`, `set_outcomes()`, `set_congenital()`), and strains (`strains=ss.Strains(...)`, one at a time per person); Starsim 3's `ss.Infection` |
 | `ss.Demographics` | Births, deaths, pregnancy, migration |
 | `ss.Intervention` | Base class for interventions with custom `step()` code |
 | `ss.Connector` | Base class for cross-module `step()` code |
 | `ss.Analyzer` | Base class for extra results |
 
-Starsim's library modules (`ss.SIR`, `ss.SIS`, `ss.SEIR`, `ss.Births`, `ss.Deaths`, `ss.LegacyPregnancy`, the `ss.infection_log` analyzer, and the rest) remain available and are not listed here; they are models written in the language, not part of it. Nor are the error and warning classes (`ss.CapabilityError`, `ss.errors.ImportIncomplete`, and the rest), which are listed in [15-errors.md](15-errors.md): they are what the library says, not what a user writes.
+Starsim's library modules (`ss.SIR`, `ss.SIS`, `ss.SEIR`, `ss.Births`, `ss.Deaths`, `ss.Pregnancy` (with `ss.preterm` for its `preterm=`), the `ss.infection_log` analyzer, and the rest) remain available and are not listed here; they are models written in the language, not part of it. Nor are the error and warning classes (`ss.CapabilityError`, `ss.errors.ImportIncomplete`, and the rest), which are listed in [15-errors.md](15-errors.md): they are what the library says, not what a user writes.
 
 ### States, transitions, parameters, results
 
@@ -50,7 +50,7 @@ Starsim's library modules (`ss.SIR`, `ss.SIS`, `ss.SEIR`, `ss.Births`, `ss.Death
 |---|---|
 | **`ss.State`** | A state, with `people`, `init`, `rel_sus`, `rel_trans`, `infected` (counted in the results `infected` and `prevalence`), `label` |
 | **`ss.states`** | Several states at once, named from the variables they are assigned to: `S, I, R = ss.states(3)`. `ss.states('S I R')` when the names are wanted up front |
-| **`ss.unborn`**, **`ss.dead`**, **`ss.outside`** | Outside the model, the three instances of `ss.transitions.Outside`: where births come from (`ss.unborn >> S`), where deaths go (`I >> ss.dead @ 0.1`), and where people arrive from and leave to alive (`ss.outside >> S`, `S >> ss.outside`); for a count, the same three (mosquitoes emerge from `ss.unborn`, bacteria are shed from `ss.outside`) |
+| **`ss.unborn`**, **`ss.dead`**, **`ss.outside`** | Outside the model, the three instances of `ss.internals.transitions.Outside`: where births come from (`ss.unborn >> S`), where deaths go (`I >> ss.dead @ 0.1`), and where people arrive from and leave to alive (`ss.outside >> S`, `S >> ss.outside`); for a count, the same three (mosquitoes emerge from `ss.unborn`, bacteria are shed from `ss.outside`) |
 | **`ss.stay`** | Staying where one is, as a destination of a split: `ss.Transition(N, {L: p, ss.stay: None}, when=...)` |
 | **`ss.Transition`** | The one transition class; also built by `a >> b @ x` |
 | **`ss.on`** | A trigger: a condition that starts to hold or an event that happens, with `delay=` for a time after an event. `S >> V @ ss.on(ss.person.female & (ss.person.age >= 9))` is the shorthand for a transition's `when=`, and `when=ss.on(screening.positive, delay=ss.months(3))` a delivery three months after an event |
@@ -67,6 +67,7 @@ Starsim's library modules (`ss.SIR`, `ss.SIS`, `ss.SEIR`, `ss.Births`, `ss.Death
 | **`ss.attr`** | A value for each person: drawn or recorded at an event (`when=`), or a value for each event (a dict by event); drawn once (a trait); or derived from others. `init=` is the value before any event: a number, or a distribution or expression drawn for each person when they are made |
 | **`ss.outcome`** | A reported quantity: a weighted sum of flows, delayed (`delay=`), and given a duration (`dur=`) for the number currently in it |
 | `ss.SimData` | A data file or data frame with its columns matched to result names, which `ss.Sim(data=)` makes: `ss.SimData(df, aliases=..., ignore_extra=True)` if it has to be made directly |
+| **`ss.levels`** | The levels of one dimension with their options, for `stratify()`: `ss.levels(['low', 'high'], who=ss.person.age >= 15)` |
 | **`ss.ref`** | A state or transition named by its module and name, before the module is made: `ss.ref('hiv.I')` |
 | **`ss.mother`** | A condition or value read on each unborn agent's mother (`include_born=True`: also on the mothers of those already born), e.g. `ss.mother(syph.I)` (agents) |
 
@@ -93,7 +94,7 @@ Starsim's, with Starsim's names, each given by its moments where it has them (`s
 
 ### Parameter forms
 
-**`ss.by`** (one value per stratum), **`ss.timeseries`** (varies in time), **`ss.seasonal`** (a yearly cycle). The other forms a parameter can take (a number, a typed quantity, a distribution, a function) need no names of their own.
+**`ss.by`** (one value per stratum), **`ss.timeseries`** (varies in time), **`ss.seasonal`** (a yearly cycle), **`ss.now`** (the time now, in arithmetic: `beta0 * 0.97**(ss.now - 1950)`). The other forms a parameter can take (a number, a typed quantity, a distribution, a function) need no names of their own.
 
 ### Mixing and space
 
@@ -102,7 +103,7 @@ Everything spatial is in the submodule `ss.geo`.
 | Name | What it is |
 |---|---|
 | `ss.Network` | Base class for networks |
-| `ss.RandomNet` `ss.SexualNet` | Individual-level networks (Starsim's; who takes part is `who=`, a condition; each edge has a `weight`, and transmissibility is the disease's, by route, not the network's; its other networks are available too, and the library's, e.g. `ssl.StaticNet` for a NetworkX graph). `ss.SexualNet` is partnerships between two groups (`between=`): men and women (`'mf'`, the default), men (`'mm'`), or e.g. sex workers and clients (`('fsw', 'client')`), with acts per unit time in each, as in Starsim 3 (people with no partner are paired), or with a target number of partners at a time (`n_contacts`, `concurrency`, `max_contacts`). Partnerships between anyone (needle sharing), and EpiModel's targets (`match=`), are the library's `ss.DegreeNet`; more structured sexual networks are STIsim's |
+| `ss.RandomNet` `ss.SexualNet` **`ss.DegreeNet`** | Individual-level networks (Starsim's; who takes part is `who=`, a condition; each edge has a `weight`, and transmissibility is the disease's, by route, not the network's; its other networks are available too, and the library's, e.g. `ssl.StaticNet` for a NetworkX graph). `ss.SexualNet` is partnerships between two groups (`between=`): men and women (`'mf'`, the default), men (`'mm'`), or e.g. sex workers and clients (`('fsw', 'client')`), with acts per unit time in each, as in Starsim 3 (people with no partner are paired), or with a target number of partners at a time (`n_contacts`, `concurrency`, `max_contacts`). Partnerships between anyone (needle sharing), and EpiModel's targets (`match=`), are `ss.DegreeNet`, whose subclass `ss.SexualNet` is; more structured sexual networks are STIsim's |
 | `ss.MixingPool` | Group-level mixing; `ss.MixingPool(n_contacts=10)` with no groups is homogeneous (several together are `ss.networks.MixingPools`, which `ss.contacts` returns) |
 | **`ss.contacts`** | A contact matrix as mixing pools: a named one, `ss.contacts('Kenya')`, a matrix with its own age groups (`ss.contacts(M, ages=[...])`), one by a dimension (`ss.contacts(risk=M)`, `ss.contacts(age=A, area=B)`), or one matrix over several dimensions together (`dims=[...]`). A matrix is read as a contact survey, row `i` the contacts of a person in group `i` |
 | **`ss.geo.geography`** | A geography: names, populations, centroids, distances; named (`ss.geo.geography('Kenya', level=1)`) or given directly |
@@ -117,7 +118,7 @@ Everything spatial is in the submodule `ss.geo`.
 |---|---|
 | **`ss.modify`** | While a condition holds (`who=`), and when (`when=`, e.g. `ss.schedule(start=, stop=)`), multiply, add to, or set a named quantity |
 | **`ss.immunity`** | Protection between strains, combined by a rule: what protects is `due_to=` (a state, or an attribute), the quantity it lowers is the keyword and the protection its value, a matrix (rows from, columns against) or a number (`ss.immunity(due_to=R, protection=m, combine='sum')`, where 1 is full protection); for `ss.Strains(immunity=)` |
-| **`ss.Vaccine`** **`ss.Diagnostic`** **`ss.Treatment`** | Products: nouns for things (Starsim 3's `ss.Vx`, `ss.Dx`, `ss.Tx` remain only as base classes for products written as code, not as aliases; `ss.Diagnostic` was `ss.Test`, renamed so that no product and delivery differ only by case) |
+| **`ss.Vaccine`** **`ss.Diagnostic`** **`ss.Treatment`** | Products: nouns for things (Starsim 3's `ss.Vx`, `ss.Dx`, `ss.Tx` are gone; a product written as code is a subclass of `ss.Product` with an `administer()`) |
 | **`ss.Event`** | Something that happens to people (a move, a counter, a visit), to whom (`who=`), when (`when=`), and to how many (`n=` at most each time, `p=` each) |
 | **`ss.Delivery`** | An event that delivers a product (or a move), with `coverage=` and `capacity=` for how many it reaches, and what only interventions need (`trace=`, `skip_reached_within=`, `disease=`) |
 | **`ss.vaccinate`** **`ss.screen`** **`ss.treat`** | Deliveries of a product: verbs, subclasses of `ss.Delivery` |
@@ -128,11 +129,11 @@ Everything spatial is in the submodule `ss.geo`.
 
 ### Running, comparing, saving
 
-`ss.MultiSim` (several runs of a sim, or several sims, whose results have a run dimension; one sim given to it is one run), `ss.parallel` (the one way to run many: `ss.parallel(sim, n_runs=100)` for replicates, `ss.parallel({'Baseline': s1, 'Vaccine': s2})` for scenarios, labeled by a dict, with `workers=` the number of processes), `ss.options` (Starsim's global options; `ss.options.crn = False` turns common random numbers off for every sim, and `ss.Sim(crn=False)` for one, `ss.options.threads` (`STARSIM_THREADS`) is the threads of Starsim's own passes and particle filters, and `ss.options.blas_threads` BLAS's), `ss.load` (a sim saved by `ss.save`, or a model in another framework's format), `ss.save` (a sim with its results), **`ss.compile`** (compile the compartmental solvers ahead of time, e.g. in a Docker image or before a calibration; until then, small runs are taken uncompiled, with the same results; `ss.compile(check=True)` says what is compiled). A **solver** is the method a run takes (`ode`, `binomial`, `gillespie`, `tau`, `abm`); the **backend** is how its numbers are computed (`ss.options.backend`, `STARSIM_BACKEND`: `'auto'`, `'rust'`, `'numba'`, `'python'`, or `'jax'`). "Engine" and "kernels" are internal words, for a module's runnable form and the compiled functions.
+`ss.MultiSim` (several runs of a sim, or several sims, whose results have a run dimension; one sim given to it is one run), `ss.parallel` (the one way to run many: `ss.parallel(sim, n_runs=100)` for replicates, `ss.parallel({'Baseline': s1, 'Vaccine': s2})` for scenarios, labeled by a dict, with `workers=` the number of processes), `ss.options` (Starsim's global options; `ss.options.crn = False` turns common random numbers off for every sim, and `with ss.options.context(crn=False)` for some, `ss.options.threads` (`STARSIM_THREADS`) is the threads of Starsim's own passes and particle filters, and `ss.options.blas_threads` BLAS's), `ss.load` (a sim saved by `ss.save`), `ss.save` (a sim with its results), **`ss.import_from`** and **`ss.export_to`** (a model in another framework's format, [16-interop.md](16-interop.md)), **`ss.compile`** (compile the compartmental solvers ahead of time, e.g. in a Docker image or before a calibration; until then, small runs are taken uncompiled, with the same results; `ss.compile(check=True)` says what is compiled). A **solver** is the method a run takes (`ode`, `binomial`, `gillespie`, `tau`, `abm`); the **backend** is how its numbers are computed (`ss.options.backend`, `STARSIM_BACKEND`: `'auto'`, `'rust'`, `'numba'`, `'python'`, or `'jax'`). "Engine" and "kernels" are internal words, for a module's runnable form and the compiled functions.
 
 ### Types you get back or subclass
 
-`ss.Result` (with `ss.FlowResult`, `ss.StockResult`, and `ss.RatioResult` for its kinds), `ss.Timeline`, `ss.Rate`, `ss.TimePar`, all Starsim's. Users rarely construct these. The base classes and machinery behind them are in their submodules (`ss.modules.Base`, `ss.loop.Loop`, `ss.sim.SimPars`, `ss.parameters.Pars`).
+`ss.Result` (with `ss.FlowResult`, `ss.StockResult`, and `ss.RatioResult` for its kinds), `ss.Timeline`, `ss.Rate`, `ss.TimePar`, all Starsim's. Users rarely construct these. The base classes and machinery behind them are in their submodules (`ss.internals.modules.Base`, `ss.internals.loop.Loop`).
 
 Fitting is the submodule `ss.fitting`, which `import starsim` does not import (its first use does), so its names are not listed here: `ss.fitting.Fit`, what `sim.fit()` returns (called `fit` below), `ss.fitting.compare_models` (fit and compare by out-of-sample prediction), `ss.fitting.method` (a fitting method with its settings, for a stage of `sim.fit(method=[...])`), and `ss.fitting.maximize` and `ss.fitting.minimize` (the goal of `sim.optimize()`, which reallocates spending between programs: `sim.optimize(ss.fitting.maximize('all_vs', at=2030))`). (Starsim 3's `ss.Calibration` is removed.)
 
@@ -144,16 +145,16 @@ Fitting is the submodule `ss.fitting`, which `import starsim` does not import (i
 | A state or a sum of states | **`n`** **`n_infectious`** **`frac`** **`total`** **`time_in`** **`progress`** **`enter`** **`exit`** |
 | A product that people hold (`ss.Vaccine`, `ss.Treatment`) | **`held_frac`** |
 | A transition | **`to`** **`incidence`** **`uids`** **`ever`** **`n_times`** **`since`** |
-| A modifiable quantity (`sir.rel_sus`, a parameter) | **`current_value()`** |
-| `ss.Sim` | `init` `run` (`until=`, `verbose=`) `plot` `summarize` `to_df` `loop` `results` `modules` (every module, a list) `custom` (those of no standard kind) **`describe`** **`stratify`** `to_json` **`fit`** **`optimize`** **`sensitivity`** **`check_dt`** **`what_modifies`** **`new`** **`restart`** **`gradient`** **`to_synthetic_data`** |
+| A disease | **`current_value()`** (a modifiable quantity with its modifiers, `sir.current_value('rel_sus')`) **`equilibrium`** **`deriv`** |
+| `ss.Sim` | `init` `run` (`until=`, `verbose=`) `plot` `summarize` `to_df` `loop` `results` `modules` (every module, a list) `custom` (those of no standard kind) **`describe`** **`diagram`** **`equations`** **`stratify`** **`add_module`** `to_json` `save` **`fit`** **`optimize`** **`sensitivity_analysis`** **`log_density`** **`branching`** **`check_dt`** **`what_modifies`** **`new`** **`restart`** **`gradient`** **`to_synthetic_data`** **`solver`** **`solver_reason`** **`perf_profile`** |
 | `sim.loop` | `insert` `to_df` `plot` |
 | A result | **`select`** **`by`** **`cum`** `resample` `sum` |
 | A result of an `ss.MultiSim`, which has a run dimension | **`quantiles`** `values` |
 | An `ss.MultiSim`, which is what `ss.parallel` returns | `run` `plot` `summarize` `to_df` `results` **`diff`** |
-| `fit` | **`sim`** `pars` `plot` `summarize` `to_df` **`project`** **`samples`** **`loglik`** **`mismatch`** |
+| `fit` | **`sim`** `pars` **`objective`** `plot` `summarize` `to_df` **`project`** **`samples`** **`loglik`** **`mismatch`** |
 | What `ss.fitting.compare_models` returns | **`fits`** `plot` `summarize` `to_df` |
 
-The split is deliberate: `describe`, `diagram`, `equations` are about the model (each returns text that shows itself at a prompt or in a notebook, and is printed with `print()` in a script); `plot`, `summarize`, `to_df` are about results, as in Starsim. `values` is Starsim's name for the array behind a result; on a MultiSim result it is the full runs-by-time array. `.n` is the number in a state in each place (`(w*I).n` with each person counted by `w`, and `.n_infectious` by their infectiousness; a condition has `.n` too, `(hiv.L | hiv.A).n`), and `.total` in the whole population; `.frac` is the share; `.time_in` is the time each person has spent in it (in `p=` and rates out of it). On a transition with several destinations, `.X` is the flow to its destination `X` (`cin.X`, read `res.cin.X`), not a new name. Reading `sir.rel_sus` gives the base value; `sir.current_value('rel_sus')` gives it with the active modifiers applied (agents only). `msim.check_runs()` is deferred and not listed.
+The split is deliberate: `describe`, `diagram`, `equations` are about the model (`describe` and `equations` return text that shows itself at a prompt or in a notebook, and is printed with `print()` in a script; `diagram` a figure); `plot`, `summarize`, `to_df` are about results, as in Starsim. `values` is Starsim's name for the array behind a result; on a MultiSim result it is the full runs-by-time array. `.n` is the number in a state in each place (`(w*I).n` with each person counted by `w`, and `.n_infectious` by their infectiousness; a condition has `.n` too, `(hiv.L | hiv.A).n`), and `.total` in the whole population; `.frac` is the share; `.time_in` is the time each person has spent in it (in `p=` and rates out of it). On a transition with several destinations, `.X` is the flow to its destination `X` (`cin.X`, read `res.cin.X`), not a new name. Reading `sir.rel_sus` gives the base value; `sir.current_value('rel_sus')` gives it with the active modifiers applied (agents only). `msim.check_runs()` is deferred and not listed.
 
 A simple SIR uses four of these names: `ss.states`, `ss.Disease`, `ss.Sim`, and `run` (five with `plot`, and `ss.days` if the duration is typed). A stratified, calibrated national model with interventions uses perhaps forty.
 
@@ -163,39 +164,39 @@ Keywords are not listed above, but they are vocabulary too, so the main sets are
 
 | On | Keywords |
 |---|---|
-| `ss.Sim` | the model (a module or a list of modules) as the first argument; `networks` `people` `total_pop` `n_agents` `start` `stop` `dur` (the length of the run; any two of the three give the third, and all three may be given if they agree) `dt` `unit` `solver` (a name, or `ss.solvers.ode(integrator=, substeps=, dwells=)`, `ss.solvers.binomial(substeps=)`, `ss.solvers.abm(stepping=, rescale=, keep_times=)`) `stratify` (one dict of dimensions) `rand_seed` `verbose` `interventions` `connectors` `analyzers` `data` `pars` (the model's parameters, and the sim's settings and modules, told apart by name) `group_results` `cross_deliveries` `aging` (`True`, `False`, or `'cohort'`) `label`; plus `diseases`, `demographics`, `modules` as in Starsim. `sim.pop_scale` is read-only, `total_pop / n_agents` |
-| `ss.MultiSim`, `ss.parallel` | the sims (or a dict of them by label); `n_runs` `pars` `priors` `workers` `until` `verbose` `shrink` |
+| `ss.Sim` | the model (a module or a list of modules) as the first argument; `networks` `people` `total_pop` `n_agents` `start` `stop` `dur` (the length of the run; any two of the three give the third, and all three may be given if they agree) `dt` `unit` `solver` (a name, or `ss.solvers.ode(integrator=, substeps=, dwells=)`, `ss.solvers.binomial(substeps=)`, `ss.solvers.abm(stepping=, rescale=, keep_times=)`) `stratify` (one dict of dimensions) `rand_seed` `verbose` `interventions` `connectors` `analyzers` `data` `pars` (the model's parameters, and the sim's settings and modules, told apart by name) `group_results` `cross_deliveries` `aging` (`True`, `False`, or `'cohort'`) `branching` `copy_inputs` `label`; plus `diseases`, `demographics`, `modules`, `custom`. `sim.pop_scale` is read-only, `total_pop / n_agents` |
+| `ss.MultiSim`, `ss.parallel` | the sims (or a dict of them by label); `n_runs` `pars` `priors` `inplace` `workers` `until` `verbose` `shrink` `die` |
 | `ss.Disease` | the transitions and outcomes by position, or as `transitions` `outcomes` `results` (each positional form has a keyword alternative); `name` `dt` `init_prev` (a share, up to 1) `init` `init_n` (a number of people) `default_state` `strains` `stratify` `solver` (its own `ss.solvers.abm(stepping=)`) `rel_sus` `rel_trans` (a distribution, each person's own value; also on `ss.AgentDisease`), and one keyword per member. An instance of a declared disease takes extra states, transitions, and outcomes beside its class's |
 | `ss.State` | `name` `people` `init` `init_n` `rel_sus` `rel_trans` `infected` `keep_time` `label` |
-| `ss.Transition` | `source` `dest` `rate` `dur` `p` `stages` `who` (who it applies to) `when` (an event, `ss.on(event, delay=)`, or a condition that triggers it; `@ ss.on(...)` is its shorthand) `acquisition` `per_strain` (`'each'` or `'first'`) `move` `increment` `min_stay` `name` `label` |
-| `ss.birth` | `rate` (per person) or `when` (an event), `children` `p_female` |
+| `ss.Transition` | `source` `dest` `rate` `dur` `p` `stages` `who` (who it applies to) `when` (an event, `ss.on(event, delay=)`, or a condition that triggers it; `@ ss.on(...)` is its shorthand) `acquisition` `per_strain` (`'each'` or `'first'`) `move` `increment` `min_stay` `noise` (random variation of the rate) `capacity` (the most its destination holds) `name` `label` |
+| `ss.birth` | `rate` (per person) or `when` (an event), `children` `p_female` `rate_per` (how many people the rate is per, e.g. 1000) `rel_birth` `mothers` `min_age` `max_age` |
 | `ss.immigration` | `n` (a number of people per unit time) |
-| `ss.migration` | `rate` (per person, of either sign, or a place) |
-| `ss.death`, `ss.emigration` | `rate` `dur`; `lifetable` (`ss.death`) |
+| `ss.migration` | `rate` (per person, of either sign, or a place) `rate_per` |
+| `ss.death`, `ss.emigration` | `rate` `dur` `rate_per`; `lifetable` `rel_death` (`ss.death`) |
 | `ss.transfer` | a dict of the dimension and its pair of levels (or `increment`, for a counter), `rate` `dur` `p` `states`, and the delivery keywords |
 | `ss.par` | `bounds` `prior` `source` `doc` |
 | `stratify` (on a model or a sim) | dimensions only, any number, each its levels (a dict of shares) or `ss.levels(levels, states=, who=, kind=, mobility=, fractions=, rel_sus=, rel_trans=)`; `inplace` |
-| `ss.Strains` | the strains (names, a dict of values by strain, or diseases), `shared` `immunity` `max_strains` `transmit` `fractions` `name` `label`, and values by parameter |
+| `ss.Strains` | the strains (names, or a dict of values by strain), `immunity` `max_strains` `transmit` `fractions` `name` `label`, and values by parameter |
 | `ss.immunity` | `due_to` `protection` `combine` |
-| `ss.modify` | `multiply` `add` `set` `efficacy` `frac` `network` `who` `when` (`ss.schedule(start=, stop=)`, or a function of the date) `until` (a condition, or a duration to hold) `name` |
-| `ss.Event` | what happens (a move, a counter, or nothing, a visit) first; `who` `when` `n` `p` `strain` `increment` `name` `label` |
-| Deliveries (`ss.Delivery`, `ss.vaccinate`, `ss.screen`, `ss.treat`) | the product (or a move) first; `who` (who is eligible: a condition on people or on the population, a function of the sim, `ss.at_age()`, joined with `&`) `when` (nothing for routine; a time or a list of times; an event; `ss.on(event, delay=)`; a function of the date; or `ss.schedule()`) `coverage` `capacity` (a number, a rate, or `ss.capacity(n, priority=, queue=)`) `strain` `increment` `trace` `skip_reached_within` `disease` |
+| `ss.modify` | `multiply` `add` `set` `efficacy` `frac` `network` `who` `when` (`ss.schedule(start=, stop=)`, or a function of the date) `until` (a condition, or a duration to hold) `start` `stop` `name` |
+| `ss.Event` | what happens (a move, a counter, or nothing, a visit) first; `who` `when` `start` `stop` `n` `p` `rate` (instead of `p`) `strain` `increment` `name` `label` |
+| Deliveries (`ss.Delivery`, `ss.vaccinate`, `ss.screen`, `ss.treat`) | the product (or a move) first; `who` (who is eligible: a condition on people or on the population, a function of the sim, `ss.at_age()`, joined with `&`) `when` (nothing for routine; a time or a list of times; an event; `ss.on(event, delay=)`; a function of the date; or `ss.schedule()`) `start` `stop` `coverage` `rate` (instead of `coverage`: those eligible reached per unit time) `capacity` (a number, a rate, or `ss.capacity(n, priority=, queue=)`) `strain` `increment` `trace` `skip_reached_within` `disease` |
 | `ss.schedule` | `at` (times, or a function of the date; also by position, except a lone duration) `every` `start` `stop`; none for every step |
 | `ss.on` | the event or condition; `delay` |
-| Products | `efficacy` `waning` `cost` (all); `leaky` (`ss.Vaccine`); `sensitivity` `specificity` `result_delay` `detects` `outcomes` (`ss.Diagnostic`); `cure` (a probability, a dict by state, or a dict by what it moves people along) and `moves` (moves that are not cures) (`ss.Treatment`) |
+| Products | `cost` (all); `efficacy` `waning` `doses` `during` (`ss.Vaccine`, `ss.Treatment`); `leaky` (`ss.Vaccine`); `sensitivity` `specificity` `result_delay` `detects` `outcomes` (`ss.Diagnostic`); `cure` (a probability, a dict by state, or a dict by what it moves people along) and `moves` (moves that are not cures) (`ss.Treatment`) |
 | `ss.outcome` | `delay` `dur` `likelihood` |
 | `ss.SimData` | `aliases` `ignore_extra` |
 | `ss.MixingPool` | `n_contacts` `source` `target` |
 | `ss.SexualNet` | `between` (`'mf'`, `'mm'`, or a pair of groups) `dur` `acts` `participation` `debut` `n_contacts` `concurrency` `max_contacts` `match` |
 | `ss.geo.Mobility` | `matrix` `kind` `away` |
 | `ss.geo.gravity`, `ss.geo.radiation` | `kind` `away` (and `source_power` `dest_power` `distance_power` `scale` for gravity, `scale` for radiation) |
-| `ss.contacts` | a matrix, a country, or a matrix by dimension as a keyword (`risk=M`); `ages` `dims` `name` `study` `layer` `unit` |
-| `ss.RandomNet` | `n_contacts` (the same for everyone; a distribution gives the shape) `dur` (in the sim's unit when a bare number; one step by default) `who` `memory` |
+| `ss.contacts` | a matrix, a country, or a matrix by dimension as a keyword (`risk=M`); `ages` `dims` `name` `study` `layer` `unit` `copy` |
+| `ss.RandomNet` | `n_contacts` (the same for everyone; a distribution gives the shape) `dur` (in the sim's unit when a bare number; one step by default) `who` `dynamic` `method` `remove_self_loops` `memory` |
 | Networks | `sides` (and `net.directions`, which follow from them; `between` on `ss.SexualNet`); `who` for who takes part |
 | `sim.fit` | `pars` `data` `weights` `likelihood` (a distribution for every series, a dict by series, or `False`) `loss` `penalty` `method` (a name, `ss.fitting.method(name, **settings)`, or a list) `rand_seed`, and the settings of the method named (`sim.fit(method='nuts', draws=1000)`) |
-| `ss.fitting.method` | the name, and the method's own settings (e.g. `n_trials`, `draws`, `chains`, `particles`, `samples`, `n_runs`, `reseed`, `require_jax`, `workers`) |
-| `sim.optimize` | `goal` (`ss.fitting.maximize(result, at=)` or `ss.fitting.minimize(...)`) `total` `start` `spend` `bounds` `target` |
-| `ss.fitting.compare_models` | `data` `holdout` `folds` |
+| `ss.fitting.method` | the name, and the method's own settings (e.g. `n_trials`, `draws`, `chains`, `particles`, `samples`, `n_runs`, `reseed`, `require_jax`, `workers`); one it does not take is an error listing those it does |
+| `sim.optimize` | `goal` (`ss.fitting.maximize(result, at=)` or `ss.fitting.minimize(...)`) `total` `start` `spend` `bounds` `target` `maxiter` |
+| `ss.fitting.compare_models` | `data` `holdout` `folds` `n_runs` |
 
 ## Slots and their types
 
@@ -213,7 +214,7 @@ A bare number in any of these slots takes the slot's type and the sim's unit ([0
 | `init_n=` | a number of people; on the disease, a dict of these by state name | `ss.State`, `ss.Disease` |
 | `init_prev=` | a share of people, up to 1 (above 1 raises, pointing to `init_n=`) | `ss.Disease` |
 | `n_contacts=` | a mean: a count of contacts, the same for everyone (`ss.RandomNet`, `ss.MixingPool`, a matrix of `ss.networks.MixingPools`, `ssl.HybridNet`'s layers), or a target or a size that is a Poisson mean (`ss.DegreeNet`, `ss.SexualNet`, `ssl.ClusterNet(cluster_size=)`); a distribution gives the shape | networks, mixing pools |
-| `acts=` | on lasting partnerships, an error (it would be acts per step): give a frequency, e.g. `ss.freqperweek(2)` (or a rate) | `ss.SexualNet`, `ss.DegreeNet` |
+| `acts=` | an error (it would be acts per step): give a frequency, e.g. `ss.freqperweek(2)` (or a rate), the same in every partnership, or a distribution of them | `ss.SexualNet`, `ss.DegreeNet` |
 | `frac=` | the fraction of acts (or contacts) a modifier acts on | `ss.modify` |
 | `coverage=` | a fraction of the eligible people | deliveries, `ss.transfer` |
 | `capacity=` | a number per round (or step), or a rate per unit time (required for routine delivery); `ss.capacity(n, priority=, queue=)` for a priority or a queue | deliveries |
@@ -224,7 +225,7 @@ A bare number in any of these slots takes the slot's type and the sim's unit ([0
 | `every=` | a duration | `ss.schedule` |
 | `away=` | a fraction of time | `ss.geo.Mobility`, `ss.geo.gravity`, `ss.geo.radiation` |
 | `multiply=`, `add=`, `set=` | a multiplier, or a value in the target's own type | `ss.modify` |
-| `when=` (a time), `at=`, `start=`, `stop=` | a calendar year (a bare number from 1800 on; one between 1000 and 1800 warns that it is ambiguous), or a date; or a duration, that long after the sim's start (`ss.days(10)`, in a list or not; in a sim with no calendar, a time from 0), except the sim's own `stop=`, where a duration in a sim with a calendar is an error suggesting `dur=`; a duration of 1800 years or more is that calendar year. A time outside the sim raises a `ValueError` | `ss.schedule`, deliveries and events, `ss.modify`, `ss.timeseries`, a module's `start=`, `sim.run(until=)` |
+| `when=` (a time), `at=`, `start=`, `stop=` | a calendar year (a bare number from 1800 on; one between 1000 and 1800 warns that it is ambiguous), or a date; or a duration, that long after the sim's start (`ss.days(10)`, in a list or not; in a sim with no calendar, a time from 0), except the sim's own `stop=`, where a duration in a sim with a calendar is an error suggesting `dur=`; a duration of 1800 years or more is that calendar year. A time before the start raises a `ValueError`, as does a module's `start=` after the end; a round of a delivery, or the start of a modifier, after the end is noted | `ss.schedule`, deliveries and events, `ss.modify`, `ss.timeseries`, a module's `start=`, `sim.run(until=)` |
 | `bounds=` | a pair, in the unit of the parameter's value | `ss.par` |
 | `cost=` | a plain number | products |
 
@@ -245,11 +246,11 @@ A bare number in any of these slots takes the slot's type and the sim's unit ([0
 | `ss.N`, `ss.count` | Extra names for a sum and a keyword | `N = S + I + R`; `capacity=` |
 | `ss.dist(...)` | Duplicate | `ss.Dist(dist=...)` |
 | `ss.lognorm`, `ss.binomial`, `ss.neg_binomial`, `ss.rate` | Not Starsim's names | `ss.lognormal`, Starsim's set, `ss.nbinom`, `ss.per` |
-| `ss.exp_decay`, `ss.linear_decay` | Covered by existing forms | `waning=` as a duration, a function, or `ss.timeseries` |
+| `ss.exp_decay`, `ss.linear_decay` | Covered by existing forms | `waning=` as a duration, `ss.boxcar()`, or a function |
 | `ss.act`, `queue()`, `phase=`, `sim.substep()` | Queued updates and named phases are gone | Starsim's ordered loop, `sim.loop.insert()` |
 | `ss.Stage`, `fit.apply()` | Simpler spellings | `fit(method=[...])`; `fit.sim` |
 | `capabilities()`, `closure=`, `to_ode()`, `scale=` | The closure ladder and per-transition hybrid solvers are out of v1 | `describe()`, `solver=`, printed approximations |
-| `jacobian()`, `fixed_points()`, `sim.equations()` | Symbolic analysis is not a v1 feature | `sir.equations()` |
+| `jacobian()`, `fixed_points()` | Symbolic analysis is not a v1 feature | `sir.equations()`, `sir.deriv()`, `sir.equilibrium()` |
 | `summary()` on a model, `to_dict()` | `summarize` is about results in Starsim; the model is its code, and `to_json` is a sim's results | `describe()` |
 | The dict tuple shorthand `dict(infection=('S -> I', 0.05))` | Ambiguous: it guesses the kind of transition from a bare value | The operator form |
 | `ss.transmission`, `ss.progression` (arrow strings) | A second spelling of a transition, with states made from their names and the source of infection guessed | `S >> I @ beta * I`, `ss.Transition(I, R, dur=10)` |
@@ -325,7 +326,7 @@ The transitions review of November 6, 2026 replaced names that hid what they mea
 
 | Removed | Why | Use instead |
 |---|---|---|
-| `ss.null` | One name for births, deaths, and migration, so a flow out of the model did not say whether people died or left, nor a flow in whether they were born or arrived | `ss.unborn` (births), `ss.dead` (deaths), `ss.outside` (arrivals and departures alive), the instances of `ss.transitions.Outside` |
+| `ss.null` | One name for births, deaths, and migration, so a flow out of the model did not say whether people died or left, nor a flow in whether they were born or arrived | `ss.unborn` (births), `ss.dead` (deaths), `ss.outside` (arrivals and departures alive), the instances of `ss.internals.transitions.Outside` |
 | `res.<transition>.null` | The flow of a branch out of the model | `res.<transition>.dead` |
 | A state `D` for deaths | It kept the dead among the living (in `N`, on networks) | `I >> ss.dead` |
 | `ss.Infection` | A declared `ss.SIR` is an infection too, so the name misled | `ss.AgentDisease` (written as code, agents only); a declared disease with its own `transmit(transition)` |
@@ -351,14 +352,14 @@ The API review of November 7, 2026 gave each idea one word across the API, and m
 | `sim.fit()`'s method settings (`n_runs=`, `reseed=`, `require_jax=`, `n_trials=`, ...); ABC-SMC's `particles=`; `fit.mismatch` as the value minimized; `ss.fitting.optimize()`; `df=`, `seed=` | Settings of one method among another's; a name with two meanings | the settings of the method named only (`sim.fit(method=name, ...)`, or `ss.fitting.method(name, ...)` in a list); `samples=`; `fit.objective`; `sim.optimize(ss.fitting.maximize(...))`; `data=`, `rand_seed=` |
 | `output=` on `describe()` and `equations()`; `sim.summary`, `msim.compare()`, `msim.brief()` | Two ways to read each summary | Text that shows itself; `sim.summarize()`, `msim.summarize(each=True)`, `print(msim)` |
 | `ss.datedur` at the top level; `ss.date('2020.5')` | Identical to `ss.months()`; ambiguous | `ss.months()`, `ss.years()`; `ss.date(2020.5)` or `ss.date('2020-05')` |
-| `ss.options.num_threads` (which meant BLAS's in one release candidate and Starsim's in another) | The name said neither | `ss.options.blas_threads` (`STARSIM_BLAS_THREADS`) and `ss.options.threads` (`STARSIM_THREADS`); `num_threads` raises naming both |
+| `ss.options.num_threads` (which meant BLAS's in one release candidate and Starsim's in another) | The name said neither | `ss.options.blas_threads` (`STARSIM_BLAS_THREADS`) and `ss.options.threads` (`STARSIM_THREADS`); setting `num_threads` raises, listing the options |
 | `ss.outcome(stay=)`; `per_strain=True`, `single_strain=True`; `strains.move()`; `sim.people.person()` | One word for one thing | `dur=`; `per_strain='each'`, `'first'`; `strains.change()`; `sim.people.get_person()` |
 
 The terms review of November 13, 2026 gave the method of a run and how it is computed one word each:
 
 | Removed | Why | Use instead |
 |---|---|---|
-| `ss.options.kernels` (`STARSIM_KERNELS`), `sim.jax = True`, `ss.options.jax`, `require_kernels=`, `sim.engine_reason`, `ss.solvers.choose_engine()`, `ss.kernels` | "Engine" and "kernels" named machinery, not what a user chooses; JAX was a second knob beside the backend | `ss.options.backend` (`STARSIM_BACKEND`, with `'jax'`), `ss.options.jax_platform`, `require_compiled=`, `sim.solver_reason`, `ss.solvers.choose_backend()`, `ss.solvers.backends.kernels` |
+| `ss.options.kernels` (`STARSIM_KERNELS`), `sim.jax = True`, `ss.options.jax`, `require_kernels=`, `sim.engine_reason`, `ss.solvers.choose_engine()`, `ss.kernels` | "Engine" and "kernels" named machinery, not what a user chooses; JAX was a second knob beside the backend | `ss.options.backend` (`STARSIM_BACKEND`, with `'jax'`), `ss.options.jax_platform`, `require_compiled=`, `sim.solver_reason`, `ss.solvers.choose_backend()`, `ss.solvers.numba` |
 
 ## Adding to the vocabulary
 

@@ -125,7 +125,7 @@ seir_modifiers:
       modifiers: ["Ro_lockdown", "Ro_relax"]
 ```
 
-A modifier names a **parameter**, a **date range**, a **subpopulation set**, and a **value**. `StackedModifier` composes them. `scenarios:` names which combinations to run. Modifier values can be given distributions, in which case they become fitted quantities.
+A modifier names a **parameter**, a **date range**, a **subpopulation set**, and a **value**. `StackedModifier` composes them, by a rule set for each parameter (`product`, the default, `sum`, or `reduction_product`). `scenarios:` names which combinations to run. Modifier values can be given distributions, in which case they become fitted quantities.
 
 This generalizes EpiModel's scenario tables: parameter × time window × place × value, with modifiers that combine, and the set of scenarios in the same file.
 
@@ -184,7 +184,7 @@ This is flepiMoP's best idea. An observed outcome is **source × probability × 
 - **YAML, with the usual tradeoffs**: expressions in strings (`rate: ["Ro * gamma"]`), no type checking, no editor support, deep nesting, and errors that come from the pipeline, not from a check of the file.
 - **`proportional_to` / `proportion_exponent` is hard to read.** Getting frequency- versus density-dependence right through parallel lists of compartments and exponents is error-prone, and the notation does not make the meaning clear.
 - **Configurations are large.** A scenario-hub config runs to hundreds of lines across included files, and splitting files (`*_part.yml`) is a convention, not part of the language.
-- **Two languages.** Python simulates, R infers; a user needs both toolchains.
+- **Two languages.** Python simulates and can now fit (`flepimop-calibrate`, with emcee), but the older inference and the postprocessing are in R.
 - **Compartmental metapopulation only.** No agents, no networks.
 - **No dimensional types.** `rate: ["Ro * gamma"]` is a string; `delay: {value: 5}` is 5 of something.
 - **A lot to set up**: batch scripts, cluster configuration, and a build system, as it began as a pipeline and not a library.

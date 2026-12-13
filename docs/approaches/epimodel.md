@@ -12,7 +12,7 @@ authorship:
 | **Language** | R (with C/C++ via Rcpp for network resimulation) |
 | **Paradigms** | Deterministic compartmental (ODE); stochastic individual-contact (random mixing); stochastic dynamic-network (TERGM) |
 | **Specification style** | Function-call API: `param.*()` / `init.*()` / `control.*()`, plus user-supplied module functions |
-| **Version reviewed** | 2.6.2 (2026-07-29) |
+| **Version reviewed** | 2.6.2 (2026-07-29), re-checked against 2.7.1 |
 | **License** | GPL-3 |
 | **Code** | <https://github.com/EpiModel/EpiModel> |
 | **Docs** | <https://www.epimodel.org/>, <https://epimodel.github.io/EpiModel/> |
@@ -84,7 +84,7 @@ Time is an integer counter `at`, and everything is per time step. There are no u
 
 Two consequences matter for the design. Changing `dt` means rescaling every parameter by hand, and nothing can check that this was done consistently; camdl's dimensional types catch this kind of error. And the network's dissolution coefficients are calibrated to a duration *in time steps*, so the network and the epidemic share one step, and separate module time steps as in Starsim are not possible.
 
-In one place, vector parameters mean something about time: `inf.prob` and `act.rate` may be vectors indexed by *time since infection*, giving stage-dependent infectivity, with the last element carried forward. This is an elegant trick, but its meaning is implicit: the same vector passed to `param.dcm()` means a sensitivity sweep.
+In one place, vector parameters mean something about time: `inf.prob` and `act.rate` may be vectors indexed by *time since infection*, giving stage-dependent infectivity, with the last element carried forward. This is an elegant trick, but its meaning was implicit: the same vector passed to `param.dcm()` means a sensitivity sweep. Since 2.7.0 the built-in models ask for `by_infection_duration()` instead.
 
 ## Stochasticity and reproducibility
 

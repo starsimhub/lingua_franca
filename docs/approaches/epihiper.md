@@ -146,7 +146,7 @@ So "close schools on Fridays" is a variable counting the day of the week that re
 ## Limitations
 
 - **The longest JSON in the review.** The "close schools on Fridays" example is roughly 200 lines, and one comparison is a nine-line object (`left` / `operator` / `right`, each nested). The expressive power is real, and it is hard to write by hand.
-- **Transmission has a fixed form.** Transmissibility is one number per rule, scaled by state infectivity and susceptibility and by edge weight. Dose response, within-host viral load, and density dependence cannot be expressed.
+- **Transmission has a fixed form.** Transmissibility is one number per rule, scaled by state infectivity and susceptibility and by edge weight. Dose response, within-host viral load, and density dependence cannot be expressed, unless a C++ plugin replaces the calculation.
 - **No dimensional types.** Dwell times, transmissibilities, and times are bare numbers.
 - **Needs a synthetic contact network as input**, which for most users means the Biocomplexity Institute's US datasets. The network is a file, not something a user can describe.
 - **Heavy build**: C++, CMake, PostgreSQL, MPI/OpenMP, git submodules.

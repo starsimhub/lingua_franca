@@ -21,7 +21,7 @@ authorship:
 
 ## What it's for
 
-EMOD is a multi-disease individual-based transmission platform (malaria, HIV, TB, typhoid, polio, and generic respiratory) in which the *entire model is data*. There is one C++ program, and a model is three JSON files. Adding a vaccination campaign, changing the demographics, or switching disease means editing JSON, not writing code.
+EMOD is a multi-disease individual-based transmission platform (malaria and HIV since v2.22; earlier also TB, typhoid, polio, and generic respiratory) in which the *entire model is data*. There is one C++ program, and a model is three JSON files. Adding a vaccination campaign, changing the demographics, or switching disease means editing JSON, not writing code.
 
 It is included despite being retired because it is **the largest and longest-running experiment in writing models entirely as checked data files** in infectious disease modeling, and this project owes much to what it showed, both good and bad.
 

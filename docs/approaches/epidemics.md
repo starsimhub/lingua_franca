@@ -79,7 +79,7 @@ Every element is optional except `population`. Passing lists of elements gives a
 | Intervention | `<intervention>` superclass → `<contacts_intervention>`, `<rate_intervention>` | Time window + reduction, per demography group |
 | Vaccination | `<vaccination>` | Time window + per-group rate `nu`, possibly multi-dose |
 | Time dependence | named list of `function(time, x)` | Seasonality and other forcing on named parameters |
-| Model event | `<event>` | Discrete changes |
+| Population change | `population_change` in `model_diphtheria` | Discrete changes in the size of each group |
 | Output | `<data.frame>`-inheriting, tidy | Long format with scenario columns |
 
 ## The design decisions, as stated
@@ -102,7 +102,7 @@ Multiplying is the more common assumption, but the package chose otherwise and *
 
 - **A stated scope, and decisions that follow from it.** The trade (less freedom in structure, more in scenarios) is explicit, justified, and applied consistently.
 - **A published design-principles document.** Rare, and valuable.
-- **Elements as objects**: `<population>`, `<intervention>`, `<vaccination>`, plus time-dependence functions and events, each optional and each checked.
+- **Elements as objects**: `<population>`, `<intervention>`, `<vaccination>`, plus time-dependence functions, each optional and each checked.
 - **The split between `<contacts_intervention>` and `<rate_intervention>`** separates "changed who meets whom" from "changed a parameter", a distinction usually left unstated.
 - **Scenario grids as the normal output**, tidy, with scenario identifiers.
 - **The rule for combining interventions is stated** (additive), with the reasoning.
@@ -114,7 +114,7 @@ Multiplying is the more common assumption, but the package chose otherwise and *
 ## Limitations
 
 - **Users cannot define model structure.** New compartments or links mean contributing a model to the package. That is the design, and a real limit.
-- **Adding intervention effects is a debatable default**, however well documented. Two 60% reductions give 120%, which has to be capped somewhere.
+- **Adding intervention effects is a debatable default**, however well documented. Two 60% reductions give 120%, which is capped at 100%.
 - **The library is small**: four models, each with its own parameter names and allowed elements, so the shared interface is thinner than it appears.
 - **Deterministic apart from the Ebola model**, which is written in R and not odin for a specific performance reason.
 - **No dimensional types**; rates are plain per-day numbers.

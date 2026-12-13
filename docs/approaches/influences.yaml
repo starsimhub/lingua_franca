@@ -1,255 +1,672 @@
-# What the lingua franca owes to each framework, by area: a rough judgment from reading
-# best-practices/ and design/ against approaches/ (2026-10-30; updated 2026-12-04). Shares in each area add to 100.
-# "new" is what no framework did first; "other" is frameworks without a review here (named in the note).
-# A framework cited only as a counterexample, or for an approach that was rejected, gets nothing.
-# Drawn by influences.py on approaches/influences.qmd.
+# How similar Starsim v4 is to each framework, by item (0-100). Drawn by scripts/influences.py.
+#
+# v4 is split into about 100 items of roughly equal size, so each counts the same. "Size" is a judgment of
+# how much of v4 an item is: how much of the design it accounts for, and how much it matters to users.
+#
+# what:     the claim about v4 that is scored
+# paradigm: whether the item is for agents, compartments, or both, to keep the two in balance
+# like:     90 = essentially the same; 75 = the same idea in much the same form; 50 = the same idea in a
+#           different form; 25 = part of it; 0 (left out) = does not have it, or only loosely
+# covered:  how much of the item all the earlier frameworks have between them (0-100), since two that are
+#           each 25% similar may have the same 25%. The rest is new
+# missing:  what no framework has, or where the parts come from
+#
+# Merged from three splits made separately by AI: from the feature list, from the documentation, and from the
+# code and design documents. A score is the middle one of the splits that have the item, or, if only two have
+# it and they are close, the one from the split that checked the source. The 312 scores that were 50 or more
+# apart were settled by another AI agent, from source code (139), the web (99), the reviews (43), and general
+# knowledge (31), which also judged `covered` (2026-12-12). skills/v4.influences repeats the exercise.
 
-Principles, defaults and errors:
-  shares: {camdl: 20, starsim: 20, atomica: 4, epidemics: 3, emulsion: 3, odin: 3, epydemix: 2, summer2: 1, other: 6, new: 38}
-  notes:
-    camdl: error messages as part of the language (naming the rule, quoting the expression, giving the fix); always saying what a solver cannot run; documents shipped with the version (here llms.txt, the skills, starsim help)
-    starsim: plain Python and step() as first class, the ordered inspectable loop, define_pars name checking, the one module lifecycle; its loop usable alone with custom modules
-    atomica: the benchmark that non-programmers can define a full model
-    epidemics: trading flexibility for ease of use, aimed at practitioners
-    emulsion: a model that can be discussed with non-modelers; exponential as the assumed dwell time
-    odin: showing what was resolved, which motivates printing every guess
-    epydemix: AGENT.md and a documented command line as a contract for AI tools (starsim convert, help, ai)
-    summer2: the error on a partial stratification
-    other: rustc/Elm-style diagnostics; Kendrick's separation of concerns
-    new: guess the default and print it ([guessed] in describe()); approximate rather than refuse, within a small declared subset; one vocabulary at several lengths; every core feature has to earn its place in the library, and needs a real user ("for whom"); built-in exceptions with a few classes caught by kind; no baggage, with migration scripts and AI skills instead of shims; lines and time measured against each framework's own examples
+Using it:
+  Plain Python:
+    what: 'A model is ordinary Python objects on the scientific Python stack, written in a script or notebook'
+    paradigm: both
+    like: {starsim: 90, eon: 75, epidemik: 75, epipack: 75, epydemix: 75, laser: 75, mesa: 75, metacast: 75, summer2: 75, epymorph: 50, mira: 50, pyross: 50, tlo: 50, atomica: 25, emod: 25, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3, Mesa, epydemix, and others are all ordinary Python'
+  One sim object:
+    what: 'One `ss.Sim` holds the model, people, and results, and can be run, stepped, stopped part way, copied, and saved'
+    paradigm: both
+    like: {starsim: 75, laser: 50, tlo: 50, epiworld: 25, mesa: 25, odin: 25, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3 Sim holds, runs, stops, copies, and saves'
+  Short whole models:
+    what: 'A complete model is declared, run, and plotted in about five lines, with everything else defaulted'
+    paradigm: both
+    like: {catalyst: 75, epidemik: 75, epipack: 75, epiworld: 75, epydemix: 75, siminf: 75, starsim: 75, eon: 50, epidemics: 50, epimodel: 50, ndlib: 50, summer2: 50, camdl: 25, odin: 25}
+    covered: 90
+    missing: 'Starsim 3, SimInf, epidemik, and Catalyst come close; defaulting everything else is mostly Starsim 3'
+  Guesses marked:
+    what: '`describe()` lists every part of the model, and marks each value that was guessed or defaulted'
+    paradigm: both
+    like: {camdl: 25}
+    covered: 30
+    missing: 'Many list a model''s parameters; marking which values were guessed or defaulted is missing'
+  Early errors and checks:
+    what: 'Mistakes stop the model before it runs, with a message that gives the fix, and tools check the timestep and compare runs'
+    paradigm: both
+    like: {camdl: 75, epidemics: 50, epymorph: 50, odin: 50, summer2: 50, atomica: 25, starsim: 25}
+    covered: 90
+    missing: 'camdl checks dimensions and timestep convergence, odin explains errors, and Starsim 3 compares runs; messages with fixes are less common'
+  Tutorials and gallery:
+    what: 'Tutorials with exercises, a user guide, and a gallery of worked models'
+    paradigm: both
+    like: {epimodel: 75, starsim: 75, atomica: 50, epidemics: 50, epydemix: 50, mesa: 50, odin: 50, pomp: 50, stan: 50, summer2: 50, camdl: 25, epiworld: 25, epymorph: 25, laser: 25}
+    covered: 95
+    missing: 'Starsim 3 has tutorials with exercises and a user guide; Mesa, Atomica, and Stan have galleries'
+  Made for AI assistants:
+    what: 'Skills, `llms.txt`, and a command line that let AI assistants look things up and check models'
+    paradigm: both
+    like: {camdl: 75, atomica: 50, pandemic_simulator: 50, starsim: 50, epydemix: 25}
+    covered: 80
+    missing: 'camdl has agent docs and a command line, and pandemic_simulator has authoring guides; the whole set together is missing'
+  Use from R:
+    what: 'The same framework, used from R'
+    paradigm: both
+    like: {openabm: 75, starsim: 75, epiworld: 50, flepimop: 25}
+    covered: 95
+    missing: 'epiworld and OpenABM are one engine from R and Python, and rstarsim wraps Starsim 3'
 
-Model structure:
-  shares: {camdl: 19, starsim: 19, siminf: 7, epihiper: 6, emulsion: 6, memilio: 3, epipack: 3, atomica: 3, odin: 2, epydemix: 2, eon: 1, metacast: 1, summer2: 1, tlo: 3, other: 2, new: 22}
-  notes:
-    camdl: the model as data; named transitions with rates after '@'; rates written as the whole flow; incidence per transition; Erlang sub-stages
-    starsim: declared states on ss.Disease modules, init_prev, rel_sus/rel_trans, sample-and-schedule dwell times, automatic results, modules written as code (ss.AgentDisease, Starsim 3's ss.Infection, and its hooks), ss.Pregnancy
-    siminf: rates written as the whole flow; compartments versus continuous variables, the precedent for states that are counts
-    epihiper: a dwell-time distribution per transition; susceptibility and infectivity as properties of a state
-    emulsion: interchangeable rate, probability, and duration keys; minimum stays (min_stay=) and litters (children=)
-    memilio: LCT models as the precedent for Erlang staging
-    epipack: ODEs derived from declared transitions (equations())
-    atomica: the transition matrix as a tabular view of the model
-    odin: delay() as the precedent for a fixed delay
-    epydemix: mediated transitions that imply the source and the total, as a bare state does
-    eon: spontaneous and contact-mediated processes as two kinds
-    metacast: infected and infectious states as distinct sets
-    summer2: named flows as the precedent for telling transitions apart by kind
-    tlo: LinearModel (regressions as rates, here ss.ppl expressions)
-    other: MIRA (natural versus controlled conversions); sympy.symbols idiom for ss.states(); epidemik's R0 from the structure
-    new: one transition kind, typed by whether its rate mentions a state; the >> and @ spelling; ss.null; names taken from variables; what counts as acquisition, derived; the first state, guessed; declared and coded parts in one class, down to one transmission written as code (transmit()); events and clocks as expressions; ss.unborn, ss.dead, and ss.outside as the places outside the model; unions of states (|) as sources
+How it is built:
+  One kind of module:
+    what: 'Diseases, networks, demographics, interventions, and analyzers share one base class and life cycle'
+    paradigm: agents
+    like: {starsim: 90, tlo: 75, vivarium: 75, laser: 50, epimodel: 25}
+    covered: 95
+    missing: 'Starsim 3 modules share one base class; TLO and Vivarium are close'
+  Visible run loop:
+    what: 'The ordered steps of a run can be printed, timed, and added to'
+    paradigm: agents
+    like: {starsim: 90, epimodel: 25, laser: 25, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3 Loop is printed, timed, and added to'
+  Model as data:
+    what: 'A disease is named states and transitions that software can read; equations, results, and solvers all come from them'
+    paradigm: both
+    like: {camdl: 90, atomica: 75, catalyst: 75, emulsion: 75, epidemik: 75, epihiper: 75, epipack: 75, epydemix: 75, epymorph: 75, flepimop: 75, kendrick: 75, mira: 75, sbml: 75, siminf: 75, summer2: 75, eon: 50, gleam: 50, vivarium: 50, epiworld: 25, hybridmodels: 25, pandemic_simulator: 25, starsim: 25}
+    covered: 90
+    missing: 'camdl, epidemik, MIRA, and Catalyst; none also makes agents from the same data'
+  Compiled agents:
+    what: 'Steps over agents and contacts run as compiled, threaded code behind plain Python'
+    paradigm: agents
+    like: {laser: 75, epihiper: 50, epiworld: 50, individual: 50, memilio: 50, openabm: 50, starsim: 50}
+    covered: 85
+    missing: 'LASER has threaded Numba and EpiHiper, MEmilio, and epiworld have C++; hiding it behind plain Python is only partial'
+  Compiled compartments:
+    what: 'A compartmental run is compiled and done in one call'
+    paradigm: compartments
+    like: {camdl: 75, catalyst: 75, epidemics: 75, odin: 75, siminf: 75, summer2: 75, flepimop: 50, memilio: 50, pandemic_simulator: 50, pomp: 50, pyross: 50, stan: 25}
+    covered: 95
+    missing: 'odin, summer2, epidemics, and MEmilio'
 
-Time and units:
-  shares: {starsim: 60, camdl: 11, odin: 4, epimodel: 3, siminf: 2, epiworld: 1, individual: 1, laser: 1, new: 17}
-  notes:
-    starsim: the whole type system, unchanged (ss.dur, ss.per, ss.prob, ss.freq, dates, Timeline, per-module timesteps, the timing of a step)
-    camdl: dimension checking of rate expressions when the model is built, including what lands in a slot
-    odin: transparency about the rate-to-probability conversion
-    epimodel: time counted in steps when nothing has a unit
-    siminf: time counted in steps when nothing has a unit
-    epiworld: time counted in steps when nothing has a unit
-    individual: time counted in steps when nothing has a unit
-    laser: time counted in steps when nothing has a unit
-    new: bare numbers typed by their slot and given the sim's unit; the unit-inference rules; timesteps as the fallback; whether a sim has a calendar decided once, from its start, with every bare time read on that axis; dwell times rounded to whole steps at random, keeping the mean
+Declaring a disease:
+  Arrow notation:
+    what: 'A transition is one line, close to the math: `S >> I @ beta*I`'
+    paradigm: compartments
+    like: {camdl: 75, catalyst: 50, epymorph: 50, siminf: 50, epipack: 25, epydemix: 25}
+    covered: 85
+    missing: 'camdl and Catalyst have arrows with rates; as ordinary Python objects it is missing'
+  Rates as expressions:
+    what: 'A rate is any expression of states, parameters, and time, which the framework reads'
+    paradigm: both
+    like: {camdl: 75, catalyst: 75, epymorph: 75, kendrick: 75, sbml: 75, atomica: 50, emulsion: 50, epipack: 50, mira: 50, odin: 50, siminf: 50, summer2: 50, epydemix: 25, flepimop: 25}
+    covered: 90
+    missing: 'camdl, Catalyst, Kendrick, SBML, and epymorph; use of the same expression for agents is missing'
+  Infection from the rate:
+    what: 'A bare state in a rate means contact with the people in it, through whatever mixing the sim has'
+    paradigm: both
+    like: {eon: 50, epidemik: 50, epihiper: 50, epydemix: 50, flepimop: 50, gleam: 50, metacast: 50, pyross: 50, summer2: 50, catalyst: 25, epipack: 25, mira: 25, starsim: 25}
+    covered: 60
+    missing: 'epidemik, flepiMoP, MetaCast, and summer2 name the infectious states and apply mixing; a bare state in any rate, through any mixing including agent networks, is missing'
+  Dwell times:
+    what: 'Time in a state is given as a duration, with any distribution'
+    paradigm: both
+    like: {emod: 75, epihiper: 75, laser: 75, starsim: 75, camdl: 50, emulsion: 50, memilio: 50, openabm: 50, stdsim: 50, atomica: 25, individual: 25, nosoi: 25, simpactcyan: 25, tlo: 25, vivarium: 25}
+    covered: 90
+    missing: 'Starsim 3, LASER, and EMOD for agents, and camdl stages; any distribution in one declaration for both is missing'
+  Branching:
+    what: 'One transition splits between several destinations by probability'
+    paradigm: both
+    like: {camdl: 75, epihiper: 75, epymorph: 75, atomica: 50, emulsion: 50, starsim: 25}
+    covered: 90
+    missing: 'camdl, Catalyst, and others split transitions; probabilities with durations come from agent frameworks'
+  Reservoirs and vectors:
+    what: 'States can be water or mosquitoes instead of people, coupled to the disease'
+    paradigm: compartments
+    like: {camdl: 75, emod: 50, kendrick: 50, siminf: 50, atomica: 25, catalyst: 25, odin: 25, sbml: 25, starsim: 25}
+    covered: 80
+    missing: 'EMOD, Kendrick, and Starsim 3 cholera-type modules; declaring any such state in one general way is mostly missing'
+  Strains:
+    what: 'One disease runs as several strains, with a matrix of cross-immunity'
+    paradigm: compartments
+    like: {openabm: 90, emod: 50, summer2: 50, camdl: 25, epiworld: 25, flepimop: 25, memilio: 25}
+    covered: 95
+    missing: 'OpenABM has strains with a cross-immunity matrix'
+  Flows in and out:
+    what: 'People enter and leave by transitions from and to outside the model'
+    paradigm: compartments
+    like: {camdl: 75, catalyst: 75, epipack: 75, epymorph: 75, mira: 75, sbml: 75, summer2: 75, atomica: 50, emulsion: 50, siminf: 50, epimodel: 25, starsim: 25}
+    covered: 95
+    missing: 'epymorph, epipack, Catalyst, MIRA, and SBML'
 
-Parameters and distributions:
-  shares: {starsim: 40, camdl: 13, epymorph: 9, epydemix: 5, emulsion: 3, epipack: 3, odin: 3, flepimop: 2, metacast: 1, siminf: 1, other: 3, new: 17}
-  notes:
-    starsim: define_pars-style declaration; slots taking a number, time type, distribution, or function; the distributions; how a value given for a distribution sets its main parameter
-    camdl: bounds and priors on parameters; automatic log and logit fitting scales
-    epymorph: fetching named data with a cache and its provenance; checked shapes
-    epydemix: named data loaders (ss.population('Kenya'), ss.contacts(), with the Mistry 2021 matrices)
-    emulsion: the per-value source= provenance field
-    epipack: a rate as an expression of time and state
-    odin: interpolation modes for ss.timeseries
-    flepimop: truncated normals
-    metacast: global versus per-group parameters
-    siminf: global versus per-group parameters
-    other: published contact matrices, UN population data, and administrative boundaries, bundled in starsim_data
-    new: ss.by, one broadcasting per-group parameter, over dimensions or over properties of people; separate value and prior; functions tried under every solver
+Writing code:
+  Diseases as code:
+    what: 'A disease can be a class built on a template, with short methods to override'
+    paradigm: agents
+    like: {starsim: 90, tlo: 75, epimodel: 50, laser: 50, vivarium: 50}
+    covered: 95
+    missing: 'Starsim 3 and TLO have templates with methods to override'
+  Functions and analyzers:
+    what: 'A function or small class run at each step can record or change anything'
+    paradigm: agents
+    like: {starsim: 90, individual: 75, epimodel: 50, epiworld: 50, laser: 50, mesa: 50, tlo: 50, vivarium: 50, emod: 25}
+    covered: 95
+    missing: 'Starsim 3 has both functions and analyzer classes'
+  Declared and coded together:
+    what: 'Declared and coded parts, agents and compartments, or a model already written, work together in one sim'
+    paradigm: both
+    like: {emulsion: 50, memilio: 25, starsim: 25}
+    covered: 50
+    missing: 'EMULSION adds code to declared models and MEmilio joins agents and ODEs; a declared, a coded, and a converted model in one sim is missing'
+  Several diseases:
+    what: 'Any number of diseases run together in the same people'
+    paradigm: agents
+    like: {starsim: 90, tlo: 75, stdsim: 50, vivarium: 50, emod: 25, emulsion: 25, epiworld: 25, simpactcyan: 25}
+    covered: 95
+    missing: 'Starsim 3, TLO, and STDSIM'
+  Effects between diseases:
+    what: 'One declared line makes one disease change the risk or course of another, as agents or crossed as compartments'
+    paradigm: both
+    like: {vivarium: 50, starsim: 25, tlo: 25}
+    covered: 65
+    missing: 'Vivarium risk effects and Starsim 3 connectors; one line between diseases, and crossing as compartments, are missing'
 
-Stratification:
-  shares: {summer2: 30, camdl: 12, starsim: 12, metacast: 8, emod: 4, flepimop: 3, epihiper: 1, other: 6, new: 24}
-  notes:
-    summer2: stratifying a finished model; a general process plus a multiplier per level (now ss.by, and rel_sus/rel_trans by level on ss.levels); generated aging flows; source-strata splits (fractions=)
-    camdl: declared named dimensions and stratify(by=); checked errors for stratified coverage
-    starsim: dimensions as per-agent arrays on sim.people; results by group from modules written as code
-    metacast: every partition, space included, as one operation; transfers between levels (ss.transfer)
-    emod: Individual Properties as agent attributes that interventions target
-    flepimop: compartments as a product of named axes
-    epihiper: traits as agent attributes that interventions target
-    other: MIRA, Kendrick, pandas (inplace); FPsim (parity, as a counter)
-    new: agent properties and compartment axes as one declaration; sim-level versus disease-level stratification; results indexed by dimension; counters; part of the model stratified (who=), with people outside it having no level; values by level written where the value is, not as an option of stratify()
+Agents:
+  Agents as arrays:
+    what: 'Each attribute of people is a typed, named array indexed by a permanent ID'
+    paradigm: agents
+    like: {starsim: 90, epimodel: 50, individual: 50, laser: 50, tlo: 25, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3 arrays with permanent IDs'
+  Selecting people:
+    what: 'Groups of people are selected and combined by readable conditions, including their own history'
+    paradigm: agents
+    like: {starsim: 75, individual: 50, tlo: 50, emod: 25, emulsion: 25}
+    covered: 90
+    missing: 'Starsim 3 boolean arrays and filters; individual and TLO are close; general history is partial'
+  Infectiousness and susceptibility:
+    what: 'People and states differ in relative infectiousness and susceptibility, on every route'
+    paradigm: agents
+    like: {starsim: 90, emod: 75, epihiper: 75, eon: 50, epiilm: 50, epiworld: 50, openabm: 50, summer2: 50, epimodel: 25, flepimop: 25, laser: 25, openmalaria: 25, tlo: 25}
+    covered: 95
+    missing: 'Starsim 3 rel_trans and rel_sus on every route'
+  Transmission over contacts:
+    what: 'Each contact has one probability of transmission, from every factor, drawn at each step'
+    paradigm: agents
+    like: {epihiper: 75, starsim: 75, epimodel: 50, openabm: 50, emod: 25, eon: 25, epiilm: 25, epipack: 25, epiworld: 25, simpactcyan: 25}
+    covered: 95
+    missing: 'Starsim 3, Covasim, and others'
+  Scheduled events:
+    what: 'Each person''s future events are dated when they enter a state, or set off by a condition or another event'
+    paradigm: agents
+    like: {individual: 75, starsim: 75, tlo: 75, emulsion: 50, emod: 25, eon: 25, epihiper: 25, laser: 25, openabm: 25, stdsim: 25}
+    covered: 95
+    missing: 'Starsim 3, TLO, individual, and EMOD together'
+  Common random numbers:
+    what: 'Each decision has its own random stream, and each person keeps the same draws across scenarios'
+    paradigm: agents
+    like: {starsim: 90, vivarium: 75, tlo: 25}
+    covered: 95
+    missing: 'Starsim 3 has a stream for each decision and draws kept for each person'
+  Agents that stand for many:
+    what: 'Each agent can represent several people, rescaled as the epidemic grows'
+    paradigm: agents
+    like: {starsim: 90, emod: 50, tlo: 25}
+    covered: 90
+    missing: 'Covasim rescales as the epidemic grows; EMOD and Starsim 3 have weights or scaling'
+  Who infected whom:
+    what: 'A log of every infection gives transmission trees'
+    paradigm: agents
+    like: {starsim: 90, epihiper: 75, epimodel: 75, epiworld: 75, nosoi: 75, openabm: 75, simpactcyan: 75, camdl: 50, emod: 50, eon: 50}
+    covered: 95
+    missing: 'Starsim 3, nosoi, and OpenABM'
 
-Strains and immunity:
-  shares: {other: 38, starsim: 17, summer2: 12, flepimop: 3, epiworld: 3, new: 27}
-  notes:
-    other: HPVsim (genotypes with courses of their own, the immunity matrix and its sum rule, severity immunity); tbsim (sets of strains carried, resistance on treatment); Covasim (variants introduced on a date)
-    starsim: several diseases in one sim, each with its own states and random numbers; rel_sus and rel_trans; a disease written as code with strains
-    summer2: strain stratification that restructures the force of infection
-    flepimop: variants as a named axis
-    epiworld: things an agent carries that make it transmit, as a primitive
-    new: one concept, whether each state is shared or each strain's own; sets carried as levels of a dimension; one ss.immunity, by what protects; the same declaration under every solver, or a refusal that says why
+Compartments:
+  ODEs:
+    what: 'The declared model runs as differential equations with an adaptive solver'
+    paradigm: compartments
+    like: {camdl: 75, catalyst: 75, epidemics: 75, epidemik: 75, epimodel: 75, epipack: 75, flepimop: 75, memilio: 75, odin: 75, pandemic_simulator: 75, pyross: 75, summer2: 75, kendrick: 50, metacast: 50, mira: 50, pomp: 50, sbml: 50, stan: 50, atomica: 25, emulsion: 25, eon: 25}
+    covered: 95
+    missing: 'epidemik, camdl, Catalyst, and others'
+  Chain binomial:
+    what: 'The declared model runs in discrete time, with whole people moving at random'
+    paradigm: compartments
+    like: {camdl: 90, emulsion: 75, epidemik: 75, epydemix: 75, epymorph: 75, flepimop: 75, gleam: 75, odin: 75, pomp: 75, epidemics: 50}
+    covered: 95
+    missing: 'camdl, epidemik, epydemix, and GLEAM'
+  Gillespie and tau-leaping:
+    what: 'The declared model runs as random events in continuous time'
+    paradigm: compartments
+    like: {catalyst: 90, camdl: 75, epipack: 75, hybridmodels: 75, kendrick: 75, pyross: 75, siminf: 75, pomp: 50, eon: 25, epymorph: 25, sbml: 25}
+    covered: 95
+    missing: 'Catalyst, camdl, Kendrick, and SimInf'
+  Realistic dwell times:
+    what: 'A dwell time that is not exponential runs in compartments, as hidden stages or exactly'
+    paradigm: compartments
+    like: {memilio: 75, camdl: 50, atomica: 25, epidemics: 25}
+    covered: 95
+    missing: 'MEmilio has stages and integro-differential models'
+  Noise on rates:
+    what: 'A rate can vary at random, beyond chance events'
+    paradigm: compartments
+    like: {camdl: 90, pomp: 75, catalyst: 50, memilio: 25, odin: 25}
+    covered: 95
+    missing: 'pomp and camdl have gamma noise; Catalyst has SDEs'
+  Networks in compartments:
+    what: 'A network or partnerships run approximately as compartments'
+    paradigm: compartments
+    like: {eon: 50}
+    covered: 80
+    missing: 'EoN has pairwise and edge-based models; partnerships run automatically as compartments are missing'
+  Branching processes:
+    what: 'Small outbreaks run without depletion, giving extinction probability and offspring numbers'
+    paradigm: compartments
+    like: {nosoi: 25}
+    covered: 60
+    missing: 'epichains and nosoi simulate chains of cases; running a declared model as a branching process is missing'
+  Equations:
+    what: 'The equations are written out from the declared model'
+    paradigm: compartments
+    like: {catalyst: 75, epipack: 50, mira: 50, epymorph: 25}
+    covered: 95
+    missing: 'camdl, Catalyst, and MIRA write equations'
+  R0 and Rt:
+    what: 'R0 and Rt are worked out from the structure of the model'
+    paradigm: compartments
+    like: {epidemik: 75, epipack: 50, eon: 25, epiworld: 25, memilio: 25, pyross: 25}
+    covered: 80
+    missing: 'epidemik has R0 from the next-generation matrix, and others code it for each model; Rt from the structure is mostly missing'
 
-Geospatial and metapopulation:
-  shares: {epymorph: 21, laser: 17, siminf: 16, metacast: 7, starsim: 8, epydemix: 3, flepimop: 3, other: 8, new: 17}
-  notes:
-    epymorph: disease, movement, and geography as separate declarations; commuting versus migration; named geography sources
-    laser: named mobility generators (gravity, radiation); moving force of infection between patches (kind='force')
-    siminf: a movement register of dated transfer events, with moves between states; per-node data and environmental state; running each place on its own
-    metacast: metapopulation as the same operation as stratification; per-subpopulation parameters
-    starsim: patch as an agent property; MixingPool grouped by patch; bundled and fetched geodata
-    epydemix: bundled populations and contact matrices for 400+ places
-    flepimop: the visit form of movement, where visitors are exposed but expose no one (kind='visit')
-    other: the standard time-share commuting formulation; the textbook commuter model with finite return rates
-    new: space as an ordinary dimension that may have no movement; a pluggable geography source; contact matrices acting within each place under every solver
+Choosing a solver:
+  Agents or compartments:
+    what: 'The same disease runs as agents or as compartments by changing one argument'
+    paradigm: both
+    like: {emulsion: 75, kendrick: 75, epidemik: 50, epipack: 50, eon: 25, epimodel: 25}
+    covered: 75
+    missing: 'EMULSION switches aggregation_type, and epidemik and EpiModel share inputs; any declared disease by one argument, with agent networks, is missing'
+  Deterministic or stochastic:
+    what: 'The same compartments run with or without chance by changing one argument'
+    paradigm: compartments
+    like: {camdl: 90, catalyst: 75, epidemik: 75, epipack: 75, flepimop: 75, kendrick: 75, pyross: 75, emulsion: 50, epimodel: 50, sbml: 50, odin: 25, pomp: 25}
+    covered: 95
+    missing: 'camdl, flepiMoP, pyross, and epidemik'
+  Automatic choice:
+    what: 'The solver is picked from what the model needs, and the reason is given'
+    paradigm: both
+    like: {}
+    covered: 15
+    missing: 'Catalyst and SciML pick a numerical method; picking agents, chance, or stages with a reason is missing'
+  Stated limits:
+    what: 'What a solver can''t run is approximated with a note, or refused'
+    paradigm: both
+    like: {camdl: 50}
+    covered: 75
+    missing: 'camdl refuses with a clear error; approximating with a note is mostly missing'
+  Solvers tested to agree:
+    what: 'Every solver is tested against theory and against the others'
+    paradigm: both
+    like: {camdl: 50, eon: 25}
+    covered: 75
+    missing: 'camdl tests its backends against each other; testing across agents and compartments is missing'
 
-Mixing and networks:
-  shares: {starsim: 38, epimodel: 19, siminf: 3, epydemix: 4, metacast: 2, summer2: 2, camdl: 2, other: 12, new: 18}
-  notes:
-    starsim: networks and mixing pools behind networks=; layers; beta per network; the per-edge transmission probability; ss.SexualNet
-    epimodel: networks specified by target statistics (ss.DegreeNet); concurrency and limits on partners; net.check; partnerships kept separate from acts; match=
-    siminf: an environmental reservoir driving transmission
-    epydemix: household, school, and work layers with bundled contact matrices
-    metacast: relative infectiousness of states
-    summer2: a mixing matrix over strata, required to be complete
-    camdl: the missing /N error, which the library supplying /N answers
-    other: the standard partner-change model of sexually transmitted infections; published age contact matrices, read the survey way (Prem 2021, falling back to 2017); Covasim layers (its betas by layer); the textbook vector model
-    new: a bare state means contact while I.n is a count; homogeneous mixing by default with the textbook beta; one force-of-infection formula; sides and named directions on a network
+Time and numbers:
+  Units:
+    what: 'Durations and rates carry their units, and convert themselves to the timestep'
+    paradigm: both
+    like: {starsim: 90, camdl: 75, sbml: 50, atomica: 25, emulsion: 25}
+    covered: 95
+    missing: 'Starsim 3 time parameters, and camdl'
+  Kinds of rate:
+    what: 'A rate, a probability, a number of events, and a chance per act are different types, each converted correctly'
+    paradigm: both
+    like: {starsim: 75, atomica: 50, camdl: 50, emulsion: 50, vivarium: 25}
+    covered: 90
+    missing: 'Starsim 3 per, prob, and freq; a chance per act as its own type is partial'
+  Calendar dates:
+    what: 'Runs, data, interventions, and results use real dates'
+    paradigm: both
+    like: {starsim: 90, camdl: 75, epydemix: 75, epymorph: 75, flepimop: 75, gleam: 75, pandemic_simulator: 75, tlo: 75, vivarium: 75, atomica: 50, emulsion: 50, epinow2: 50, memilio: 50, openmalaria: 50, siminf: 50, summer2: 50}
+    covered: 95
+    missing: 'Starsim 3, TLO, and GLEAM'
+  A timestep for each module:
+    what: 'Each disease, network, or intervention can have its own timestep'
+    paradigm: both
+    like: {starsim: 90, tlo: 75, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3 and TLO'
+  Values that change in time:
+    what: 'A time series or season can go wherever a number can'
+    paradigm: both
+    like: {camdl: 75, catalyst: 75, odin: 75, summer2: 75, atomica: 50, epidemics: 50, epipack: 50, epydemix: 50, epymorph: 50, flepimop: 50, gleam: 50, laser: 50, pomp: 50, memilio: 25, starsim: 25}
+    covered: 85
+    missing: 'Catalyst, odin, epydemix, LASER, and camdl; anywhere a number can go is only partial'
+  Distributions:
+    what: 'One library of distributions, set by mean and spread, can be used wherever a number can, so people can vary'
+    paradigm: both
+    like: {starsim: 90, emod: 50, epinow2: 50, simpactcyan: 50, laser: 25}
+    covered: 90
+    missing: 'Starsim 3 and pomp-type libraries; mean and spread for every family, anywhere, is partial'
+  Declared parameters:
+    what: 'A parameter has its value, bounds, prior, and source in one place'
+    paradigm: both
+    like: {camdl: 75, petab: 75, atomica: 50, catalyst: 50, flepimop: 50, mira: 50, pandemic_simulator: 50, starsim: 50, tlo: 50, emulsion: 25, epymorph: 25, odin: 25, vivarium: 25}
+    covered: 95
+    missing: 'PEtab has bounds, nominal values, and priors; EMULSION records sources'
+  Parameters set by name:
+    what: 'Any parameter is changed by name from outside, without editing the model'
+    paradigm: both
+    like: {catalyst: 75, pomp: 75, starsim: 75, camdl: 50, emulsion: 50, epimodel: 50, odin: 50, summer2: 50, vivarium: 50, atomica: 25, epymorph: 25}
+    covered: 95
+    missing: 'Starsim 3, pomp, Catalyst, and others'
 
-Interactions and effects:
-  shares: {starsim: 35, vivarium: 25, epidemics: 6, epiworld: 3, individual: 3, memilio: 2, epydemix: 1, pandemic_simulator: 1, other: 1, new: 23}
-  notes:
-    starsim: one module abstraction; connectors and step() code; the ordered loop; deferred removal
-    vivarium: value pipelines (a base value plus modifiers combined by a rule, restored automatically)
-    epidemics: the combination rule as a stated modeling decision; add= as the alternative
-    epiworld: tools as bundles of multiplicative effects
-    individual: resolving competing hazards jointly and deferring updates; set algebra behind conditions
-    memilio: a minimum stay once a measure is on, which became until= with a duration
-    epydemix: dated contact reductions
-    pandemic_simulator: a release threshold (until= a condition, on at one level of cases and off at a lower one)
-    other: Mesa (order of activation as a modeling decision)
-    new: one-line ss.modify over any named quantity; reading the base and current_value() for the value used; frac= and route= for protection used in some acts; refusing at build time what nothing reads; diseases tracked jointly when a condition crosses them; add= on an inflow as an amount from outside the model
+Groups:
+  Stratifying a finished model:
+    what: 'A finished model is split by age, risk, or anything else in one call'
+    paradigm: compartments
+    like: {summer2: 90, camdl: 75, mira: 75, kendrick: 50, metacast: 50, epymorph: 25, flepimop: 25}
+    covered: 90
+    missing: 'summer2, MIRA, and camdl; not for agents as well'
+  Any number of dimensions:
+    what: 'Dimensions are crossed freely, or apply to some states only'
+    paradigm: compartments
+    like: {camdl: 90, flepimop: 75, metacast: 75, summer2: 75, mira: 50, epipack: 25, epymorph: 25, kendrick: 25, memilio: 25, odin: 25}
+    covered: 95
+    missing: 'summer2, camdl, and flepiMoP'
+  Values by group:
+    what: 'A parameter takes a value for each group, without a copy of the model'
+    paradigm: compartments
+    like: {camdl: 75, memilio: 75, summer2: 75, atomica: 50, epydemix: 50, epymorph: 50, flepimop: 50, metacast: 50, odin: 50, pyross: 50, siminf: 50, vivarium: 50, epidemics: 25, pandemic_simulator: 25}
+    covered: 95
+    missing: 'MEmilio, camdl, and summer2'
+  Moves between groups:
+    what: 'Aging is automatic, and other moves between groups are one line'
+    paradigm: compartments
+    like: {summer2: 75, atomica: 50, camdl: 50, metacast: 50, mira: 50, emulsion: 25, siminf: 25}
+    covered: 90
+    missing: 'summer2 ages automatically and takes flows between strata; one line for any move is close'
+  Results by group:
+    what: 'Any result is split, selected, or summed by group'
+    paradigm: both
+    like: {atomica: 75, epymorph: 75, vivarium: 75, camdl: 50, epidemics: 50, epydemix: 50, flepimop: 50, metacast: 50, siminf: 50, summer2: 50, emod: 25, memilio: 25, starsim: 25}
+    covered: 90
+    missing: 'Atomica, summer2, SimInf, and Starsim 3'
+
+Mixing:
+  Contact matrices:
+    what: 'Groups mix through a contact matrix'
+    paradigm: compartments
+    like: {emod: 75, epidemics: 75, epiworld: 75, epydemix: 75, memilio: 75, pandemic_simulator: 75, pyross: 75, summer2: 75, atomica: 50, camdl: 50, metacast: 50, starsim: 50, flepimop: 25, odin: 25}
+    covered: 95
+    missing: 'summer2, MEmilio, epiworld, and epydemix'
+  Interchangeable mixing:
+    what: 'The same disease runs on random mixing, a matrix, or a network'
+    paradigm: both
+    like: {starsim: 75, epiworld: 50, emod: 25, eon: 25, epimodel: 25}
+    covered: 85
+    missing: 'Starsim 3 swaps random, network, and mixing pools; matrices and networks under compartments come from epidemik'
+  Contact networks:
+    what: 'Random networks, households, schools, and workplaces are ready-made, and any graph can be supplied'
+    paradigm: agents
+    like: {starsim: 90, openabm: 75, epimodel: 50, epiworld: 50, synthpops: 50, eon: 25, epihiper: 25, epipack: 25, mesa: 25, ndlib: 25}
+    covered: 95
+    missing: 'OpenABM, Covasim with SynthPops, and Starsim 3'
+  Several networks at once:
+    what: 'Several networks run together, each with its own transmission for each disease'
+    paradigm: agents
+    like: {starsim: 90, openabm: 75, emod: 50, epimodel: 50, epihiper: 25}
+    covered: 95
+    missing: 'Starsim 3 has beta for each network and disease'
+  Partnerships:
+    what: 'Partnerships last, are matched to targets and by age, and transmit per act'
+    paradigm: agents
+    like: {emod: 75, epimodel: 75, simpactcyan: 50, starsim: 50, stdsim: 50, ergm: 25}
+    covered: 95
+    missing: 'EMOD, HIVsim in EpiModel, SIMPACT, and STIsim'
+  Mixing pools:
+    what: 'Groups of agents mix without individual contacts'
+    paradigm: agents
+    like: {starsim: 90, emod: 50, epiworld: 50, individual: 25, laser: 25}
+    covered: 95
+    missing: 'Starsim 3 MixingPools'
+
+Places and populations:
+  Places:
+    what: 'Real places, with their populations and positions, split the model'
+    paradigm: both
+    like: {emod: 75, epymorph: 75, laser: 75, camdl: 50, flepimop: 50, gleam: 50, memilio: 50, pandemic_simulator: 50, siminf: 50, emulsion: 25}
+    covered: 95
+    missing: 'EMOD, LASER, GLEAM, and epymorph'
+  Movement from models or data:
+    what: 'Movement comes from a gravity or radiation model, a matrix, or a table of dated moves'
+    paradigm: both
+    like: {emod: 50, epymorph: 50, laser: 50, memilio: 50, siminf: 50, emulsion: 25, gleam: 25}
+    covered: 95
+    missing: 'LASER has gravity and radiation; SimInf and MEmilio take tables of moves'
+  Kinds of movement:
+    what: 'Movement is commuting, visiting, moving for good, or only a shared force of infection'
+    paradigm: both
+    like: {epymorph: 75, emod: 50, gleam: 50, memilio: 50, siminf: 50, emulsion: 25, flepimop: 25, laser: 25, pandemic_simulator: 25}
+    covered: 90
+    missing: 'GLEAM and epymorph commuting, SimInf moves for good, and shared force of infection in camdl and LASER'
+  Data by country:
+    what: 'A country name gives its ages, births, deaths, and contacts'
+    paradigm: both
+    like: {epydemix: 75, epidemics: 25, epymorph: 25, gleam: 25, memilio: 25, pandemic_simulator: 25, synthpops: 25}
+    covered: 75
+    missing: 'Contacts from epydemix and pandemic_simulator, and demographics from country files in Starsim 3 and FPsim; all from one name is missing'
+  Births and deaths:
+    what: 'Births, deaths, and aging by age, sex, and year work with any disease'
+    paradigm: agents
+    like: {starsim: 90, emod: 75, laser: 75, tlo: 75, vivarium: 75, atomica: 50, emulsion: 50, epimodel: 50, simpactcyan: 50, stdsim: 50, summer2: 50, camdl: 25, openmalaria: 25, siminf: 25}
+    covered: 95
+    missing: 'Starsim 3, TLO, and EMOD'
+  Pregnancy:
+    what: 'Conception, loss, and birth, with mothers linked to children and infection passed between them'
+    paradigm: agents
+    like: {starsim: 75, tlo: 75, emod: 25, vivarium: 25}
+    covered: 90
+    missing: 'Starsim 3, TLO, and FPsim cover it together'
 
 Interventions:
-  shares: {starsim: 33, emod: 17, atomica: 8, epihiper: 5, memilio: 3, epimodel: 3, flepimop: 2, camdl: 2, epydemix: 2, individual: 2, tlo: 3, pandemic_simulator: 2, other: 6, new: 12}
-  notes:
-    starsim: the product and delivery split; eligibility as a function of the sim; routine versus campaign delivery; screening, triage, and treatment as modules
-    emod: efficacy kept separate from waning; efficacy by acquisition, transmission, and mortality; capacity; deliveries triggered by events that others can listen for
-    atomica: a unit cost on each intervention; programs that move parameters by spending, and reallocating a budget between them (sim.optimize)
-    epihiper: triggers (close schools when cases pass a threshold)
-    memilio: dampings on contacts; measures switched on by incidence in each place and kept on for a minimum time (until= as a duration)
-    epimodel: the scenario table shape behind ss.modify of a time series
-    flepimop: a parameter, a time window, a scope, and a value as the shape of a change
-    camdl: scenarios paired against a baseline with common random numbers
-    epydemix: dated contact reductions, which became ss.modify
-    individual: set algebra for eligibility
-    tlo: care as a request that capacity can refuse
-    pandemic_simulator: a measure released at a lower threshold than it started (until= as a condition)
-    other: Covasim's change_beta (ss.modify of a time series) and contact tracing; HPVsim's screen, triage, and treat cascade; malariasim's box-shaped waning, one dose at a time, and product coverage
-    new: capacity= with priority and queue (ss.capacity); steps as peers, triggered by events; a memory of every event (.ever, .n_times, .since); coverage-then-capacity; the outcome, intervention, or state rule
+  Products and delivery:
+    what: 'What is given is separate from who gets it, when, and how'
+    paradigm: both
+    like: {emod: 75, starsim: 75, openmalaria: 50, atomica: 25, epiworld: 25}
+    covered: 95
+    missing: 'Starsim 3 separates products from delivery'
+  Who is eligible:
+    what: 'Eligibility is a readable condition on people, states, and history'
+    paradigm: both
+    like: {emod: 75, epihiper: 75, starsim: 50, individual: 25, openmalaria: 25, tlo: 25, vivarium: 25}
+    covered: 95
+    missing: 'Starsim 3 eligibility functions, and TLO'
+  Campaigns and routine delivery:
+    what: 'Delivery comes in rounds, routinely, or at an age, with coverage that can change'
+    paradigm: both
+    like: {emod: 75, laser: 75, openmalaria: 75, atomica: 50, camdl: 50, epihiper: 50, starsim: 50, epidemics: 25, memilio: 25, optima: 25, tlo: 25}
+    covered: 95
+    missing: 'Starsim 3 routine and campaign delivery, and LASER and EMOD at an age'
+  Vaccines:
+    what: 'Vaccines are leaky or not, wane, and act on infection, transmission, or severity'
+    paradigm: both
+    like: {emod: 75, epiworld: 50, openmalaria: 50, starsim: 50, epidemics: 25, memilio: 25, openabm: 25}
+    covered: 95
+    missing: 'Starsim 3, Covasim, EMOD, and HPVsim'
+  Tests and treatment:
+    what: 'Tests have sensitivity and specificity, and lead to treatment'
+    paradigm: agents
+    like: {emod: 75, starsim: 75, openmalaria: 50, tlo: 50}
+    covered: 95
+    missing: 'Starsim 3, EMOD, and TLO'
+  Follow-up and queues:
+    what: 'An event for a person, such as a positive test, starts a delivery, with limited capacity and a queue'
+    paradigm: agents
+    like: {emod: 75, tlo: 75, starsim: 50, epihiper: 25, individual: 25}
+    covered: 90
+    missing: 'EMOD and TLO have events that start care with limited capacity and queues'
+  Contact tracing:
+    what: 'A delivery follows people''s contacts on the networks'
+    paradigm: agents
+    like: {openabm: 75, emod: 50, epihiper: 50, epipack: 50, epiworld: 50, starsim: 25}
+    covered: 90
+    missing: 'Covasim and OpenABM trace on networks; general use on any network is partial'
+  Delivery in compartments:
+    what: 'The same vaccination or treatment runs in compartments'
+    paradigm: compartments
+    like: {camdl: 75, epidemics: 75, memilio: 50, siminf: 50, atomica: 25, metacast: 25}
+    covered: 85
+    missing: 'camdl, epidemics, and MEmilio; the same delivery object as for agents is missing'
+  Changing any quantity:
+    what: 'Any named quantity is changed between two dates or for some people'
+    paradigm: both
+    like: {epidemics: 75, flepimop: 75, gleam: 75, atomica: 50, camdl: 50, epimodel: 50, epydemix: 50, pandemic_simulator: 50, vivarium: 50, epiworld: 25, memilio: 25, starsim: 25}
+    covered: 90
+    missing: 'GLEAM exceptions, Vivarium modifiers, and EpiModel updates cover dates, quantities, and people'
+  Modifiers that combine:
+    what: 'Changes multiply from the base value, and none overwrites another'
+    paradigm: both
+    like: {vivarium: 75, flepimop: 50, emod: 25, epidemics: 25, epiworld: 25, summer2: 25}
+    covered: 90
+    missing: 'Vivarium pipelines; Starsim 3 relative multipliers are partial'
+  Measures set off by the epidemic:
+    what: 'A measure starts and stops when the epidemic crosses a threshold'
+    paradigm: both
+    like: {epihiper: 75, memilio: 75, pandemic_simulator: 75, camdl: 50, emod: 50, catalyst: 25}
+    covered: 95
+    missing: 'pandemic_simulator, camdl, EMOD, and MEmilio'
 
-Results and observation:
-  shares: {starsim: 27, flepimop: 15, atomica: 9, camdl: 8, summer2: 6, odin: 5, epydemix: 4, epimodel: 3, epidemics: 2, other: 7, new: 14}
-  notes:
-    starsim: declared results; automatic counts; ss.Result, with its kind and summary; MultiSim; the infection log
-    flepimop: the ss.outcome cascade (probability-weighted flows with delays, chained)
-    atomica: characteristics (named combinations of states with a denominator)
-    camdl: incidence of a transition as a first-class flow; reporting declared with the model
-    summer2: filtering by strata (.select()); computing only requested outputs
-    odin: the incidence accumulator; a short optional likelihood on a result
-    epydemix: many runs as quantiles over trajectories
-    epimodel: the transmission matrix, as an opt-in log
-    epidemics: scenario-indexed tidy output
-    other: Covasim (data columns named like results and plotted against them); forecast hubs (to_hub)
-    new: results that know flow from stock, so resampling and comparing with data need no telling; ratios summed as numerator and denominator; a stratified result as one result with dimensions; a run dimension on the same result; results by group kept less often when they would not fit in memory
+Results and runs:
+  Automatic results:
+    what: 'Every state and transition is recorded under its name without asking'
+    paradigm: both
+    like: {atomica: 75, camdl: 75, epydemix: 75, epymorph: 75, emulsion: 50, epimodel: 50, epiworld: 50, gleam: 50, laser: 50, memilio: 50, starsim: 50, flepimop: 25, metacast: 25, pandemic_simulator: 25, siminf: 25, summer2: 25}
+    covered: 90
+    missing: 'Starsim 3 for states, and MEmilio and camdl for flows'
+  Ratios and combinations:
+    what: 'Results are combined by expressions, such as prevalence, and summed or averaged correctly'
+    paradigm: both
+    like: {atomica: 50, camdl: 50, catalyst: 50, starsim: 50, summer2: 50, emulsion: 25, epymorph: 25, odin: 25}
+    covered: 90
+    missing: 'Catalyst observables, and Starsim 3 result arithmetic; averaging ratios correctly is partial'
+  Delayed outcomes:
+    what: 'Cases, hospital stays, and deaths are delayed fractions of a transition, and can be chained'
+    paradigm: both
+    like: {flepimop: 90, epinow2: 50, camdl: 25, summer2: 25}
+    covered: 95
+    missing: 'flepiMoP outcomes can be delayed and chained'
+  Built-in plots:
+    what: 'One call plots the results, with any data drawn over them'
+    paradigm: both
+    like: {atomica: 75, epimodel: 75, epydemix: 75, starsim: 75, epiworld: 50, epymorph: 50, gleam: 50, siminf: 50}
+    covered: 90
+    missing: 'Starsim 3 and Atomica, with data drawn over results'
+  Diagrams:
+    what: 'A diagram of states and transitions is drawn from the model'
+    paradigm: both
+    like: {catalyst: 75, epidemik: 75, epymorph: 75, flepimop: 75, emulsion: 50, epiworld: 50, mira: 50, atomica: 25, epimodel: 25}
+    covered: 95
+    missing: 'epymorph, epidemik, flepiMoP, and EMULSION'
+  Scenarios:
+    what: 'Labeled scenarios run in parallel, and are compared with a baseline run by run'
+    paradigm: both
+    like: {camdl: 75, epidemics: 75, atomica: 50, flepimop: 50, starsim: 50, tlo: 50, epimodel: 25, pandemic_simulator: 25, vivarium: 25}
+    covered: 90
+    missing: 'Starsim 3 runs in parallel with matched random numbers; comparison run by run is partial'
+  Replicates:
+    what: 'Many runs are summarized as a median with an interval'
+    paradigm: both
+    like: {epimodel: 75, epydemix: 75, gleam: 75, memilio: 75, pandemic_simulator: 75, starsim: 75, camdl: 50, epiworld: 50, flepimop: 50, odin: 50, atomica: 25, emulsion: 25, pomp: 25, siminf: 25, tlo: 25}
+    covered: 95
+    missing: 'Starsim 3 MultiSim, MEmilio, and GLEAM'
+  Sensitivity and uncertainty:
+    what: 'Parameter ranges are sampled, and parameters are ranked by their effect'
+    paradigm: both
+    like: {metacast: 75, camdl: 50, catalyst: 50, pandemic_simulator: 50, atomica: 25, epidemics: 25, epimodel: 25, flepimop: 25, memilio: 25, tlo: 25, vivarium: 25}
+    covered: 95
+    missing: 'MetaCast has Latin hypercube sampling with rank correlations, and Catalyst has Sobol and Morris'
+  Costs and DALYs:
+    what: 'Costs, DALYs, and cost-effectiveness are counted from deliveries and results'
+    paradigm: both
+    like: {tlo: 75, optima: 50, atomica: 25, emod: 25, openmalaria: 25, vivarium: 25}
+    covered: 85
+    missing: 'Atomica spending and TLO and Vivarium DALYs; cost-effectiveness is partial'
+  Budget optimization:
+    what: 'A budget is divided between programs to best meet a target'
+    paradigm: compartments
+    like: {atomica: 90, optima: 90}
+    covered: 95
+    missing: 'Atomica and Optima'
 
-Randomness and reproducibility:
-  shares: {starsim: 70, camdl: 8, epidemics: 2, new: 20}
-  notes:
-    starsim: per-distribution random number streams; common random numbers keyed on agent slots; version info saved with sims, which with the code is the record of a run
-    camdl: the dt-convergence audit (check_dt); paired scenarios
-    epidemics: keeping seeds across scenarios
-    new: stream names from model paths so every spelling draws the same numbers; one draw from one uniform in every solver; a stochastic compartmental run drawing per module in the order of its state and transition names, the same stepped or whole; a stated list of which modules keep common random numbers
+Fitting:
+  Data and likelihoods:
+    what: 'Each data series is matched to a result by name, with its own likelihood'
+    paradigm: both
+    like: {camdl: 75, odin: 75, petab: 75, pomp: 75, atomica: 50, epymorph: 50, flepimop: 50, siminf: 50, stan: 50, starsim: 50, summer2: 50}
+    covered: 95
+    missing: 'PEtab, camdl, and Starsim 3 calibration components'
+  Fitting in one call:
+    what: '`sim.fit(data)` fits every parameter that has bounds, by a method that suits the model'
+    paradigm: both
+    like: {atomica: 50, camdl: 50, pyross: 50, starsim: 50, catalyst: 25, epydemix: 25, flepimop: 25, petab: 25, summer2: 25}
+    covered: 65
+    missing: 'Starsim 3 calibration, pyross, and PEtab tools; choosing the method to suit the model is missing'
+  Gradients:
+    what: 'Exact gradients through the model are used for fitting, with NUTS'
+    paradigm: compartments
+    like: {camdl: 75, stan: 75, catalyst: 50, epinow2: 50, odin: 50, summer2: 50}
+    covered: 95
+    missing: 'Stan, summer2 with estival, and Catalyst'
+  Particle methods:
+    what: 'Stochastic compartments are fitted by particle MCMC and iterated filtering'
+    paradigm: compartments
+    like: {pomp: 90, camdl: 75, odin: 75, siminf: 75, epymorph: 50}
+    covered: 95
+    missing: 'pomp, camdl, and SimInf'
+  Fitting agents:
+    what: 'Agent-based models are fitted from their runs alone, by a search for the best match to the data or by approximate Bayesian computation'
+    paradigm: agents
+    like: {pyabc: 75, epiworld: 50, epydemix: 50, siminf: 50, starsim: 50}
+    covered: 95
+    missing: 'Starsim 3 has the search, and pyABC, epydemix, and SimInf have approximate Bayesian computation'
+  Fit diagnostics:
+    what: 'Fits report convergence, and which parameters the data can identify'
+    paradigm: both
+    like: {camdl: 75, catalyst: 50, pomp: 50, stan: 50, odin: 25, petab: 25, pyross: 25}
+    covered: 95
+    missing: 'Stan for convergence, and Catalyst and pomp for identifiability'
+  Projections:
+    what: 'A fit is projected forward with its uncertainty, with scenarios'
+    paradigm: both
+    like: {epydemix: 75, flepimop: 75, atomica: 50, camdl: 50, epinow2: 50, hubverse: 25, summer2: 25}
+    covered: 85
+    missing: 'epydemix, camdl, and Atomica project fits; posterior with scenarios in one step is partial'
 
-Calibration and inference:
-  shares: {camdl: 19, starsim: 14, odin: 8, summer2: 7, epydemix: 5, metacast: 5, siminf: 4, epiworld: 1, epymorph: 1, other: 10, new: 26}
-  notes:
-    camdl: bounds on parameters; staged fitting with convergence gates; IF2; gradients for ODE models and NUTS; fit settings kept apart from the model; prediction checks
-    starsim: the Optuna wrapper; evaluation with common random numbers; fit.sim
-    odin: the likelihood beside its quantity; particle MCMC; wrapping inference engines rather than bundling them
-    summer2: exact gradients through the ODE with JAX
-    epydemix: ABC-SMC for stochastic compartmental models
-    metacast: Latin hypercube sampling and PRCC as sim.sensitivity_analysis()
-    siminf: ABC and particle methods for stochastic models
-    epiworld: likelihood-free fitting of agent-based models
-    epymorph: particle-filter fitting
-    other: Covasim (normalized absolute error, data matched by column name, fitted settings of interventions); pomp (iterated filtering; gamma white noise on a rate, as noise=); BlackJAX, SciPy, and Optuna as the engines
-    new: the fitting method chosen from the model and printed; sim.fit() with nothing extra declared; a posterior always asked for by name; detecting unidentifiable products; comparing models by held-out prediction, with one measure for all; a run kept with each posterior draw and continued by fit.project(); Optuna scored by the particle filter where it can run the sim
-
-Model as code and interop:
-  shares: {starsim: 25, camdl: 6, emulsion: 5, memilio: 3, epipack: 2, atomica: 2, siminf: 2, epidemics: 2, other: 22, new: 31}
-  notes:
-    starsim: the Python script as the model; a saved sim with its version; to_json for results; its dict input (a type and the parameters that differ) as the JSON form of a module
-    camdl: a flat list of named flows between the source and the run; saying what cannot be carried over
-    emulsion: its models as the main import test
-    memilio: its SBML reader, the one working format-to-framework importer in the review
-    epipack: spontaneous versus contact-mediated kinds, which sort a rate on import
-    atomica: named combinations of states, kept by name in the code an import writes
-    siminf: variables that are not people
-    epidemics: working with the packages around it (epiparameter delays, socialmixr contacts, incidence data), which ss.converters.r_epi reads and writes
-    other: SBML (an import and export format, and why every export must list what it lost); MIRA (import through one meta-model); Epiverse-TRACE packages (epiparameter, socialmixr, incidence2, epichains); the Hubverse submission format (to_hub)
-    new: one reader per framework, then one path through generated code that is the user's to keep; an exporter for every imported format, so any two frameworks convert through Starsim (starsim convert); a JSON form written in the words of the code, read by writing that code and checked by round trip; rules for sorting a general rate into a transition; an incomplete import that runs, lists what is missing, and hands it to an AI assistant; per-declaration lossy-export warnings; the translation test
-
-Deterministic compartmental (ODE):
-  shares: {starsim: 19, epipack: 12, camdl: 10, summer2: 10, odin: 8, memilio: 8, atomica: 3, other: 3, new: 27}
-  notes:
-    starsim: the disease vocabulary and Sim API, now solved exactly; kernels in Numba and Rust
-    epipack: one model run as ODE or stochastic; printing the equations
-    camdl: the same model text on ODE and stochastic backends; Erlang stages
-    summer2: the model run in JAX for speed and gradients
-    odin: generating the right-hand side from the model graph; delay() and its comparison for fixed delays
-    memilio: LCT models as the precedent for Erlang stages; IDE models for dwell times as they are (ode(dwells='exact'))
-    atomica: the transition matrix view
-    other: MIRA; the linear chain trick; the renewal equation (EpiEstim, EpiNow2)
-    new: solver='auto' choosing ODE or agents and saying why; homogeneous mixing with no /N; automatic Erlang stages, noted unless approximations='allow'; a conveyor of whole steps for a fixed delay; a branching process as a switch on the same model (branching=True)
-
-Stochastic compartmental:
-  shares: {camdl: 16, starsim: 16, siminf: 16, epipack: 11, odin: 3, eon: 3, other: 12, new: 23}
-  notes:
-    camdl: Gillespie, chain-binomial, and ODE from one text; runs paired with common random numbers
-    starsim: a sim is one trajectory and a MultiSim many; states and modifiers reused across solvers; kernels in Numba and Rust
-    siminf: continuous time, run place by place; a reservoir coupled to discrete counts, as expected values; resampling onto an output grid
-    epipack: time-varying rates in every mode, with thinning Gillespie
-    odin: chain binomials in discrete time; many runs at once
-    eon: Gillespie as the exact method, and its name
-    other: PyRoss (Gillespie and tau-leaping side by side); Catalyst.jl (per-reaction hybrids, deferred); branching-process tools such as epichains
-    new: exact, tau-leaping, and chain-binomial solvers from one flat program, with the same draws in every kernel; validity checks as notes; depletion turned off for any declared model (branching=True)
-
-Agent-based:
-  shares: {starsim: 61, individual: 6, laser: 4, epiworld: 3, emod: 3, siminf: 3, eon: 3, epipack: 2, epihiper: 1, other: 1, new: 13}
-  notes:
-    starsim: the whole architecture (per-agent arrays, UIDs, one module abstraction, the ordered loop, select-thin-act, scheduled events, per-agent common random numbers, dynamic rescaling)
-    individual: select-thin-act as the core operation; scheduled targeted events
-    laser: Numba for the loop at the heart of a step (ss.jit); queue-based scheduling; optional preallocation
-    epiworld: multiplicative, non-overwriting modifiers
-    emod: Individual Properties as the agent form of a dimension
-    siminf: counts kept alongside individuals
-    eon: agents on a network taken event by event in continuous time (abm(stepping='events')), as fast_SIR does
-    epipack: event-by-event runs on a network, with thinning for contacts whose state changed; its network models as the agreement test for events
-    epihiper: set algebra over agents
-    other: Mesa AgentSet
-    new: one declaration with an agent realization; every dimension as an agent property; count states inside an agent model; a joint draw for competing hazards; rates for those who arrive mid-step (step='midstep'), so agents agree with compartments; agents made only for the infected in a branching process; modules by events and by steps on the same agents, with counter-based draws per agent
-
-Solver choice and paradigm conversion:
-  shares: {emulsion: 12, starsim: 12, epipack: 10, camdl: 10, memilio: 10, summer2: 6, eon: 2, siminf: 1, other: 7, new: 30}
-  notes:
-    emulsion: switching paradigm with one word on the same model; its models as agreement tests
-    starsim: the agent solver and the Sim API that solver= hangs off; kernels in Numba and Rust, kept in step
-    epipack: one process list run deterministically, stochastically, and on networks (now also agents by events)
-    camdl: several backends from one text; always saying when something cannot run; dt-convergence audit
-    memilio: the four axes (aggregation, stochasticity, dwell time, space); Erlang stages and IDE as the dwell-time conversions
-    summer2: JAX as the path for large ODE models and for gradients
-    eon: the network approximation has to be named, since there are many; continuous-time agents on a network as a choice of how agents run
-    siminf: one small vocabulary across compartmental and network forms
-    other: Catalyst.jl; MIRA and SBML; the partner-change approximation of networks
-    new: solver='auto' never approximating mixing or individuals; the standard approximation with a one-line note; describe() saying what can run and why; the engine chosen from the model's size alone, so a seed always gives the same run; each solver an object with only its own options (ss.solvers.ode(dwells=), abm(stepping=))
+Sharing models:
+  Importing models:
+    what: 'Models written for other frameworks are converted, showing the Starsim code'
+    paradigm: compartments
+    like: {mira: 50, catalyst: 25, memilio: 25}
+    covered: 70
+    missing: 'MIRA and MEmilio convert other formats; writing agent-based and Starsim code from them is missing'
+  Exporting models:
+    what: 'A declared model is saved as JSON, or written for other frameworks or in plain Python'
+    paradigm: compartments
+    like: {mira: 75, sbml: 50, camdl: 25, catalyst: 25, emulsion: 25, flepimop: 25}
+    covered: 75
+    missing: 'MIRA writes JSON, SBML, and others; export in plain Python is partial'
+  Disease library:
+    what: 'Ready-made models of measles, HIV, malaria, and others can be used and changed'
+    paradigm: both
+    like: {pandemic_simulator: 75, atomica: 50, emod: 50, epidemics: 50, memilio: 50, starsim: 50, tlo: 50, epiworld: 25, laser: 25}
+    covered: 95
+    missing: 'EMOD, TLO, pandemic_simulator, and the Starsim 3 family'

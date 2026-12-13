@@ -91,7 +91,7 @@ So "vaccination" is not a process in the model; it is a **transfer between coord
 
 MetaCast's boldest choice is to **compute the force of infection for you** from a naming convention. Given prefixes `beta`, `rho`, and `N`, and a `foi_population_focus` setting (`None`, `'i'`, or `'j'`), it builds
 
-λᵢ = Σⱼ ρᵢⱼ · βⱼ · Iⱼ / Nⱼ
+λᵢ = βᵢ · Σⱼ ρᵢⱼ · Iⱼ / Nⱼ
 
 with the denominator set by `foi_population_focus`. The subpopulation model receives `foi` as an argument and never computes it.
 

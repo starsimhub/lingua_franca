@@ -5,6 +5,7 @@ transcripts/
 !docs/webapp/_picker.html
 !docs/webapp/dev_history/index.html
 *_html/
+*_codex/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

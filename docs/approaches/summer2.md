@@ -10,7 +10,7 @@ authorship:
 |  |  |
 |---|---|
 | **Language** | Python, with a JAX computational backend |
-| **Paradigms** | Compartmental: ODE (default) and stochastic |
+| **Paradigms** | Compartmental: ODE (the JAX runner has no stochastic solver) |
 | **Specification style** | Declarative model object; structure built by method calls, then *transformed* by stratification |
 | **Version reviewed** | `summerepi2` (Monash EMU) |
 | **License** | BSD-2-Clause |
@@ -87,7 +87,7 @@ Three properties of `stratify_with()` are what the lingua franca would need to r
 
 Parameters are symbolic (`param("contact_rate")`), and derived outputs form a `networkx` dependency graph. The model is not evaluated when it is built. It is *compiled*, and JAX then compiles the whole thing to fast code.
 
-This gives more than speed: **automatic differentiation of the whole model with respect to its parameters**, so gradient-based calibration and sensitivity analysis come for free, and a **dependency graph of outputs** that can be cut down to what was requested.
+This gives more than speed: **automatic differentiation of the whole model with respect to its parameters**, which makes gradient-based calibration and sensitivity analysis possible (its calibration companion, `estival`, has targets, priors, and several samplers, but mostly without gradients), and a **dependency graph of outputs** that can be cut down to what was requested.
 
 camdl's internal form and odin's dependency sort make the same move in other ways: separate the description of the model from its evaluation.
 

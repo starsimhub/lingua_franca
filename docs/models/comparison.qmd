@@ -54,8 +54,8 @@ The last run of `lingua_franca benchmark` (2 November 2026). Each Starsim time i
 | epydemix/sir_kenya | 7 | 14 | 0.0072 | 0.01 | 0.0066 | 0.00039 | **lines** |
 | flepimop/seir_2pop | 42 | 16 | 8.6 | 0.018 | 8.8 | 0.00045 | – |
 | flepimop/vaccine_scenarios | 141 | 33 | 23 | 0.84 | 23 | 0.55 | – |
-| laser/england_wales | 126 | 46 | 4.2 | 12 | 2.8 | 12 | **first**, **rerun** |
-| laser/hub_spoke_seir | 50 | 17 | 1.9 | 0.61 | 0.72 | 0.62 | – |
+| laser/england_wales | 126 | 49 | 4.2 | 12 | 2.8 | 12 | **first**, **rerun** |
+| laser/hub_spoke_seir | 50 | 23 | 1.9 | 0.61 | 0.72 | 0.62 | – |
 | measles_metapop/seir_districts | 89 | 22 | 0.87 | 0.54 | 0.86 | 0.5 | – |
 | memilio/secir | 44 | 14 | 0.00045 | 0.014 | 0.00002 | 0.00043 | – |
 | memilio/secir_ageres | 45 | 22 | 0.00082 | 0.02 | 0.00006 | 0.00056 | – |

@@ -10,7 +10,7 @@ authorship:
 |  |  |
 |---|---|
 | **Language** | Python (optional Numba JIT) |
-| **Paradigms** | Compartmental: stochastic (default) and deterministic, with age/contact-matrix structure |
+| **Paradigms** | Compartmental: stochastic only, with age/contact-matrix structure |
 | **Specification style** | Imperative construction of a model object: compartments, then transitions, then population |
 | **Version reviewed** | 1.x |
 | **License** | GPL-3.0 |
@@ -102,7 +102,7 @@ ABC is built in: rejection ABC and ABC-SMC, with a library of metrics, running o
 
 ## Agent-facing CLI
 
-Epydemix has a command-line tool designed for LLM agents and automation, covering discovery, config checks, running, and inspecting results, documented in `AGENT.md`. Few frameworks here have thought about being driven by a machine, and its choice of a documented command line over a Python API is a useful data point.
+Epydemix has a command-line tool, on its `agent-framework` branch and not yet in a release (as of 1.4.0), designed for LLM agents and automation, covering discovery, config checks, running, and inspecting results, documented in `AGENT.md`. Few frameworks here have thought about being driven by a machine, and its choice of a documented command line over a Python API is a useful data point.
 
 ## Strengths
 
@@ -112,17 +112,17 @@ Epydemix has a command-line tool designed for LLM agents and automation, coverin
 - **Population and contact data for 400+ locations**, with several contact-matrix sources and layers. Nothing else in the review saves this much setup.
 - **ABC calibration built in**, matched to the stochastic simulator.
 - **Quantiles across replicates as the default result**, the right default for a stochastic model, and usually left to the user.
-- **A documented command line for agents.**
+- **A documented command line for agents**, though not yet released.
 - **Small and simple.** The vocabulary is compartments, transitions, parameters, population, and interventions.
 
 ## Limitations
 
 - **A model is built by a sequence of `add_transition` calls**, as a Python object and not a document, and its structure cannot be saved.
-- **No stratification function.** Age structure comes from the `Population`'s contact matrix, which stratifies mixing but not compartments. If progression differs by age, the compartments have to be written out.
+- **No stratification function.** Age structure comes from the `Population`: every compartment is held by its groups, and a parameter can have a value for each group (and time). Any other dimension, such as risk or vaccination status, has to be written out as compartments.
 - **No dimensional types**, no units, and no distinction between rates and probabilities.
-- **Interventions act only on contact layers.** Vaccination, treatment, screening, and testing are compartments and transitions.
+- **`add_intervention` acts only on contact layers.** `override_parameter` changes a parameter between two dates. Vaccination, treatment, screening, and testing are compartments and transitions.
 - **No observation model.** Calibration compares simulated counts with data through a metric function, with no declared reporting process, delay, or ascertainment.
-- **Deterministic runs are secondary.** The focus is stochastic simulation plus ABC.
+- **No deterministic runs.** The only built-in solver is stochastic.
 - **GPL-3.0**, more restrictive than most of the frameworks here, which may matter for conversion tools.
 
 ## Implications for the lingua franca
