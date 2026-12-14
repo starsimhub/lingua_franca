@@ -3,7 +3,7 @@ title: epydemix
 authorship:
   human: 0
   ai: 100
-  note: Written by AI, from a translation of the epydemix model checked against its original. Moved from the Starsim docs on Nov 11 by AI
+  note: Written by AI, from a translation of the epydemix model checked against its original
 jupyter: python3
 ---
 

@@ -1,13 +1,13 @@
 ---
 name: v4.review
-description: Review one Starsim-family model (covasim, fpsim, hpvsim, malariasim, mighti, stisim, tbsim, or typhoidsim) on Starsim v4 against its Starsim 3 version, for the targets in tests/reviews/targets.md (fewer lines, faster as ABM, no hacks, no single-model code in v4, and the model's compartmental goal), and write one report to tests/reviews/<date>/<model>.md. Use when Cliff runs /v4.review <model>; one model per session.
+description: Review one Starsim-family model (covasim, fpsim, hpvsim, malariasim, mighti, stisim, tbsim, or typhoidsim) on Starsim v4 against its Starsim 3 version, for the targets in docs/admin/targets.md (fewer lines, faster as ABM, no hacks, no single-model code in v4, and the model's compartmental goal), and write one report to tests/reviews/<date>/<model>.md. Use when Cliff runs /v4.review <model>; one model per session.
 ---
 
 # Starsim-family model review
 
 Arguments: the model name, one of `covasim`, `fpsim`, `hpvsim`, `malariasim`, `mighti`, `stisim`, `tbsim`, `typhoidsim`. If none is given or it isn't one of these, ask which. Review only that model; the others are run in their own sessions.
 
-Checks the "Starsim-family models" targets in `tests/reviews/targets.md` for this model. Read [../README.md](../README.md) first: its rules (snapshot, line counts, timing, subagents, report shape) apply here. Like the earlier port reviews, this is a test of **v4**: what matters is what v4 should change so that each target is met, not the model's own bugs (note those briefly, at the end).
+Checks the "Starsim-family models" targets in `docs/admin/targets.md` for this model. Read [../README.md](../README.md) first: its rules (snapshot, line counts, timing, subagents, report shape) apply here. Like the earlier port reviews, this is a test of **v4**: what matters is what v4 should change so that each target is met, not the model's own bugs (note those briefly, at the end).
 
 ## The models
 

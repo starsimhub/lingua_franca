@@ -5,7 +5,7 @@ description: Review Starsim v4 against models from other frameworks (measles met
 
 # Other models review
 
-Checks the "Other models" targets in `tests/reviews/targets.md`. Read [../README.md](../README.md) first: its rules (snapshot, line counts, timing, subagents, report shape) apply here.
+Checks the "Other models" targets in `docs/admin/targets.md`. Read [../README.md](../README.md) first: its rules (snapshot, line counts, timing, subagents, report shape) apply here.
 
 ## Where the models are
 

@@ -78,7 +78,7 @@ Whether solvers agree is tested, and the landscape supplies the instruments: EMU
 
 - **Refusing to run when a standard approximation exists** (camdl's strict capability checks, a sound choice for its aims). There are plenty of valid ODE models of sexually transmitted infections, so the library produces one when asked.
 - **Approximating the mixing or the individuals under `auto`.** The default never replaces a network with rates between groups, or people who differ with their average. That happens only when the user names a solver.
-- **An `auto` that never approximates anything.** An earlier draft had this rule, and under it a single lognormal dwell time forced an agent-based run of an otherwise compartmental model: slower, noisier, and not what someone writing an SEIR expects. Erlang stages are the standard compartmental treatment of a dwell time, so `auto` uses them and says so.
+- **An `auto` that never approximates anything.** Under this rule, a single lognormal dwell time would force an agent-based run of an otherwise compartmental model: slower, noisier, and not what someone writing an SEIR expects. Erlang stages are the standard compartmental treatment of a dwell time, so `auto` uses them and says so.
 - **Approximating without saying so.** The note is one line and can be silenced with `approx=True`, but it is on by default.
 - **A menu of network approximations for the user to choose from.** EoN shows how many there are. One standard approximation per ingredient is enough; anyone who needs more accuracy uses agents.
 - **A separate model per paradigm** (MEmilio, EpiModel).

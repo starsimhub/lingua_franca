@@ -5,7 +5,7 @@ description: Rerun the naive-user benchmark on Starsim v4 (simulated newcomers w
 
 # Naive-user review
 
-Checks the "Naive user" targets in `tests/reviews/targets.md`: every final answer right, and no silent wrong first attempts (code that runs cleanly and gives a wrong number). Read [../README.md](../README.md) first: its rules (snapshot, subagents, report shape) apply here.
+Checks the "Naive user" targets in `docs/admin/targets.md`: every final answer right, and no silent wrong first attempts (code that runs cleanly and gives a wrong number). Read [../README.md](../README.md) first: its rules (snapshot, subagents, report shape) apply here.
 
 ## References
 

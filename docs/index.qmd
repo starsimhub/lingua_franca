@@ -6,7 +6,7 @@ toc: false
 
 ## Where the ideas come from
 
-Where Starsim v4 came from, among the frameworks reviewed in [approaches](approaches/README.md), area by area. Starsim 3, which it was built from, is credited first, and the others share the rest. Each row adds to 100%. **New** is what no framework did first, and **Other** is frameworks without a review here. These are rough judgments, not measurements. Hover over a cell to see why; [influences](approaches/influences.qmd) has the overall shares and how they were estimated.
+Where Starsim v4 came from, among the frameworks reviewed in [approaches](approaches/README.md), area by area. Each row adds to 100%. **New** is what no framework did first, and **Other** is frameworks without a review here. These are rough judgments, not measurements. Hover over a cell to see why; [influences](approaches/influences.qmd) has the overall shares and how they were estimated.
 
 ::: {.column-page}
 ```{python}
@@ -20,7 +20,7 @@ print(influences.heatmap(folder='approaches/'))
 
 ## Does it pass its own test?
 
-Each model below was written by the authors of another framework, usually to show that framework at its best. We translate it into Starsim and hold the translation to two numbers from the original: no more lines of model code, and no more time to run it again once it is set up. Where Starsim falls short, that is a gap for us to close. The model names link to the side-by-side code, and [examples](docs/models/index.qmd) has the details.
+Each model below was written by the authors of another framework, usually to show that framework at its best. We translate it into Starsim and hold the translation to two numbers from the original: no more lines of model code, and no more time to run it again once it is set up. Where Starsim falls short, that is a gap for us to close. The model names link to the side-by-side code, and [examples](models/index.qmd) has the details.
 
 ::: {.benchmark}
 ```{python}

@@ -122,9 +122,9 @@ If testing is not in the model ("about half of infections are reported, five day
 
 - **Results created on first use** (EpiModel's `set_epi`, `individual`'s `Render`). No declaration means no typo protection and no way to prune.
 - **Reporters configured separately from the model** (EMOD). What is reported is part of the model; camdl is right about this.
-- **A sim that is many trajectories.** An earlier draft gave a stochastic sim `n_reps=` and made its result a distribution. One sim, one run is easier to reason about, and Starsim's MultiSim already holds many.
+- **A sim that is many trajectories.** A stochastic sim could take `n_reps=`, with a distribution as its result. One sim, one run is easier to reason about, and Starsim's MultiSim already holds many.
 - **Recording every transmission by default.** See above.
-- **A separate observation step** (an earlier draft's `sim.observe(...)`). Outcomes are results, so they are declared where results are declared.
+- **A separate observation step** (such as `sim.observe(...)`). Outcomes are results, so they are declared where results are declared.
 - **A required likelihood** (camdl, odin). Optional; see [calibration.md](calibration.md).
 - **Post-processing scripts for incidence.** `zero_every` and `incidence(transition)` between them close this.
 - **A separate cascade analysis object** (Atomica's Cascades sheet). A cascade is an ordered list of characteristics; once characteristics exist, plotting them in order is a plotting function, not a language feature.

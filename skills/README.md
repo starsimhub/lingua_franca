@@ -1,6 +1,6 @@
 # AI skills for reviewing v4
 
-Skills that measure v4 against [targets.md](../tests/reviews/targets.md). Each one is a folder with a `SKILL.md`; the folders are linked from `.claude/skills/` so that Claude Code finds them (run Claude Code from the top of this repo).
+Skills that measure v4 against [targets.md](../docs/admin/targets.md). Each one is a folder with a `SKILL.md`; the folders are linked from `.claude/skills/` so that Claude Code finds them (run Claude Code from the top of this repo).
 
 | Skill | Checks | Report |
 |---|---|---|

@@ -17,7 +17,7 @@ authorship:
 | **Code** | <https://github.com/ihmeuw/vivarium-suite> (the `ihmeuw/vivarium` repository is **archived**) |
 | **Docs** | <https://vivarium-engine.readthedocs.io/> |
 | **Paper** | — |
-| **Note** | The package was renamed and moved during this review: `vivarium` → `vivarium-engine`, import path `vivarium` → `vivarium.engine`, source now in the `vivarium-suite` monorepo. The archived `v4.1.6` is the code reviewed here. |
+| **Note** | The package has been renamed and moved: `vivarium` → `vivarium-engine`, import path `vivarium` → `vivarium.engine`, source now in the `vivarium-suite` monorepo. The archived `v4.1.6` is the code reviewed here. |
 
 ## What it's for
 

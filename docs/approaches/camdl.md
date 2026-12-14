@@ -138,7 +138,7 @@ Indexing a projection selects one cell and never sums over the others; a partial
 
 Inference: IF2 (maximum likelihood via iterated filtering), PGAS + NUTS (Bayesian posterior), PMMH, bootstrap particle filter, and profile likelihood. **Gradients are derived symbolically** from the rate expressions, so NUTS gets exact ∇log ℒ. Every solver × method combination either works and is tested, or fails with a check that names the limitation.
 
-A `fit.toml` file declares one fitting method, so "IF2 to find the mode, then PGAS for the posterior around it" is two files, the second starting from the first's result. (Earlier versions had named stages within one file.)
+A `fit.toml` file declares one fitting method, so "IF2 to find the mode, then PGAS for the posterior around it" is two files, the second starting from the first's result.
 
 ## Interventions
 

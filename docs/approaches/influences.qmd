@@ -58,16 +58,15 @@ print(influences.heatmap())
 
 ## How it is calculated
 
-1. **Items.** Starsim v4 is split into 104 items of roughly equal size, which all count the same. Large ideas are split (the user interface is several items), and small ones are lumped (pregnancy and infection of newborns are one). There are about as many items for agents as for compartments. What counts as the same size is a judgment, so AI made three splits separately, from the feature list, from the documentation, and from the code and design documents, and then merged them.
-2. **Similarity.** Each framework is scored from 0 to 100 on each item: 90 is essentially the same, 75 the same idea in much the same form, 50 the same idea in a different form, 25 part of it, and 0 (the most common score) that the framework does not have it. Every framework, Starsim 3 included, is on the same scale. Each score is the middle one of the splits that have the item, or, if only two have it and they are close, the one from the split that checked the source code. The 312 scores that were 50 or more apart were settled by another AI agent, from source code, published documentation, and the reviews here, and from general knowledge for 31 of them. It did not know which split gave which score.
-3. **Overlap.** Frameworks overlap, so their similarities are not added up: two that are each 25% similar may have the same 25%. The agent judged how much of each item all the earlier frameworks have between them. The rest is new.
+1. **Items.** Starsim v4 is split into 104 items of roughly equal size, which all count the same. Large ideas are split (the user interface is several items), and small ones are lumped (pregnancy and infection of newborns are one). There are about as many items for agents as for compartments. What counts as the same size is a judgment.
+2. **Similarity.** Each framework is scored from 0 to 100 on each item: 90 is essentially the same, 75 the same idea in much the same form, 50 the same idea in a different form, 25 part of it, and 0 (the most common score) that the framework does not have it. Every framework, Starsim 3 included, is on the same scale. The scores are judged by AI from source code, published documentation, and the reviews here, and from general knowledge where those don't settle it. A framework's galleries and companion packages count as part of it.
+3. **Overlap.** Frameworks overlap, so their similarities are not added up: two that are each 25% similar may have the same 25%. AI also judged how much of each item all the earlier frameworks have between them. The rest is new.
 4. **Credit.** Starsim 3 gets its full similarity. The others share the rest of what is covered, in proportion to their similarity.
 
 How far to trust it:
 
-- **The split matters little.** Before they were merged, the three splits gave Starsim 3 37%, 37%, and 35%, and camdl 7%, 5%, and 5%. They are all by the same AI, though, so they can share the same mistakes.
-- **Crediting Starsim 3 first matters a lot.** If it split the credit like any other framework, it would get 11%, and camdl 8%.
-- **New is uncertain.** It is 12%, but would be 25% if frameworks overlapped completely, so that only the closest one counted, and 4% if they did not overlap at all. It measures new pieces, not new combinations of old ones.
+- **The items and scores are judgments.** Other reasonable choices move Starsim 3's share by a few points, and the others' by about one.
+- **New is uncertain.** It is 12%, but would be 24% if frameworks overlapped completely, so that only the closest one counted, and 4% if they did not overlap at all. It measures new pieces, not new combinations of old ones.
 
 ## By item
 

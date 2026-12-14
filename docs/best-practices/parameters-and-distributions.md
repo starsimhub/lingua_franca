@@ -12,7 +12,7 @@ authorship:
 1. **Declare parameters; refuse unknown names.** A misspelled parameter should be an error at build time, not a silent behavioral difference.
 2. **A parameter may be a number, a typed quantity, a distribution, a time series, a seasonal curve, a per-group table, or a function.** Every slot accepts all of them.
 3. **Keep values with the model by default, and make it possible to separate them.** camdl shows the value of separating a model's structure from its values; here that is available, not required.
-4. **Record what data a model uses, with its documentation.** epymorph's requirement contract is one of the most useful ideas in the review. An early version here (`sim.requires()`) was removed on 2026-10-21 because nothing enforced it and no model used it; `doc=` and `source=` on `ss.par` do this job.
+4. **Record what data a model uses, with its documentation.** epymorph's requirement contract is one of the most useful ideas in the review. Here, `doc=` and `source=` on `ss.par` do this job.
 5. **Record where a value came from.** One optional field, `source=`, answers the question every reviewer asks.
 6. **Parameters have shapes, and the shape is checked.**
 
@@ -78,8 +78,8 @@ A distribution in a parameter slot means one of two things, and the slot says wh
 - **Mandatory value/model separation** (camdl). The capability is valuable; two files for an SIR is more than this audience needs.
 - **Parameter names joined as strings** ([MetaCast](../approaches/metacast.md)'s `parameters['p' + subpop_suffix]`, `'beta_[high,vaccinated]'`). Its review: "the lesson is in the split, not the mechanism." Shapes do this job.
 - **`Use_Defaults: 1`** ([EMOD](../approaches/emod.md)), where "much of a model's behavior is not visible in its files". We guess defaults aggressively and *print every one*, which is the opposite policy despite sounding similar.
-- **New distribution names, for now.** Starsim's names are used (`ss.lognormal`, not a new `ss.lognorm`; `ss.nbinom`, not `ss.neg_binomial`), with their parameters named by their moments where they have them (`ss.normal(mean, std)`, `ss.poisson(mean)`), and `loc=` a shift, as in SciPy. There was at first no separate `ss.erlang`: an Erlang distribution is exactly a gamma distribution with an integer shape (`ss.gamma(shape=3, scale=...)`), and its main use in this field, splitting a state into sub-stages, is `stages=3` on the transition (`ss.erlang()` has since been added, as a friendlier spelling). Starsim's review flags "~20 distributions" as part of a large vocabulary, so the documentation teaches the dozen listed in [17-vocabulary.md](../design/17-vocabulary.md); the others, and any SciPy distribution via `ss.Dist`, remain available. The list itself is not fixed (see open questions).
-- **Declared and enforced data requirements** (`ss.Requires`, removed; Vivarium's views). See the trade-off above.
+- **New distribution names.** Starsim's names are used (`ss.lognormal`, not a new `ss.lognorm`; `ss.nbinom`, not `ss.neg_binomial`), with their parameters named by their moments where they have them (`ss.normal(mean, std)`, `ss.poisson(mean)`), and `loc=` a shift, as in SciPy. `ss.erlang()` is a friendlier spelling of a gamma distribution with an integer shape (`ss.gamma(shape=3, scale=...)`); its main use in this field, splitting a state into sub-stages, is `stages=3` on the transition. Starsim's review flags "~20 distributions" as part of a large vocabulary, so the documentation teaches the dozen listed in [17-vocabulary.md](../design/17-vocabulary.md); the others, and any SciPy distribution via `ss.Dist`, remain available. The list itself is not fixed (see open questions).
+- **Declared and enforced data requirements** (Vivarium's views). See the trade-off above.
 - **Repeating the unit on every distribution parameter.** Once is enough.
 
 ## Open questions

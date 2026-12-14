@@ -11,7 +11,7 @@ authorship:
 
 1. **Keep Starsim's per-distribution RNG streams.** Adding or reordering a module does not change another module's draws.
 2. **Keep common random numbers, and say where the CRN contract holds** rather than leaving it in comments. Pairing removes most of the noise from a comparison of two scenarios that differ a little, and less once their trajectories diverge, so it should not be oversold. (A report from the library of which draws are outside the guarantee is not built yet.)
-3. **The record of what was run is the code**: the commit or tag of the script, with the Starsim version and git information stored with a saved sim. An earlier design also hashed each run (`sim.hash()`); that was removed on 2026-10-27.
+3. **The record of what was run is the code**: the commit or tag of the script, with the Starsim version and git information stored with a saved sim. Runs are not hashed.
 4. **Convergence is a claim to be checked**, not an assumption.
 
 ## Why
@@ -55,7 +55,7 @@ The implication drawn there: "In a language with declared transitions, the condi
 
 > camdl enforces this through a factored run identity: model hash, params hash, config hash, scenario hash, fit hash. A reviewer asking "is this a structural change or a parameter sweep?" reads the level hashes rather than diffing files… Runs are content-addressed by their exact inputs, so an identical re-run is a cache hit rather than a recomputation, and results cannot be silently overwritten.
 
-Its review calls this "a reproducibility mechanism the lingua franca should copy outright". It is a strong mechanism, and it suits camdl's model files. An earlier design here copied it as `sim.hash()`, on top of the commit hash, and it was removed. For an analysis that is a script in a repository, the commit (or better, a tag) already says what was run, and keeping a normalized form of every model cost more than the hashes told apart ([11-random.md](../design/11-random.md)). Two models are compared by their results, by `describe()`, or by a text comparison of their code.
+Its review calls this "a reproducibility mechanism the lingua franca should copy outright". It is a strong mechanism, and it suits camdl's model files. It is not copied here. For an analysis that is a script in a repository, the commit (or better, a tag) already says what was run, and keeping a normalized form of every model would cost more than the hashes tell apart ([11-random.md](../design/11-random.md)). Two models are compared by their results, by `describe()`, or by a text comparison of their code.
 
 ### Convergence is a claim to be checked
 
@@ -77,9 +77,9 @@ camdl ships diagnostics that "almost nothing else in the review offers": a Richa
 - **Reproducibility by seed alone.** A seed repeats a run; it does not say what was run. The version and the commit do.
 - **Common random numbers keyed on agent attributes** (Vivarium's `key_columns: ['entrance_time', 'age']`). The case made for it is comparing populations of different sizes, but a 10,000-agent run and a 100,000-agent run have 90,000 agents with no counterpart, so the runs differ whatever the key. Within one population size, Starsim's slot already identifies the same agent across scenarios, including agents born during the run, and is one integer to hash. If a case turns up where attribute keys do better, this can be revisited.
 - **CRN as an implementation detail.** It changes what a comparison means; it belongs in `describe()`.
-- **A hash of the model as a record of what was run** (camdl's run identity; `sim.hash()` here until 2026-10-27). See [Run identity](#run-identity).
+- **A hash of the model as a record of what was run** (camdl's run identity). See [Run identity](#run-identity).
 - **Caching results by hash** (camdl). It surprises people who expect a re-run to run, a hash cannot see everything custom code depends on, and nobody has asked for it.
-- **Exporting a run as a folder or a package** (an earlier draft's `ss.export`; SimInf's `package_skeleton()`). A model here is a Python script, which is already the thing to share.
+- **Exporting a run as a folder or a package** (SimInf's `package_skeleton()`). A model here is a Python script, which is already the thing to share.
 - **A rule for array draws** (odin distinguishes `x[] <- Normal(0, 1)`, one draw per element, from drawing once and assigning). In Python the difference is visible in the code: a distribution object in a parameter slot draws per agent, and a number is a number.
 - **Per-particle streams as the only mechanism** (dust). Right for particle filters, and not enough for paired scenarios.
 - **Making CRN mandatory.** Some analyses want independent replicates, and a user comparing structurally different models across which agent identity is meaningless should be able to turn it off.

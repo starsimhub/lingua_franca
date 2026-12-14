@@ -3,7 +3,7 @@ title: Comparison with other frameworks
 authorship:
   human: 0
   ai: 100
-  note: Written by AI, around the comparison table from the earlier "Coming from another framework" page. Moved from the Starsim docs' "Modeling landscape" page on Nov 11 by AI
+  note: Written by AI
 ---
 
 This page is for modelers who use another framework and are weighing Starsim. Each framework below has a page of its own, showing a model from that framework written both ways, how their results agree, how long each takes, and what works and what does not yet. For importing a model in general, see [Import/export](https://docs.starsim.org/user_guide/library_import.html) in the Starsim docs; for Starsim 3 code, see the [migration guide](https://docs.starsim.org/migration/v3_v4.html).
@@ -38,7 +38,7 @@ Each framework with a page here, compared on a model from its own documentation 
 
 ## The north-star table
 
-The last run of `lingua_franca benchmark` (2 November 2026). Each Starsim time is under the fastest set of kernels, which is now Rust for every model; times are for the same run in both frameworks, except as said on each framework's page. The [summary](index.qmd#where-each-model-stands) has the table from the latest run.
+The last run of `lingua_franca benchmark` (2 November 2026). Each Starsim time is under the fastest set of kernels, which is Rust for every model; times are for the same run in both frameworks, except as said on each framework's page. The [summary](index.qmd#where-each-model-stands) has the table from the latest run.
 
 | Model | Lines: original | Lines: Starsim | First run (s): original | First run (s): Starsim | Rerun (s): original | Rerun (s): Starsim | Fails on |
 |---|---|---|---|---|---|---|---|

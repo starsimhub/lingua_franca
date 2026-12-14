@@ -17,7 +17,7 @@ A stochastic SIR epidemic in 1,600 cattle herds (nodes) over four years, where t
 |---|---|---|---|
 | Lines of model code | 12 | 21 | 7 of the Starsim lines turn SimInf's table of events into a movement register, and 4 read the data, which the original gets from the package |
 | One run | first 0.17 s, rerun 0.075 s | first 0.27 s, rerun 0.14 s (Rust) | Gillespie's method in both, on one thread. Neither time counts starting up or reading the data (nor, for Starsim, turning the events into a register). A rerun of the original is `run(model)` again |
-| Results | | | **Agree.** The mean of 200 runs (`compare.py` now makes 100, to keep the benchmark short) is within three standard errors (at most 2.7) of the original's mean of 200 at every day checked, for the totals, the number of herds infected, and the first herd, including the total susceptible on day 100, where little else varies (199,901 ± 3 against 199,906). The infection dies out early in 4% of runs (7% in the original), so it takes about 200 runs to compare the means: 20 runs can easily have none of these runs, and then differ a lot |
+| Results | | | **Agree.** The mean of 200 runs (`compare.py` makes 100, to keep the benchmark short) is within three standard errors (at most 2.7) of the original's mean of 200 at every day checked, for the totals, the number of herds infected, and the first herd, including the total susceptible on day 100, where little else varies (199,901 ± 3 against 199,906). The infection dies out early in 4% of runs (7% in the original), so it takes about 200 runs to compare the means: 20 runs can easily have none of these runs, and then differ a lot |
 
 Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
@@ -27,10 +27,9 @@ Everything is declared. The herds are a stratification by place, with an SIR in 
 
 ## Findings
 
-- **Scheduled events (fixed).** SimInf's `exit`, `enter`, and `extTrans` events, with their `select` matrix, become one table with named columns: `date`, `from`, `to`, `n`, and `states` (here `S` for the animals that enter, and blank, meaning every state, for the rest). The events dated at a time point are in the numbers at that time point, so Starsim's count on day `t` has the transitions of SimInf's day `t` and that day's events, as SimInf's does. The events of a day happen in the order of the table, which here is SimInf's order (exits, then entries, then movements).
-- **A count is a count (fixed).** Initial numbers go in `init_n`, so `ss.by(herd=u0.I.values)` is one infected animal in the first herd, with no chance of reading the 1 as a share of the herd.
-- **Gillespie with many groups (fixed).** Starsim used to work out every rate again after each event, over all 1,600 herds. It now runs each herd on its own between events, as SimInf does, since herds do not mix within a day.
-- **Births as agents (fixed).** `ss.birth()` used to add nobody in an agent-based run, and a sim with no dimensions crashed once its agents grew past the space first set aside for them.
+- **Scheduled events.** SimInf's `exit`, `enter`, and `extTrans` events, with their `select` matrix, become one table with named columns: `date`, `from`, `to`, `n`, and `states` (here `S` for the animals that enter, and blank, meaning every state, for the rest). The events dated at a time point are in the numbers at that time point, so Starsim's count on day `t` has the transitions of SimInf's day `t` and that day's events, as SimInf's does. The events of a day happen in the order of the table, which here is SimInf's order (exits, then entries, then movements).
+- **A count is a count.** Initial numbers go in `init_n`, so `ss.by(herd=u0.I.values)` is one infected animal in the first herd, with no chance of reading the 1 as a share of the herd.
+- **Gillespie with many groups.** Starsim runs each of the 1,600 herds on its own between events, as SimInf does, since herds do not mix within a day.
 
 ## What it exercises
 

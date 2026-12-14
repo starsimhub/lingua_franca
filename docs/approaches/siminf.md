@@ -12,7 +12,7 @@ authorship:
 | **Language** | R, with generated C compiled at model-definition time |
 | **Paradigms** | Stochastic compartmental (continuous-time Markov chain, Gillespie) on a network of nodes, with scheduled events |
 | **Specification style** | Transitions as strings (`"S -> propensity -> I"`) parsed and compiled to C |
-| **Version reviewed** | 10.1.0, re-checked against 11.2.0 |
+| **Version reviewed** | 10.1.0 and 11.2.0 |
 | **License** | GPL-3 |
 | **Code** | <https://github.com/stewid/SimInf> |
 | **Docs** | <https://CRAN.R-project.org/package=SimInf> |

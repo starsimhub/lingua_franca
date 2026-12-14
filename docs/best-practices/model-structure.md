@@ -70,21 +70,21 @@ Because the model is data, a grid of transitions (Atomica's transition matrix, w
 
 - **Two ways to write a transition is one more than the minimum.** The operator form reads like the equations; the explicit form names every part. Both build the same object, and `describe()` prints one standard form.
 - **Operators have precedence rules the user does not see.** `S >> I @ beta * I` works without parentheses, but `S >> p * A + (1 - p) * B @ rate` does not, and needs them around the destinations. The error for the second should say so.
-- **Declaring states takes one more line.** Earlier arrow strings (`ss.transmission('S -> I', beta=0.3)`) inferred the states and guessed the source of infection, which went wrong for an SEIR. They have been removed; the source is now always in the rate.
+- **Declaring states takes one more line.** Arrow strings (`ss.transmission('S -> I', beta=0.3)`) could infer the states, but would have to guess the source of infection, which goes wrong for an SEIR. Here the source is always in the rate.
 - **The library cannot see inside a function in a rate.** It cannot print it as an equation or differentiate it symbolically. It can still run it wherever it works.
-- **A state that is not people is declared as such.** A reservoir or a vector population says `ss.State(people=False)`. Every other state is people; working this out from the transitions was tried, and it could misread a model. `describe()` marks which states are counts.
+- **A state that is not people is declared as such.** A reservoir or a vector population says `ss.State(people=False)`. Every other state is people; working this out from the transitions could misread a model. `describe()` marks which states are counts.
 
 ## Rejected
 
 - **Separate classes for spontaneous and contact-mediated transitions as the user-facing choice.** The split is real and the library tracks it; the user's rate expression already says which is which.
 - **A general reaction primitive `A + B → C + D`** ([epipack](../approaches/epipack.md)). `S >> I @ beta * I` covers the same ground while keeping "who moves" separate from "who causes it", which is what stratification and networks need.
 - **Requiring `/N` in the rate.** camdl is right that `beta * S * (I/N)` should type-check, but a modeler who writes `/N` by hand can write it wrongly, and the denominator depends on the mixing. It is allowed (via counts, `I.n / N`) and never needed in the common case.
-- **A dict shorthand with positional tuples**, `dict(infection=('S -> I', 0.05))`. The first draft proposed it; deciding whether `0.05` is a transmission rate or a recovery rate from context turned out to need rules that misfire (SIRS, for one).
-- **A separate module class for quantities that are not people** (an earlier draft's `ss.Compartments`). The reservoir's states use the same syntax as the disease's, so a second class added a name (and a confusing one, since `S`, `I`, and `R` are compartments too) without adding anything to say.
+- **A dict shorthand with positional tuples**, `dict(infection=('S -> I', 0.05))`. Deciding whether `0.05` is a transmission rate or a recovery rate from context needs rules that misfire (SIRS, for one).
+- **A separate module class for quantities that are not people** (such as `ss.Compartments`). The reservoir's states use the same syntax as the disease's, so a second class would add a name (and a confusing one, since `S`, `I`, and `R` are compartments too) without adding anything to say.
 - **A bare number after `@` as a duration.** `I >> R @ 10` meaning "after 10 days" is how some people think, but `@ 0.1` and `@ 10` cannot both be guessed safely from magnitude. A bare number is a rate; a duration is typed or given as `dur=`.
 - **Integer state indices** ([epiworld](../approaches/epiworld.md)'s `target_states = 2L`). Named, checked references only.
 - **A separate `Junction` state kind** ([Atomica](../approaches/atomica.md)). The weighted arrow says the same thing.
-- **Mandatory ontology identifiers** ([MIRA](../approaches/notes.md#askem-model-representation-amr--mira)). Never required; an optional `ontology=` on `ss.State` was considered for model merging and dropped as a small thing that did not earn a name ([17-vocabulary.md](../design/17-vocabulary.md)).
+- **Mandatory ontology identifiers** ([MIRA](../approaches/notes.md#askem-model-representation-amr--mira)). Never required; an optional `ontology=` on `ss.State` would help model merging, but is a small thing that does not earn a name ([17-vocabulary.md](../design/17-vocabulary.md)).
 
 ## Open questions
 

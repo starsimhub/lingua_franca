@@ -97,7 +97,7 @@ Other models considered and not included:
 - **dust / monty**: the engine and inference layers under odin; discussed inside [odin.md](odin.md).
 - **Stan, PyMC, NumPyro**: inference substrates rather than model-structure languages. They belong to the calibration discussion in `best-practices`, not here.
 
-**EpiHiper is included** (MIT license, published in *PNAS Nexus*, in national-scale use at the CDC Scenario Modeling Hub) and turned out to be one of the more valuable entries: see [epihiper.md](epihiper.md).
+**EpiHiper is included** (MIT license, published in *PNAS Nexus*, in national-scale use at the CDC Scenario Modeling Hub) and is one of the more valuable entries: see [epihiper.md](epihiper.md).
 
 Two categories are added that the landscape database deliberately excludes, because its inclusion criteria are about the IDD community and ours are about model representation:
 

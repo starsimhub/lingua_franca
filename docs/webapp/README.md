@@ -27,7 +27,7 @@ Because the two sides are different languages, a plain textual diff will not be 
 
 ## Status
 
-A first version is part of the project's website, which is built with [Quarto](https://quarto.org) from the Markdown files in this repository:
+The viewer is part of the project's website, which is built with [Quarto](https://quarto.org) from the Markdown files in this repository:
 
 - `scripts/build.py` reads each model's `meta.yaml`, original source, translation, and `README.md`, and writes the Markdown for the comparison page and the benchmark table. The pages that show them (`webapp/index.qmd`, and the table on the home and models pages) call it as they are rendered, so there are no generated files to keep up to date.
 - `_picker.html` is the script that shows one model at a time.

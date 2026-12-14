@@ -29,7 +29,7 @@ Everything is declared: two transitions and a network, described by the same tar
 
 - **Described the way EpiModel describes it, but not an ERGM.** The original fits a network to target statistics: 175 partnerships, 110 people with two or more partners, nobody with four or more. `ss.DegreeNet` takes the same targets: people look for partners at a rate that depends on how many they have, chosen so that the targets are the network's stable state, and partnerships end at a constant rate. It has 176 partnerships and 109 people with two or more (EpiModel's network has 177 and 111). It matches the number of partners people have, and not other structure an ERGM can target, such as triangles. EpiModel's approach is the more general one.
 - **Network diagnostics.** The original reports the edges, mean degree, concurrency, and partnership duration of the simulated network over time. `ss.DegreeNet` records the mean number of partners and the share with two or more as results, and `net.check()` compares them with the targets over a few runs, as `netdx()` does.
-- **Fixed: acts in a partnership.** The first version worked out a probability per partnership by hand; `acts=` on the network now says it directly. In this sim, with no unit, a day is a step, so `ss.freqperday(2)` reads a little oddly for "two acts a step".
+- **Acts in a partnership.** `acts=` on the network makes `beta` a probability per act, as in EpiModel. In this sim, with no unit, a day is a step, so `ss.freqperday(2)` reads a little oddly for "two acts a step".
 
 ## What it exercises
 

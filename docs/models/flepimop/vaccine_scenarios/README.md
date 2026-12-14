@@ -30,14 +30,13 @@ Declared: the five states and five transitions (the vaccination and waning rates
 
 ## Findings
 
-1. **Fixed: parameter uncertainty in forward runs.** flepiMoP draws `Ro` (and an outcome's probability) from a distribution once for each run. `ss.parallel(..., n_runs=10, priors=True)` now does this, and `ss.fitting.prior_draws()` gives the draws.
-2. **Fixed: truncated normal.** `ss.truncnorm(loc=, scale=, low=, high=)` is flepiMoP's usual way of writing an uncertain parameter, and replaces SciPy's here.
-3. **A `MultiSim` given to `ss.parallel()` loses its options** (a bug, new). `ss.parallel(ss.MultiSim(sims, n_runs=2, priors=True))` runs each sim once, without any warning, rather than giving an error or the runs asked for.
-4. **Fixed: outcomes are kept by group.** Every outcome now agrees by province, including their delays and durations.
-5. **Fixed: a delay and a stay are read alike.** A plain duration is exponential for both (`delay=ss.days(10)`, `dur=ss.days(10)`), as for any duration; flepiMoP's fixed ones are `ss.constant(10, unit='days')`, which agree to 1e-9.
-6. **`stop=` is the first day off.** flepiMoP's `period_end_date` is the last day a modifier applies; Starsim's `stop=` is the first day it does not (`[start, stop)`, now documented), so the vignette gives `stop='2020-09-01'`.
+1. **Parameter uncertainty in forward runs.** flepiMoP draws `Ro` (and an outcome's probability) from a distribution once for each run. `ss.parallel(..., n_runs=10, priors=True)` does the same, and `ss.fitting.prior_draws()` gives the draws.
+2. **Truncated normal.** `ss.truncnorm(loc=, scale=, low=, high=)` matches flepiMoP's usual way of writing an uncertain parameter.
+3. **A `MultiSim` given to `ss.parallel()` loses its options** (a bug). `ss.parallel(ss.MultiSim(sims, n_runs=2, priors=True))` runs each sim once, without any warning, rather than giving an error or the runs asked for.
+4. **Outcomes are kept by group.** Every outcome agrees by province, including their delays and durations.
+5. **A delay and a stay are read alike.** A plain duration is exponential for both (`delay=ss.days(10)`, `dur=ss.days(10)`), as for any duration; flepiMoP's fixed ones are `ss.constant(10, unit='days')`, which agree to 1e-9.
+6. **`stop=` is the first day off.** flepiMoP's `period_end_date` is the last day a modifier applies; Starsim's `stop=` is the first day it does not (`[start, stop)`), so the vignette gives `stop='2020-09-01'`.
 7. **`substeps=1` gives the same steps.** The original takes one RK4 step a day. By default Starsim subdivides a step when rates are high, which differs by up to 5e-6 of a series' largest value here; with `substeps=1` the two agree within 1e-9.
-8. **Fixed: modifiers that depend only on time stay in one call to the kernel, and are named after their target** (`nu_opt_multiply`). `describe()` no longer calls `Ro` a rate.
 
 ## What it exercises
 

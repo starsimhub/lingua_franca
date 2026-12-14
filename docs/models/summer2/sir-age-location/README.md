@@ -28,8 +28,8 @@ Everything is declared: three transitions, two stratifications, one adjustment, 
 
 ## Findings
 
-- **Contact matrices by dimension (fixed).** `ss.contacts` took one matrix with its own age groups. It now also takes a matrix for each of the model's dimensions (`ss.contacts(dict(age=..., location=...))`), multiplied together as summer2 does.
-- **Age groups as labels (fixed).** `age=['young', 'old']` clashed with the age every agent already has, which broke an agent-based run. A labeled age dimension is now kept apart from it, and nobody ages between its groups.
+- **Contact matrices by dimension.** `ss.contacts` takes a matrix for each of the model's dimensions (`ss.contacts(dict(age=..., location=...))`), multiplied together as summer2 does.
+- **Age groups as labels.** A labeled age dimension, `age=['young', 'old']`, is kept apart from the age every agent has, and nobody ages between its groups.
 - **No unit of time.** The original names none, and neither version needs one: both run in steps of 0.1.
 - **The mixing is not reciprocal.** Starsim notes that both matrices give different contacts between two groups, depending on which group is counted. It uses them as given, as summer2 does, with rows as the contacts of a person in each group.
 - **Different ways of being fast.** summer2 compiles each model with JAX, which takes a while the first time, and reruns it very quickly. Starsim runs every model on the same precompiled kernels, so it has no such wait.

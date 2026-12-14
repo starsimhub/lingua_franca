@@ -79,7 +79,7 @@ summer2 has `Multiply` and `Overwrite`. Its own implications section asks "consi
 - **`Overwrite` adjustments** (summer2), for the reason above.
 - **Stratification by writing out the compartments** ([epipack](../approaches/epipack.md), [Epydemix](../approaches/epydemix.md)). "Age structure means writing out `S_child`, `S_adult` and every process between them by hand."
 - **A separate metapopulation concept.** Space is a dimension, with or without movement, not a different kind of model. See [metapopulation.md](metapopulation.md).
-- **Always returning a new model.** An earlier draft did, following NumPy. Pandas' `inplace` keyword covers both uses, and in place is the common one.
+- **Always returning a new model.** NumPy does this. Pandas' `inplace` keyword covers both uses, and in place is the common one.
 - **Every agent property as a dimension.** Dimensions multiply compartments; properties do not have to.
 - **`'no -> yes'` arrows for boolean dimensions.** `vaccinated=True` says the same thing.
 - **Ontology-identified strata as a requirement** (MIRA's `context` keyed to ontologies). Optional.

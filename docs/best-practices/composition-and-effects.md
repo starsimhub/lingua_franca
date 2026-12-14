@@ -71,7 +71,7 @@ Most real interactions are not "one condition, one target, one multiplier". A ty
 
 ### Declared reads and writes drift
 
-A `writes = [...]` list is easy to forget, and easy to leave unchanged when someone edits `step()` later, at which point it is wrong and trusted. Modifiers are declared by their nature, so `sim.what_modifies()` can always list them. That is [Vivarium](../approaches/vivarium.md)'s "you can ask what modifies this and get an answer" without its `PopulationView` access control. An earlier draft also recorded direct writes to arrays during a run; that was dropped, so direct writes are not listed.
+A `writes = [...]` list is easy to forget, and easy to leave unchanged when someone edits `step()` later, at which point it is wrong and trusted. Modifiers are declared by their nature, so `sim.what_modifies()` can always list them. That is [Vivarium](../approaches/vivarium.md)'s "you can ask what modifies this and get an answer" without its `PopulationView` access control. Direct writes to arrays during a run are not listed.
 
 ### Execution order
 

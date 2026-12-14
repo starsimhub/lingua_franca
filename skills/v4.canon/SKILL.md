@@ -5,7 +5,7 @@ description: Review Starsim v4 against the textbook canon (the 42 models of Keel
 
 # Canon review
 
-Checks the "Canon" targets in `tests/reviews/targets.md`: each textbook model should be written in v4 as the book writes it (nothing ugly) and run fast at the default settings (nothing slow). Read [../README.md](../README.md) first: its rules (snapshot, timing, subagents, report shape) apply here.
+Checks the "Canon" targets in `docs/admin/targets.md`: each textbook model should be written in v4 as the book writes it (nothing ugly) and run fast at the default settings (nothing slow). Read [../README.md](../README.md) first: its rules (snapshot, timing, subagents, report shape) apply here.
 
 ## References
 

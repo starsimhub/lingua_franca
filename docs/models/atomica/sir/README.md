@@ -28,7 +28,7 @@ Everything is declared. The force of infection is an ordinary expression of coun
 ## Findings
 
 - **The step is part of the model.** Atomica takes one forward Euler step a year. Matching it needs `integrator='euler', substeps=1`; with Starsim's default integrator there are 18 infected at the end, not 11.
-- **A constant inside the force of infection (fixed).** The original multiplies it by one minus the death rate. This version once wrote the number out again, since a typed rate could not be subtracted from 1. `1 - susdeath` now works.
+- **A constant inside the force of infection.** The original multiplies it by one minus the death rate, written here as `1 - susdeath`.
 - **Initial conditions as given.** The databook gives the susceptible number, the total, and the prevalence, and Atomica solves for the rest; here the solved values are written in.
 - **The data is not in a spreadsheet.** The original's strength is that the structure and the data live in spreadsheets a non-programmer can edit. This version is code, and does not offer that.
 

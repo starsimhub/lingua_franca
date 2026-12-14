@@ -28,8 +28,8 @@ Everything is declared, once. The paradigm is the `solver=` argument of the sim,
 
 ## Findings
 
-- **Initial numbers (fixed).** `init_n=dict(I=1)` starts exactly one animal infected, as agents and as compartments.
-- **Dying out (better).** This version once had noticeably more runs die out early as agents than the original. The gap is now within the chance of 200 runs.
+- **Initial numbers.** `init_n=dict(I=1)` starts exactly one animal infected, as agents and as compartments.
+- **Dying out.** The share of runs that die out early as agents agrees with the original's, within the chance of 200 runs.
 - **Whole days have to be asked for.** Starsim's chain binomial takes smaller steps by default, which gives 88 recovered at the end, against 85. `substeps=1` takes each day whole, as EMULSION does.
 - **No hybrid.** The original's third form (groups that hold individuals) has no counterpart, and for this model none is needed: its three forms are statistically the same.
 - **The original documents more.** About a quarter of the YAML is names, descriptions, and colors, which is why it is longer, and a reader of the file learns more from it. Here `doc=` on a parameter can do some of this.

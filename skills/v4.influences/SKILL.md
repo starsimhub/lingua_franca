@@ -19,7 +19,7 @@ Ask for anything you can't find. Record the version or commit of each.
 
 - **Starsim v4:** the code and docs (`starsimhub/starsim`; ask which branch or release).
 - **Starsim 3:** the last 3.x release of the same repo. Read it with `git show <tag>:<file>`, so that it isn't confused with v4.
-- **The other frameworks:** source code and documentation. `starsimhub/lingua_franca` has a review of many of them in `docs/approaches/<name>.md`. Reviews are a good start, but they can be wrong or out of date, so source wins.
+- **The other frameworks:** source code and documentation. `starsimhub/lingua_franca` has a review of many of them in `docs/approaches/<name>.md`. Reviews are a good start, but they can be wrong or out of date, so source wins. Count a framework's companion packages and galleries as part of it: laser-init with LASER, `starsim_data` with Starsim 3, and the EpiModel Gallery with EpiModel.
 
 Consider at least these, and add any you think are missing: Atomica, camdl, Catalyst, EMOD, EMULSION, EoN, epidemics, epidemik, EpiHiper, EpiModel, epinow2, epipack, epiworld, Epydemix, epymorph, flepiMoP, GLEAM, individual, Kendrick, LASER, MEmilio, Mesa, MetaCast, MIRA, NDlib, nosoi, odin, OpenABM, OpenMalaria, Optima, Pandemic Simulator, PEtab, pomp, pyABC, PyRoss, SBML, SimInf, SimpactCyan, Stan, STDSIM, summer2, SynthPops, Thanzi la Onse (TLO), Vivarium.
 

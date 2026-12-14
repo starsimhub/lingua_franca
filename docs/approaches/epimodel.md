@@ -12,7 +12,7 @@ authorship:
 | **Language** | R (with C/C++ via Rcpp for network resimulation) |
 | **Paradigms** | Deterministic compartmental (ODE); stochastic individual-contact (random mixing); stochastic dynamic-network (TERGM) |
 | **Specification style** | Function-call API: `param.*()` / `init.*()` / `control.*()`, plus user-supplied module functions |
-| **Version reviewed** | 2.6.2 (2026-07-29), re-checked against 2.7.1 |
+| **Version reviewed** | 2.6.2 (2026-07-29) and 2.7.1 |
 | **License** | GPL-3 |
 | **Code** | <https://github.com/EpiModel/EpiModel> |
 | **Docs** | <https://www.epimodel.org/>, <https://epimodel.github.io/EpiModel/> |

@@ -12,7 +12,7 @@ authorship:
 | **Language** | Python, over NetworkX |
 | **Paradigms** | Stochastic simulation on networks, **plus** the full hierarchy of analytic ODE approximations to those simulations |
 | **Specification style** | Function calls for the standard models; a pair of directed graphs for custom processes |
-| **Version reviewed** | 1.92, re-checked against 2.1rc1 |
+| **Version reviewed** | 1.92 and 2.1rc1 |
 | **License** | MIT |
 | **Code** | <https://github.com/springer-math/Mathematics-of-Epidemics-on-Networks> |
 | **Docs** | <http://epidemicsonnetworks.readthedocs.io/> |

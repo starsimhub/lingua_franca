@@ -29,7 +29,7 @@ Everything is declared. The split rates are expressions of parameters, so they f
 ## Findings
 
 - **A rounding error in the original moves its measures.** It compares `start_date_ordinal + t` with the start date, and JAX's default float32 resolves a number near 728,000 only to 1/16 of a day, so a measure can start up to that much away from its date. That is the whole difference in the table: 38 fewer people infected, and it does not shrink with a smaller step in Starsim. Every dated measure in the framework is compared in this way, in any model; the size of the error depends on the epidemic at that moment.
-- **Checked against the source's arithmetic, not the paper.** The derived rates recover what they should: 80% hospitalized, a case fatality of 81%, and R0 of 2.69 (0.50 community, 0.42 hospital, and 1.77 burial), against the 2.7 in the original's notes. The paper itself was not available when this was written, so the equations are compared with the original's code only.
+- **Checked against the source's arithmetic, not the paper.** The derived rates recover what they should: 80% hospitalized, a case fatality of 81%, and R0 of 2.69 (0.50 community, 0.42 hospital, and 1.77 burial), against the 2.7 in the original's notes. The equations are compared with the original's code only, not with the paper.
 - **Larger than the outbreak.** The original's notes say that the epidemic is far larger than the 315 cases observed, as the paper's own mean-field version is. The translation keeps this.
 
 ## What it exercises

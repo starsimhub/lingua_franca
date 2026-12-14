@@ -66,7 +66,7 @@ camdl's `error[E300]: transition 'infection' rate has wrong dimension` with `rat
 ## Rejected
 
 - **Unitless steps as the only kind of time** (EpiModel, `individual`, LASER, epiworld, SimInf). The cost, documented across five reviews, is that rates, probabilities, and counts are all unchecked numbers and changing the step size means rescaling by hand. A unitless model is fine; having no other kind is not.
-- **A default unit when none is given** (an earlier draft assumed days; Starsim 3 assumed years). Either one adds something the modeler did not say.
+- **A default unit when none is given** (Starsim 3 assumed years). This adds something the modeler did not say.
 - **Making the user write `1 - exp(-r*dt)`** (odin, `individual`). Transparent, with no check on the formula; here the transparency comes from the printout.
 - **Units as an optional annotation** ([SBML](../approaches/notes.md#sbml-systems-biology-markup-language)'s `unitDefinition`, which is in the standard and "widely ignored in practice"). Here the kind of quantity comes from the argument slot and the unit from the sim, so every value ends up with both whether or not the user typed them.
 - **Renaming Starsim's types** (`ss.per` to `ss.rate`, for example). The current names work and existing code uses them.

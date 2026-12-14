@@ -25,7 +25,7 @@ From the [Starsim review](../approaches/starsim.md), of Starsim 3:
 
 > **The compartmental limit is approximate, not exact.** Starsim can be run in an ODE-like configuration, but it gets there by simulating agents homogeneously, not by solving equations. It cannot produce the deterministic solution, and paradigm conversion is therefore one-directional.
 
-[population-and-mixing.md](population-and-mixing.md) is how this was fixed: homogeneous mixing (the default when no network is given), `ss.MixingPool(n_contacts=c)`, and age-structured mixing pools all have exact ODE forms.
+Starsim v4 has an exact limit, as [population-and-mixing.md](population-and-mixing.md) describes: homogeneous mixing (the default when no network is given), `ss.MixingPool(n_contacts=c)`, and age-structured mixing pools all have exact ODE forms.
 
 ### One specification, several solvers, already demonstrated
 

@@ -12,7 +12,7 @@ authorship:
 | **Language** | Python, with Numba kernels and optional Rust copies, and optional JAX for gradients; R bindings via `rstarsim` |
 | **Paradigms** | Starsim 3: agent-based, with network and mixing-pool transmission. Starsim 4 adds ODE, chain binomial, and Gillespie runs of declared models |
 | **Specification style** | Starsim 3: Python classes, with declared parameters, states, and results and hand-written `step()` methods. Starsim 4 adds declared states and transitions (`S >> I @ beta*I`) |
-| **Version reviewed** | 3.6.0 (2026-08-28), re-checked against 3.7.2 (2026-10-06). Code here is updated to run on 4.0 |
+| **Version reviewed** | 3.6.0 (2026-08-28) and 3.7.2 (2026-10-06). Code here runs on 4.0 |
 | **License** | MIT |
 | **Code** | <https://github.com/starsimhub/starsim> |
 | **Docs** | <https://docs.starsim.org>, including [Import/export](https://docs.starsim.org/user_guide/library_import.html); the comparison with other frameworks is [here](../models/comparison.qmd) |
@@ -285,7 +285,7 @@ These are the limitations of Starsim 3, and they set the agenda for Starsim 4. A
 
 ## Implications for the lingua franca
 
-Written when the design began. Most are now in the [design](../design/README.md).
+Most of these are in the [design](../design/README.md).
 
 1. **Carry the time types forward, essentially as they are.** `dur` / `per` / `prob` / `freq`, with each value doing its own conversion, are proven in use and serve the rigor goal. They also match camdl's dimensional types (`rate` = time⁻¹): two IDM designs reached the same place from different directions.
 2. **Do not assume a global time step.** Per-module timelines already work. Each process should be able to declare its own time resolution, and the runtime should reconcile them.

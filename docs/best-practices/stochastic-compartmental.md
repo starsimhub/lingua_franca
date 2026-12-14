@@ -58,7 +58,7 @@ Gillespie's method is exact, and its cost grows with the number of events. Tau-l
 - **Substituting an approximation without saying so.** If tau-leaping was used, the result says so.
 - **A separate kind of continuous state for environmental quantities** (SimInf's `v`). Ordinary states holding counts, with count-based rates, cover the same cases with no new concept.
 - **A stochastic sim that is many trajectories.** A sim is one run; `ss.parallel(sim, n_runs=500)` is many.
-- **The diffusion approximation as the default stochastic solver.** It fails at small counts, which is where stochasticity matters. (The `'sde'` solver has since been removed altogether.)
+- **The diffusion approximation as the default stochastic solver.** It fails at small counts, which is where stochasticity matters. There is no `'sde'` solver.
 - **Requiring the user to choose.** `solver='auto'` chooses and prints the choice, and any solver can be asked for by name, the same policy as [calibration](calibration.md). (A stochastic solver is always asked for by name.)
 
 ## Open questions

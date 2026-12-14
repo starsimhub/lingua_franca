@@ -410,7 +410,7 @@ The nine build steps from [models/README.md](../models/README.md).
 
 ## Review of 2026-10-17
 
-The work from [the review's plan](../review_oct17/implementation.md), by phase. Finding numbers are those of the review.
+The work from the review's plan, by phase. Finding numbers are those of the review.
 
 ### Phase 1: unblock
 

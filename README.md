@@ -1,6 +1,6 @@
 # A lingua franca for epi modeling
 
-**Version:** 4.0.1 | **Date:** 2026-12-12 | **Status:** [Released](https://pypi.org/project/starsim/#history)
+**Version:** 4.0.2 | **Date:** 2026-12-14 | **Status:** [Released](https://pypi.org/project/starsim/#history)
 
 ## Introduction
 
@@ -56,7 +56,7 @@ To run the tests and benchmark, install this repo with `pip install -e . --group
 - `lingua_franca benchmark` checks the north star: it counts each model's lines, times it against the original, checks that their results agree, and ends with a scorecard of what passes and fails. `--stages tables` prints the scorecard again from the last run, and `--out` saves it. See [the benchmark](docs/benchmark/README.md).
 - `lingua_franca envs install` builds the frameworks' environments into `_envs/` from the recipes in `docs/models/<framework>`, and `python scripts/clean_envs.py` deletes them.
 
-The site's source is in `docs/`, and is built with `quarto render docs`. `scripts/` holds what the pages call as they are rendered, `skills/` the skills that review v4, and `tests/reviews/` the targets they check and their reports.
+The site's source is in `docs/`, and is built with `quarto render docs`. `scripts/` holds what the pages call as they are rendered, `skills/` the skills that review v4, and `docs/admin/targets.md` the targets they check.
 
 The [status page](docs/admin/implementation.md) tracks how much has been implemented so far (pretty much everything by ths point). This site explains how and why the design came about; to use Starsim v4, see its [documentation](https://docs.starsim.org/).
 
@@ -65,7 +65,7 @@ The [status page](docs/admin/implementation.md) tracks how much has been impleme
 This repo contains the design record of Starsim v4. Key files include:
 
 1. [Constitution](https://docs.starsim.org/contributing/constitution.html): the most important principles of v4 (in the Starsim docs).
-2. [Targets](tests/reviews/targets.md): what v4 aspires to achieve.
+2. [Targets](docs/admin/targets.md): what v4 aspires to achieve.
 3. [Design](docs/design/): the detailed design.
 4. [Deferred](docs/admin/deferred.md): what we won't do immediately.
 

@@ -12,7 +12,7 @@ authorship:
 | **Language** | Python with Numba (and C/OpenMP where needed) |
 | **Paradigms** | Agent-based, spatial/metapopulation, discrete time; large-scale (national to continental) |
 | **Specification style** | A model is a `LaserFrame` of agent properties plus a list of **components**, each with an init and a step function |
-| **Version reviewed** | `laser-core` 0.6.x, re-checked against 1.0.5 |
+| **Version reviewed** | `laser-core` 0.6.x and 1.0.5 |
 | **License** | MIT |
 | **Code** | <https://github.com/laser-base/laser-core> |
 | **Docs** | <https://docs.idmod.org/projects/laser/en/latest/> |

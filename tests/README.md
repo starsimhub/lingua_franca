@@ -7,7 +7,7 @@ Tests of Starsim that need what is in this repo: other frameworks' original mode
 | `conversion/` | `ss.import_from()` against other frameworks' examples and the frameworks themselves, and `ss.export_to()` against the tools it writes for | `lingua_franca test conversion` |
 | `switching/` | One demo per framework, for its users, written in that field's terms; see its README | `lingua_franca test switching` |
 | `threading/` | Whether BLAS threads help Starsim: a separate script for other machines; see its README | `lingua_franca test threading` |
-| `reviews/` | Not tests to run, but the [targets](reviews/targets.md) for v4, and the reports of the skills in `skills/`, by date | `/v4.review`, `/v4.others`, `/v4.canon`, `/v4.naive` |
+| `reviews/` | Not tests to run, but the reports of the skills in `skills/`, by date, on the [targets](../docs/admin/targets.md) for v4 (made when a skill is run) | `/v4.review`, `/v4.others`, `/v4.canon`, `/v4.naive` |
 
 `lingua_franca test all -n auto` runs all three (install it with `pip install -e .` from the top of this repo); anything after the suite goes to pytest, or to `run.py` for `threading` alone. `pytest conversion` from this folder also still works. Tests that need a framework are skipped until its environment is installed (`lingua_franca envs install <framework>`; see `docs/models/environments.md`).
 

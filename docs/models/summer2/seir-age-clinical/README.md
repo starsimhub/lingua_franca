@@ -47,14 +47,12 @@ The stratification by clinical status is also written as four states (`Ia`, `Is`
 
 ## Findings
 
-All of these were found in earlier versions of this translation and have been fixed in Starsim, except that the last is not a problem.
-
-1. **Fixed: entering a stratification by a split that depends on another dimension.** People entering a state with a dimension their old state lacked used to go to its levels by one `split` for everyone. Now `fractions=ss.by(table, dims=['age', 'clinical'])` gives one row per age. The rows for the old sum to 1.1 in the original; normalizing them, and giving the 1.1 as an `adjust` on age, is exact.
-2. **Fixed: infectiousness by level.** `adjust={'rel_trans': [...]}` on `stratify()` replaces a modifier for each level.
-3. **Fixed: outcomes.** A sum of flows given to a disease is now an outcome, can be selected by group, and can have a weight by level (`ss.outcome(ss.by(clinical=[0, 0, 1, 1]) * incidence)` would declare notifications). Selecting the groups of the incidence result does the same job here.
-4. **Fixed: an initial count by level of a dimension of some states.** It used to take the wrong number of people out of `S`. Now each level gets exactly that many people. Since `I`'s own split is the entry split, `ss.by(clinical=[10, 0, 0, 0])` would put 5.95 young and 4.05 old people in `I`, not 5 and 5 as in the original, so the vignette gives the count by both dimensions.
-5. **Fixed: a flow into a dimension of some states was recorded only at its first level.** Such a flow is now recorded at the level people arrive at, so `res.incidence.select(clinical='hospital')` works directly.
-6. **Not a problem: no unit of time, and no overwrite.** The original names no unit, and neither version needs one. summer2's `Overwrite(0)` is the multiplier 0.
+1. **Entering a stratification by a split that depends on another dimension.** `fractions=ss.by(table, dims=['age', 'clinical'])` gives one row per age. The rows for the old sum to 1.1 in the original; normalizing them, and giving the 1.1 as an `adjust` on age, is exact.
+2. **Infectiousness by level.** `adjust={'rel_trans': [...]}` on `stratify()` gives a multiplier for each level.
+3. **Outcomes.** A sum of flows given to a disease is an outcome, can be selected by group, and can have a weight by level (`ss.outcome(ss.by(clinical=[0, 0, 1, 1]) * incidence)` would declare notifications). Selecting the groups of the incidence result does the same job here.
+4. **An initial count by level of a dimension of some states.** Each level gets exactly the number of people given. Since `I`'s own split is the entry split, `ss.by(clinical=[10, 0, 0, 0])` would put 5.95 young and 4.05 old people in `I`, not 5 and 5 as in the original, so the vignette gives the count by both dimensions.
+5. **A flow into a dimension of some states** is recorded at the level people arrive at, so `res.incidence.select(clinical='hospital')` works directly.
+6. **No unit of time, and no overwrite.** The original names no unit, and neither version needs one. summer2's `Overwrite(0)` is the multiplier 0.
 
 ## What it exercises
 
