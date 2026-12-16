@@ -94,8 +94,7 @@
 
 /* A CSV file, shown as the sheet it is */
 .sheet {
-  overflow: auto;
-  max-height: 75vh; /* As for code, below */
+  overflow-x: auto; /* Shown at full length, as code is below; a wide sheet scrolls sideways */
   font-size: 0.8em;
 }
 
@@ -118,9 +117,7 @@
 }
 
 .compare pre {
-  font-size: 0.8em;
-  max-height: 75vh; /* A long file scrolls inside its pane, so both panes fit on the screen together */
-  overflow-y: auto;
+  font-size: 0.8em; /* Shown at full length: Quarto's code blocks hide what is past a height, rather than scrolling */
 }
 
 @media (max-width: 992px) {
