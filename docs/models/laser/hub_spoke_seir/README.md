@@ -16,10 +16,10 @@ An agent-based SEIR epidemic in 1,750,000 people living in 16 patches (a central
 | Measure | Original | Starsim | |
 |---|---|---|---|
 | Lines of model code | 50 | 23 | |
-| One agent-based run | first 2.2 s, rerun 1 s | first 0.72 s, rerun 0.61 s (Numba) | The original has 1,750,000 agents, on all cores; the Starsim run has 175,000, each standing for ten people, on one core, since Starsim's passes over the agents take threads only from 200,000 agents. LASER has no way to run a built model again, so its rerun builds the model too |
+| One agent-based run | first 1.8 s, rerun 0.62 s | first 0.66 s, rerun 0.54 s (Rust first, Numba rerun) | The original has 1,750,000 agents, on all cores; the Starsim run has 175,000, each standing for ten people, on one core, since Starsim's passes over the agents take threads only from 200,000 agents. LASER has no way to run a built model again, so its rerun builds the model too |
 | Results | | | **Agree.** As agents, at full size, the means of 5 Starsim runs and 20 LASER runs: 1,532,865 recovered at the end, against 1,532,298, and within 0.5% in each place shown; peaks within 2% in size and 2 days in time. As an ODE: 1,532,507 recovered, peaks within 5% in size and 8 days in time. `compare.py` allows 2%, 15%, and 10 days. |
 
-Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 16 December 2026 with Starsim 4.0.3 (the `v4` branch, commit `8875b36e`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

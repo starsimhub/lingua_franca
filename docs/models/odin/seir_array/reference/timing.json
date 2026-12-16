@@ -1,8 +1,8 @@
 {
-  "first": 0.70844,
-  "rerun": 0.00137,
+  "first": 0.87412,
+  "rerun": 0.00149,
   "product": "first is generating and compiling the C code with odin::odin, $new(), and one run of 365 days with deSolve::dede, not counting starting R or loading odin; rerun is the best of 5 more calls of `mod$run(0:365)` on the same model",
   "machine": "x86_64",
   "cpus": 20,
-  "system": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39"
+  "system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
 }

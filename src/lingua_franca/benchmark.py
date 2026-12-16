@@ -52,11 +52,11 @@ sys.path.insert(0, str(models))
 import tools
 
 stages = ['check', 'compare', 'timing', 'tables']
-kernels = ['rust', 'numba', 'jax', 'jax-gpu'] # Every set is tried with --all-kernels, and JAX is left out where it does not apply
-kernel_names = {'rust':'Rust', 'numba':'Numba', 'jax':'JAX', 'jax-gpu':'JAX on a GPU'}
+kernels = ['rust', 'numba', 'jax', 'jax-gpu', 'jit'] # Every set is tried with --all-kernels, and JAX is left out where it does not apply; 'jit' is the sim compiled by `ss.jit()`, called again for a rerun
+kernel_names = {'rust':'Rust', 'numba':'Numba', 'jax':'JAX', 'jax-gpu':'JAX on a GPU', 'jit':'ss.jit'}
 n_rounds = 2 # Rounds of each original and its translation, in turn
 slow = 30 # Seconds for a round of one model, over which it gets no more rounds
-close = 1.1 # Kernel sets within this factor of the fastest rerun are all listed in kernels.yaml
+close = 1.1 # Kernel sets within this factor of the fastest rerun are all listed in kernels.yaml, with the fastest first run
 limit = 120 # Seconds for one model over all the stages, over which it is reported
 timeout = 900 # Seconds for any one command
 ratio_limit = 2 # A time fails if Starsim is more than this many times slower...
@@ -182,6 +182,25 @@ def worker(name, kernel, rebuilds):
     spec.loader.exec_module(model)
     run = runs.get(name, {})
 
+    if kernel == 'jit': # The sim compiled into one JAX function, where ss.jit() covers it: the first run includes compiling it
+        if 'code' in run:
+            print('TIMING ' + json.dumps(dict(skipped='timed as code, not one sim')))
+            return
+        sim = getattr(model, run.get('sim', 'sim')).new(verbose=0)
+        sim.init()
+        reason = ss.solvers.why_not(sim, 'jax')
+        if reason:
+            print('TIMING ' + json.dumps(dict(skipped=str(reason))))
+            return
+        start = time.perf_counter()
+        compiled = ss.jit(sim)
+        compiled()
+        out = dict(first=time.perf_counter() - start, rerun=tools.repeat(compiled))
+        if rebuilds:
+            out['rebuild'] = tools.repeat(lambda: ss.jit(sim.new(verbose=0))())
+        print('TIMING ' + json.dumps(out))
+        return
+
     if 'code' in run:
         first = again = rebuild = lambda: eval(run['code'], dict(vars(model), ss=ss))
     else:
@@ -215,7 +234,7 @@ def worker(name, kernel, rebuilds):
 
 def kernel_env(kernel):
     """ The environment variables for a kernel set; JAX runs use the default kernels for anything it leaves to them, and STARSIM_JAX_PLATFORM says where JAX runs (Starsim sets JAX_PLATFORMS from it, so without it JAX on a GPU would run on the CPU) """
-    if kernel == 'jax':
+    if kernel in ['jax', 'jit']:
         return dict(STARSIM_BACKEND='jax', STARSIM_JAX_PLATFORM='cpu', JAX_PLATFORMS='cpu')
     elif kernel == 'jax-gpu':
         return dict(STARSIM_BACKEND='jax', STARSIM_JAX_PLATFORM='cuda,cpu', JAX_PLATFORMS='cuda,cpu', XLA_PYTHON_CLIENT_PREALLOCATE='false')
@@ -257,10 +276,10 @@ def time_model(name, sets, env, rebuilds=False):
     return times, None
 
 
-def fastest(times):
-    """ The kernel set with the fastest reruns """
-    done = {kernel:val for kernel,val in times.items() if 'rerun' in val}
-    return min(done, key=lambda kernel: done[kernel]['rerun']) if done else None
+def fastest(times, key='rerun'):
+    """ The kernel set with the fastest reruns (or first runs) """
+    done = {kernel:val for kernel,val in times.items() if key in val}
+    return min(done, key=lambda kernel: done[kernel][key]) if done else None
 
 
 def compile_time(env):
@@ -283,12 +302,14 @@ def pretty_time(value):
 
 
 def write_kernels(info):
-    """ Write which kernel sets to time each model with: the fastest, and any others close to it """
-    lines = [f'# The kernel sets to time each model with: the fastest rerun, and any within {close - 1:.0%} of it, so that a close call is settled each time.', '# Written by `lingua_franca benchmark --all-kernels`; each note gives the reruns measured.']
+    """ Write which kernel sets to time each model with: the fastest, any others close to it, and the fastest first run """
+    lines = [f'# The kernel sets to time each model with: the fastest rerun, and any within {close - 1:.0%} of it, so that a close call is settled each time, then the fastest first run if it is another.', '# Written by `lingua_franca benchmark --all-kernels`; each note gives the reruns measured.']
     for name,model in info['models'].items():
         done = {kernel:val['rerun'] for kernel,val in model['kernels'].items() if 'rerun' in val}
         best = min(done.values())
         use = [kernel for kernel in sorted(done, key=done.get) if done[kernel] <= close*best]
+        first = fastest(model['kernels'], 'first')
+        use += [first]*(first not in use) # The fastest first run, which is not always one of these
         note = ', '.join(f'{kernel_names[kernel]} {pretty_time(val)}' for kernel,val in sorted(done.items(), key=lambda item: item[1]))
         lines.append(f'{name}: [{", ".join(use)}] # {note}')
     sc.savetext(kernel_file, '\n'.join(lines) + '\n')
@@ -341,7 +362,7 @@ def run_timing(names, env, commit, spent, paused, all_kernels=False):
             failed[name] = error
             continue
         known = info['models'].get(name, {}).get('kernels', {})
-        info['models'][name] = dict(kernels=dict(known, **times), fastest=fastest(times), load=max(loads))
+        info['models'][name] = dict(kernels=dict(known, **times), fastest=fastest(times), fastest_first=fastest(times, 'first'), load=max(loads))
         info['models'] = dict(sorted(info['models'].items()))
         sc.savejson(data, info, indent=2)
         write_csv(info)
@@ -390,7 +411,7 @@ def write_tables(names):
         sc.savetext(path, text)
 
         model = info['models'].get(name, {})
-        best = model.get('kernels', {}).get(model.get('fastest'))
+        best = best_times(model)
         if not best:
             missing[name] = 'no timing, so only the lines were written'
             continue
@@ -400,13 +421,23 @@ def write_tables(names):
             continue
         text = set_row(text, r'(?:One|\d+ runs)', [
             f'first {seconds(original["first"])}, rerun {seconds(original["rerun"])}',
-            f'first {seconds(best["first"])}, rerun {seconds(best["rerun"])} ({kernel_names[model["fastest"]]})',
+            f'first {seconds(best["first"])}, rerun {seconds(best["rerun"])} ({best["kernels"]})',
         ])
         date = datetime.date.fromisoformat(info['date']).strftime('%-d %B %Y')
         measured = f'Measured on {date} with Starsim {info["starsim"]["version"]} (the `v4` branch, commit `{info["starsim"]["commit"]}`), on a {info["cpus"]}-core Linux machine.'
         text = re.sub(r'^Measured on .*$', measured, text, count=1, flags=re.MULTILINE)
         sc.savetext(path, text)
     return missing
+
+
+def best_times(model):
+    """ Starsim's best first run and best rerun, each from the kernel set fastest at it (one run is not worth compiling with ss.jit, many are), and which sets they are """
+    times = model.get('kernels', {})
+    first, rerun = model.get('fastest_first', model.get('fastest')), model.get('fastest')
+    if 'rerun' not in times.get(rerun, {}) or 'first' not in times.get(first, {}):
+        return None
+    names = kernel_names[rerun] if first == rerun else f'{kernel_names[first]} first, {kernel_names[rerun]} rerun'
+    return dict(first=times[first]['first'], rerun=times[rerun]['rerun'], kernels=names)
 
 
 def original_lines(name):
@@ -446,8 +477,7 @@ def scorecard(names):
     for name in names:
         ours, theirs = count_lines(model_file(name)), original_lines(name)
         fails = ['lines']*(ours > theirs)
-        model = info['models'].get(name, {})
-        best = model.get('kernels', {}).get(model.get('fastest'), {})
+        best = best_times(info['models'].get(name, {})) or {}
         path = models/name/'reference'/'timing.json'
         original = sc.loadjson(path) if path.exists() else {}
         cells = []

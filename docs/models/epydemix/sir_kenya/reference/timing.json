@@ -1,8 +1,8 @@
 {
-  "first": 0.00702,
-  "rerun": 0.00648,
+  "first": 0.0071,
+  "rerun": 0.00628,
   "product": "model.run_simulations(Nsim=1): one stochastic run of 123 daily steps, in process, with the model already defined, and without the import or the data download. The first run is the first call in the process, and the rerun the best of 5 calls after it (the 100 runs of the original take 0.58 s)",
   "machine": "x86_64",
   "cpus": 20,
-  "system": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39"
+  "system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
 }

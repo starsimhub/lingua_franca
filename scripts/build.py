@@ -216,7 +216,7 @@ def kernel_table():
     """ The times of each model under each kernel set, from `docs/benchmark/timings.json`, written by `lingua_franca benchmark` """
     info = sc.loadjson(root / 'docs' / 'benchmark' / 'timings.json')
     sets = info['kernels']
-    names = dict(rust='Rust', numba='Numba', jax='JAX', **{'jax-gpu':'JAX on a GPU'})
+    names = dict(rust='Rust', numba='Numba', jax='JAX', jit='ss.jit', **{'jax-gpu':'JAX on a GPU'})
     out = ['| Model | ' + ' | '.join(f'{names[key]}: first | {names[key]}: rerun' for key in sets) + ' |', '|---|' + '---|---|'*len(sets)]
     for name, model in info['models'].items():
         cells = []

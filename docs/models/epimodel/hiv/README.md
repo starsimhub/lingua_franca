@@ -16,10 +16,10 @@ This is EpiModel's wave 3 example. `model.py` is the Starsim version, and `compa
 | Measure | Original | Starsim | |
 |---|---|---|---|
 | Lines of model code | 405 | 56 | About 10 lines are the one remaining workaround (who is indicated for PrEP) |
-| One run | first 44 s, rerun 43 s | first 2.3 s, rerun 2 s (Rust) | With no intervention. The rerun of the original is the mean of 10 runs, and its first run adds estimating the two networks (netest), which is done once |
+| One run | first 48 s, rerun 48 s | first 2.5 s, rerun 2.1 s (Rust) | With no intervention. The rerun of the original is the mean of 10 runs, and its first run adds estimating the two networks (netest), which is done once |
 | Results | | | **Agree within the noise of the runs in three scenarios; with no intervention, the epidemic is larger, as before** (tolerance: 2.5 percentage points for prevalence, 2 for the care cascade and PrEP; below) |
 
-Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 16 December 2026 with Starsim 4.0.3 (the `v4` branch, commit `8875b36e`), on a 20-core Linux machine.
 
 | Scenario | Cumulative infections | Final prevalence | Incidence per 100 person-years (second half) | Diagnosed, on ART, suppressed (second half) | PrEP among the HIV-negative |
 |---|---|---|---|---|---|

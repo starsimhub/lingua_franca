@@ -1,131 +1,166 @@
 model,kernels,first,rerun,rebuild,fastest,skipped
-atomica/hiv_dyn,rust,0.03248634698684327,0.0004052720032632351,,True,
-atomica/hiv_dyn,numba,0.10210478806402534,0.002326256944797933,0.034102466073818505,False,
-atomica/hiv_dyn,jax,0.5779202380217612,0.002335913013666868,0.03299768490251154,False,
-atomica/hiv_dyn,jax-gpu,2.190330156008713,0.003865964012220502,0.03560245898552239,False,
-atomica/sir,rust,0.010344826005166396,0.00020708100055344403,,True,
-atomica/sir,numba,0.0750721690710634,0.0009640590287744999,0.008453391958028078,False,
-atomica/sir,jax,0.45855503098573536,0.0003974359715357423,,False,
-atomica/sir,jax-gpu,0.9147864830447361,0.001959027023985982,0.010227917926385999,False,
-camdl/sir,rust,0.009914560010656714,0.0002511870115995407,,True,
-camdl/sir,numba,0.07575198099948466,0.0009293439798057079,0.008146803011186421,False,
-camdl/sir,jax,0.5433492970187217,0.0004443189827725291,,False,
-camdl/sir,jax-gpu,1.2898949920199811,0.00775907002389431,0.01596422807779163,False,
-camdl/stratified,rust,0.014273718988988549,0.000679898977978155,,True,
-camdl/stratified,numba,0.18136162997689098,0.0036731649888679385,0.019526331103406847,False,
-camdl/stratified,jax,1.8101642159745097,0.0023041879758238792,0.015884210937656462,False,
-camdl/stratified,jax-gpu,2.801857208018191,0.03380674496293068,0.04384383908472955,False,
+atomica/hiv_dyn,rust,0.06650169800195727,0.0004567340001813136,0.014629885001340881,False,
+atomica/hiv_dyn,numba,33.34260338700187,0.0005649659979098942,0.015004020999185741,False,
+atomica/hiv_dyn,jax,0.5884184449969325,0.0012493139984144364,0.015358394997747382,False,
+atomica/hiv_dyn,jax-gpu,2.7252670689995284,0.002616467998450389,0.016873143998964224,False,
+atomica/hiv_dyn,jit,1.058600636999472,0.00018269300198880956,0.26285794399882434,True,
+atomica/sir,rust,0.05604806799965445,0.00026126399825443514,0.006240943999728188,False,
+atomica/sir,numba,0.220853826001985,0.00034179899739683606,0.00627818499924615,False,
+atomica/sir,jax,0.55143137900086,0.0005383290008467156,0.0066559679980855435,False,
+atomica/sir,jax-gpu,2.134106081997743,0.0015875169992796145,0.008053500001551583,False,
+atomica/sir,jit,0.9161385679981322,7.224499859148636e-05,0.1201858300009917,True,
+camdl/sir,rust,0.05109085599906393,0.0003309560015622992,0.0058728199983306695,False,
+camdl/sir,numba,0.2208436229993822,0.0004818279994651675,0.006058128001313889,False,
+camdl/sir,jax,0.5898342489999777,0.0005572039990511257,0.00590763199943467,False,
+camdl/sir,jax-gpu,1.2918760169995949,0.007623085999512114,0.013389269999606768,False,
+camdl/sir,jit,0.9957901759989909,7.86239979788661e-05,0.19397718000254827,True,
+camdl/stratified,rust,0.02992725399963092,0.00074090099951718,0.007419369998387992,True,
+camdl/stratified,numba,0.20510031700177933,0.0010519740026211366,0.00807945899941842,False,
+camdl/stratified,jax,2.0767228170007,0.0013694139997824095,0.007982466999237658,False,
+camdl/stratified,jax-gpu,5.039403441998729,0.036859076000837376,0.04384297700016759,False,
+camdl/stratified,jit,1.6068666959981783,0.0012554090026242193,0.37024990699865157,False,
 emulsion/quickstart,jax,,,,False,it runs as agents
 emulsion/quickstart,jax-gpu,,,,False,it runs as agents
-emulsion/quickstart,rust,0.22886700299568474,0.2220438700169325,,False,
-emulsion/quickstart,numba,0.33196049800608307,0.21828088501933962,,True,
-emulsion/sir,rust,0.008549228019546717,0.00020166501053608954,,True,
-emulsion/sir,numba,0.07034700398799032,0.0007736460538581014,0.0066965470323339105,False,
-emulsion/sir,jax,,,,False,"kernels: JAX does not run solver=""binomial"""
-emulsion/sir,jax-gpu,,,,False,"kernels: JAX does not run solver=""binomial"""
-epidemics/seasonal_scenarios,rust,0.02072490399586968,0.0014588379999622703,,True,
-epidemics/seasonal_scenarios,numba,0.3104567200643942,0.051533923018723726,0.07537254295311868,False,
-epidemics/seasonal_scenarios,jax,1.1822506999596953,0.05162931000813842,0.07521504594478756,False,
-epidemics/seasonal_scenarios,jax-gpu,3.4756831049453467,0.1136508530471474,0.1379183609969914,False,
-epidemics/seirv,rust,0.029892702936194837,0.001284247962757945,0.012405916000716388,False,
-epidemics/seirv,numba,0.3068767070071772,0.0020533549832180142,0.013735616928897798,False,
-epidemics/seirv,jax,0.5857849619933404,0.0011044499988202006,,True,
-epidemics/seirv,jax-gpu,2.528730269987136,0.0618626739596948,0.073961331974715,False,
+emulsion/quickstart,rust,0.2070359049976105,0.19966985399878467,0.2038656840013573,True,
+emulsion/quickstart,numba,0.37679424900125014,0.20403874600015115,0.20602576800229144,False,
+emulsion/quickstart,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
+emulsion/sir,rust,0.0518420270018396,0.0002507680001144763,0.004561024001304759,True,
+emulsion/sir,numba,0.21672969000064768,0.0004278470005374402,0.005238153000391321,False,
+emulsion/sir,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+emulsion/sir,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+emulsion/sir,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+epidemics/seasonal_scenarios,rust,0.06232435800120584,0.001606188998266589,0.017955688999791164,False,
+epidemics/seasonal_scenarios,numba,0.2243009859994345,0.002143391997378785,0.01779282400093507,False,
+epidemics/seasonal_scenarios,jax,1.3119616109979688,0.0010624220012687147,0.01639259199873777,False,
+epidemics/seasonal_scenarios,jax-gpu,2.9057907140013413,0.07223964600052568,0.08925675899808994,False,
+epidemics/seasonal_scenarios,jit,1.2030920520010113,0.00028425900018191896,0.3266310409999278,True,
+epidemics/seirv,rust,0.05625521500041941,0.001825426999857882,0.009137270997598534,False,
+epidemics/seirv,numba,0.22521190399857005,0.0029012020022491924,0.009816246001719264,False,
+epidemics/seirv,jax,0.6051223899994511,0.0010397010009910446,0.007574810999358306,False,
+epidemics/seirv,jax-gpu,2.3369384219986387,0.09512735099997371,0.10214314000040758,False,
+epidemics/seirv,jit,1.040596334001748,0.00036515399915515445,0.23511802600114606,True,
 epimodel/hiv,jax,,,,False,it runs as agents
 epimodel/hiv,jax-gpu,,,,False,it runs as agents
-epimodel/hiv,rust,2.296398695994867,2.023407000990119,,True,
-epimodel/hiv,numba,2.3940766120213084,2.027868381002918,,False,
+epimodel/hiv,rust,2.545634723999683,2.132885361999797,2.115820368999266,True,
+epimodel/hiv,numba,2.77338030899773,2.1345149500011757,2.193505595998431,False,
+epimodel/hiv,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
 epimodel/sis-network,jax,,,,False,it runs as agents
 epimodel/sis-network,jax-gpu,,,,False,it runs as agents
-epimodel/sis-network,rust,0.569873174012173,0.29914630998973735,,True,
-epimodel/sis-network,numba,0.6302359310211614,0.3653656669193879,0.36242819495964795,False,
-epipack/siarx_tracing,rust,0.5424076250055805,0.5038120149984024,,True,
-epipack/siarx_tracing,numba,0.643587069993373,0.51615226699505,,False,
+epimodel/sis-network,rust,0.6285199820013077,0.2952412919985363,0.2940884960007679,True,
+epimodel/sis-network,numba,0.7619230999989668,0.3194372090001707,0.3137853360021836,False,
+epimodel/sis-network,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
+epipack/siarx_tracing,rust,0.45789412100202753,0.4509597729993402,0.4539300549986365,True,
+epipack/siarx_tracing,numba,2.9029435030024615,0.483461907999299,0.48437796200232697,False,
 epipack/siarx_tracing,jax,,,,False,it runs as agents
 epipack/siarx_tracing,jax-gpu,,,,False,it runs as agents
-epipack/sirs,rust,0.008474084985209629,0.0002527449978515506,,True,
-epipack/sirs,numba,0.17524864908773452,0.0004001050256192684,0.007672821986488998,False,
-epipack/sirs,jax,0.994019704987295,0.0004629578907042742,0.007241403101943433,False,
-epipack/sirs,jax-gpu,2.444558774936013,0.006328604998998344,0.014576239977031946,False,
-epiworld/covid_flu,rust,0.017542078014230356,0.00046782399294897914,,True,
-epiworld/covid_flu,numba,144.98727651502122,0.0007141389942262322,,False,
-epiworld/covid_flu,jax,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epiworld/covid_flu,jax-gpu,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epiworld/seirconn,rust,0.008971497998572886,0.00021440398995764554,,True,
-epiworld/seirconn,numba,0.16204048099461943,0.00040951999835669994,,False,
-epiworld/seirconn,jax,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epiworld/seirconn,jax-gpu,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epydemix/covid19,rust,0.02314760599983856,0.0012373919889796525,,True,
-epydemix/covid19,numba,0.10761806298978627,0.0027460280107334256,0.02715338603593409,False,
-epydemix/covid19,jax,0.145061902992893,0.0027725619729608297,0.02751532895490527,False,
-epydemix/covid19,jax-gpu,0.1381763750105165,0.002599567989818752,0.026795884012244642,False,
-epydemix/sir_kenya,rust,0.011145938013214618,0.0003370070189703256,,True,
-epydemix/sir_kenya,numba,0.19309336802689359,0.0026382309733889997,0.020265383005607873,False,
-epydemix/sir_kenya,jax,,,,False,"kernels: JAX does not run solver=""binomial"""
-epydemix/sir_kenya,jax-gpu,,,,False,"kernels: JAX does not run solver=""binomial"""
-epymorph/pei_humidity,rust,0.06955083899083547,0.0020109119941480458,,True,
-epymorph/pei_humidity,numba,0.22238490299787372,0.0030350240122061223,,False,
-epymorph/pei_humidity,jax,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epymorph/pei_humidity,jax-gpu,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epymorph/sirs_centroids,rust,0.015851049014599994,0.003971211990574375,,True,
-epymorph/sirs_centroids,numba,0.1648177999886684,0.006065883993869647,,False,
-epymorph/sirs_centroids,jax,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-epymorph/sirs_centroids,jax-gpu,,,,False,AttributeError: 'Sim' object has no attribute '_kernel_reason'. Did you mean: 'kernel_reason'?
-flepimop/seir_2pop,rust,0.012674881989369169,0.00038486099219881,,True,
-flepimop/seir_2pop,numba,0.08200381800998002,0.001236798008903861,0.010366181028075516,False,
-flepimop/seir_2pop,jax,0.6805178830400109,0.0004988099681213498,,False,
-flepimop/seir_2pop,jax-gpu,2.1521470110164955,0.00948202598374337,0.018951882957480848,False,
-flepimop/vaccine_scenarios,rust,0.6139151910028886,0.3340198480000254,,False,
-flepimop/vaccine_scenarios,numba,0.7703474599984474,0.3294019470049534,,True,
-flepimop/vaccine_scenarios,jax,1.1347921479900833,0.3336741399834864,,False,
-flepimop/vaccine_scenarios,jax-gpu,3.171652026940137,0.6653797560138628,0.6684680670732632,False,
+epipack/siarx_tracing,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
+epipack/sirs,rust,0.006262871000217274,0.0002880749998439569,0.005185581001569517,False,
+epipack/sirs,numba,0.16821576400252525,0.00043482199907884933,0.005417002001195215,False,
+epipack/sirs,jax,1.047850324997853,0.0005500280021806248,0.00564403200041852,False,
+epipack/sirs,jax-gpu,2.702028772000631,0.008880654000677168,0.013236212002084358,False,
+epipack/sirs,jit,0.8787267049992806,7.208299939520657e-05,0.21325294000052963,True,
+epiworld/covid_flu,rust,0.05716960100107826,0.00101814200024819,0.011586168002395425,True,
+epiworld/covid_flu,numba,0.2232359709996672,0.0012405319976096507,0.011932678997254698,False,
+epiworld/covid_flu,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epiworld/covid_flu,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epiworld/covid_flu,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+epiworld/seirconn,rust,0.052490670001134276,0.00026917799914372154,0.005012590998376254,True,
+epiworld/seirconn,numba,0.21241293200000655,0.00039017900053295307,0.00519205199816497,False,
+epiworld/seirconn,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epiworld/seirconn,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epiworld/seirconn,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+epydemix/covid19,rust,0.05958628400185262,0.0013800599990645424,0.0121412100015732,True,
+epydemix/covid19,numba,0.2255175690006581,0.0015452580009878147,0.012246035999851301,False,
+epydemix/covid19,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epydemix/covid19,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epydemix/covid19,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+epydemix/sir_kenya,rust,0.050238070001796586,0.0003869739994115662,0.0055266759991354775,True,
+epydemix/sir_kenya,numba,0.21487299999716925,0.0005740390006394591,0.0056528410023020115,False,
+epydemix/sir_kenya,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epydemix/sir_kenya,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+epydemix/sir_kenya,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+epymorph/pei_humidity,rust,0.04530374100068002,0.0017298140010097995,0.022284942999249324,True,
+epymorph/pei_humidity,numba,0.2059427650019643,0.0027674449993355665,0.022932851999939885,False,
+epymorph/pei_humidity,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""tau"""
+epymorph/pei_humidity,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""tau"""
+epymorph/pei_humidity,jit,,,,False,"solver=""tau"" is stochastic (gradients are for solver=""ode"" only)"
+epymorph/sirs_centroids,rust,0.033610210000915686,0.004244872998242499,0.009840989001531852,True,
+epymorph/sirs_centroids,numba,0.19625801399888587,0.006241200000658864,0.011902918999112444,False,
+epymorph/sirs_centroids,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""tau"""
+epymorph/sirs_centroids,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""tau"""
+epymorph/sirs_centroids,jit,,,,False,"solver=""tau"" is stochastic (gradients are for solver=""ode"" only)"
+flepimop/seir_2pop,rust,0.0322502409981098,0.0004484150013013277,0.006147062998934416,False,
+flepimop/seir_2pop,numba,0.20855246300197905,0.0007122700008039828,0.006287146999966353,False,
+flepimop/seir_2pop,jax,0.5829563119987142,0.0006149090004328173,0.00648376100070891,False,
+flepimop/seir_2pop,jax-gpu,2.2889293330008513,0.006811401999584632,0.011572958999749972,False,
+flepimop/seir_2pop,jit,0.8790166170001612,7.736100087640807e-05,0.14633002200207557,True,
+flepimop/vaccine_scenarios,rust,0.4614759559990489,0.129227321001963,0.14158497500102385,True,
+flepimop/vaccine_scenarios,numba,0.6304761979990872,0.13948100700145005,0.13976381499742274,False,
+flepimop/vaccine_scenarios,jax,1.1142713729968818,0.1390155320004851,0.1380211639989284,False,
+flepimop/vaccine_scenarios,jax-gpu,2.838532943998871,0.20545342799960054,0.21753491799972835,False,
+flepimop/vaccine_scenarios,jit,,,,False,"timed as code, not one sim"
 laser/england_wales,jax,,,,False,it runs as agents
 laser/england_wales,jax-gpu,,,,False,it runs as agents
-laser/england_wales,rust,103.4137588700105,104.38708924598177,,True,
-laser/england_wales,numba,13.118159579928033,13.366685385000892,,False,
+laser/england_wales,rust,13.45613463799964,13.318050197998673,13.282368292002502,True,
+laser/england_wales,numba,20.700533253002504,14.512307503999182,14.092921831997955,False,
+laser/england_wales,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
 laser/hub_spoke_seir,jax,,,,False,it runs as agents
 laser/hub_spoke_seir,jax-gpu,,,,False,it runs as agents
-laser/hub_spoke_seir,rust,0.6252420920063742,0.631376620993251,,False,
-laser/hub_spoke_seir,numba,0.7174569199851248,0.6146751370106358,,True,
-measles_metapop/seir_districts,rust,0.4359476779936813,0.3944639879919123,,True,
-measles_metapop/seir_districts,numba,0.6919362570624799,0.5576883930480108,0.5758360610343516,False,
-measles_metapop/seir_districts,jax,,,,False,"kernels: JAX does not run solver=""binomial"""
-measles_metapop/seir_districts,jax-gpu,,,,False,"kernels: JAX does not run solver=""binomial"""
-memilio/secir,rust,0.013128691993188113,0.0004748940118588507,,True,
-memilio/secir,numba,0.08318794704973698,0.0015519090229645371,0.012437628931365907,False,
-memilio/secir,jax,0.5651530480245128,0.0006212510634213686,,False,
-memilio/secir,jax-gpu,1.0008763959631324,0.012196657015010715,0.02312514593359083,False,
-memilio/secir_ageres,rust,0.019201507995603606,0.0006693709874525666,,True,
-memilio/secir_ageres,numba,0.08659354201517999,0.0014616689877584577,0.018290938925929368,False,
-memilio/secir_ageres,jax,1.0002029679017141,0.002103567006997764,0.018369028926827013,False,
-memilio/secir_ageres,jax-gpu,2.348100894014351,0.01084295695181936,0.02842327393591404,False,
-odin/seir_array,rust,0.018612101004691795,0.003232939023291692,,True,
-odin/seir_array,numba,0.08590900502167642,0.005603002035059035,0.024180534994229674,False,
-odin/seir_array,jax,1.8797797480365261,0.02276363701093942,0.04944030800834298,False,
-odin/seir_array,jax-gpu,4.568051479989663,0.09747026290278882,0.11485863605048507,False,
-odin/stochastic_sir_arrays,rust,0.012816886999644339,0.0009112819971051067,,True,
-odin/stochastic_sir_arrays,numba,0.3335403579985723,0.018677616026252508,0.01896928297355771,False,
-odin/stochastic_sir_arrays,jax,,,,False,"kernels: JAX does not run solver=""binomial"""
-odin/stochastic_sir_arrays,jax-gpu,,,,False,"kernels: JAX does not run solver=""binomial"""
-pandemic_simulator/ebola_legrand,rust,0.019992464978713542,0.001058516005286947,,True,
-pandemic_simulator/ebola_legrand,numba,0.09591364907100797,0.0022652490297332406,,False,
-pandemic_simulator/ebola_legrand,jax,0.7776841269806027,0.0017017220379784703,,False,
-pandemic_simulator/sir_reactive,rust,0.010176957992371172,0.00037577099283225834,,True,
-pandemic_simulator/sir_reactive,numba,0.07540777302347124,0.0008592259837314487,,False,
-pandemic_simulator/sir_reactive,jax,0.8427153889788315,0.0005304119549691677,,False,
-siminf/sir_herds,jax,,,,False,"kernels: JAX does not run solver=""gillespie"""
-siminf/sir_herds,jax-gpu,,,,False,"kernels: JAX does not run solver=""gillespie"""
-siminf/sir_herds,rust,0.2681625530240126,0.1446239439828787,,True,
-siminf/sir_herds,numba,0.5304577479837462,0.30760494095738977,0.41417734406422824,False,
-siminf/sise3,jax,,,,False,"kernels: JAX does not run solver=""gillespie"""
-siminf/sise3,jax-gpu,,,,False,"kernels: JAX does not run solver=""gillespie"""
-siminf/sise3,rust,0.756913124001585,0.5073827219894156,,True,
-siminf/sise3,numba,1.5607711599441245,1.2211501449346542,1.4589005489833653,False,
-summer2/seir-age-clinical,rust,0.014411040989216417,0.0005325340025592595,,True,
-summer2/seir-age-clinical,numba,0.07642049295827746,0.0013271300122141838,0.01100868103094399,False,
-summer2/seir-age-clinical,jax,0.9928610380738974,0.0022707199677824974,0.01259474502876401,False,
-summer2/seir-age-clinical,jax-gpu,2.3637491629924625,0.022146616014651954,0.03347395604941994,False,
-summer2/sir-age-location,rust,0.01233651998336427,0.0004264970193617046,,True,
-summer2/sir-age-location,numba,0.07949111401103437,0.0011871689930558205,0.010598122025839984,False,
-summer2/sir-age-location,jax,0.5472949629183859,0.000555624021217227,,False,
-summer2/sir-age-location,jax-gpu,2.662411659024656,0.01806482404936105,0.02682683093007654,False,
+laser/hub_spoke_seir,rust,0.6554140160005772,0.5795136989981984,0.5684303409980203,False,
+laser/hub_spoke_seir,numba,0.7451416859985329,0.5414625340017665,0.5432403259983403,True,
+laser/hub_spoke_seir,jit,,,,False,"solver=""abm"" is stochastic (gradients are for solver=""ode"" only)"
+measles_metapop/seir_districts,rust,0.6131911750017025,0.48768907499834313,0.4932034689991269,True,
+measles_metapop/seir_districts,numba,0.8217814999989059,0.5800991440009966,0.6028929679996509,False,
+measles_metapop/seir_districts,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+measles_metapop/seir_districts,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+measles_metapop/seir_districts,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+memilio/secir,rust,0.055084756000724155,0.0005546920001506805,0.007635994999873219,False,
+memilio/secir,numba,0.21249487200111616,0.000877942999068182,0.008045519000006607,False,
+memilio/secir,jax,0.7012236260015925,0.0007028619984339457,0.00747569399754866,False,
+memilio/secir,jax-gpu,2.2372243860008894,0.02561844500087318,0.033248822001041844,False,
+memilio/secir,jit,0.915917835001892,0.00014732699855812825,0.15345186899867258,True,
+memilio/secir_ageres,rust,0.05307632100084447,0.0007297999982256442,0.009163406000880059,False,
+memilio/secir_ageres,numba,0.23063342699970235,0.0009038069983944297,0.00933970999903977,False,
+memilio/secir_ageres,jax,0.7790350950017455,0.0008566429969505407,0.00885207000101218,False,
+memilio/secir_ageres,jax-gpu,2.331869595000171,0.018836668001313228,0.02749728599883383,False,
+memilio/secir_ageres,jit,0.9788300180007354,0.00018257400006405078,0.19104939399767318,True,
+odin/seir_array,rust,0.06538208800338907,0.0033834330024546944,0.011966163001488894,True,
+odin/seir_array,numba,0.23784561499996926,0.0042404769992572255,0.012441578001016751,False,
+odin/seir_array,jax,13.024192513003072,0.0073834390022966545,0.016410546999395592,False,
+odin/seir_array,jax-gpu,15.2840168670009,0.13675602600051207,0.14738719399974798,False,
+odin/seir_array,jit,1.6718070520000765,0.07673486999919987,0.7505181550004636,False,
+odin/stochastic_sir_arrays,rust,0.0580484880010772,0.0009322670011897571,0.005922061001911061,True,
+odin/stochastic_sir_arrays,numba,0.2224989869973797,0.0012978840022697113,0.0064332869987993035,False,
+odin/stochastic_sir_arrays,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+odin/stochastic_sir_arrays,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""binomial"""
+odin/stochastic_sir_arrays,jit,,,,False,"solver=""binomial"" is stochastic (gradients are for solver=""ode"" only)"
+pandemic_simulator/ebola_legrand,rust,0.060396767999918666,0.0011505549991852604,0.015070811998157296,False,
+pandemic_simulator/ebola_legrand,numba,0.22573106100026052,0.002018781000515446,0.015284171000530478,False,
+pandemic_simulator/ebola_legrand,jax,1.5391682670015143,0.0010219379983027466,0.013856139998097206,False,
+pandemic_simulator/ebola_legrand,jax-gpu,3.400542741997924,0.07490414900166797,0.08902986699831672,False,
+pandemic_simulator/ebola_legrand,jit,0.9841662729995733,0.000213490999158239,0.1731962570011092,True,
+pandemic_simulator/sir_reactive,rust,0.053146622001804644,0.0004311499978939537,0.0062044670012255665,False,
+pandemic_simulator/sir_reactive,numba,0.2187829510003212,0.000871841999469325,0.006664911998086609,False,
+pandemic_simulator/sir_reactive,jax,0.7166906599995855,0.0005777149999630637,0.006086610002967063,False,
+pandemic_simulator/sir_reactive,jax-gpu,2.3432990009969217,0.022861849000037182,0.028309268000157317,False,
+pandemic_simulator/sir_reactive,jit,0.9823087320000923,0.0001342450013908092,0.2147165149981447,True,
+siminf/sir_herds,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""gillespie"""
+siminf/sir_herds,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""gillespie"""
+siminf/sir_herds,rust,0.2809754250010883,0.1434896490027313,0.22288045100140152,True,
+siminf/sir_herds,numba,0.6434343429973524,0.3021743819990661,0.3833452520011633,False,
+siminf/sir_herds,jit,,,,False,"solver=""gillespie"" is stochastic (gradients are for solver=""ode"" only)"
+siminf/sise3,jax,,,,False,"not JAX, which runs only solver=""ode"", not solver=""gillespie"""
+siminf/sise3,jax-gpu,,,,False,"not JAX, which runs only solver=""ode"", not solver=""gillespie"""
+siminf/sise3,rust,0.6729176930020913,0.4494211210003414,0.6048846029989363,True,
+siminf/sise3,numba,1.190600390000327,0.7934707320018788,0.9580542920011794,False,
+siminf/sise3,jit,,,,False,"solver=""gillespie"" is stochastic (gradients are for solver=""ode"" only)"
+summer2/seir-age-clinical,rust,0.05258957600017311,0.0005988330012769438,0.008252438998169964,True,
+summer2/seir-age-clinical,numba,0.24635374300123658,0.0008493220011587255,0.007983261002664221,False,
+summer2/seir-age-clinical,jax,1.0466316620004363,0.002838344000338111,0.01010565099932137,False,
+summer2/seir-age-clinical,jax-gpu,1.5658684949994495,0.025228327998775057,0.03213071500067599,False,
+summer2/seir-age-clinical,jit,1.0421815800000331,0.004176108999672579,0.2535310940002091,False,
+summer2/sir-age-location,rust,0.05417638499784516,0.00047420600094483234,0.006426128002203768,False,
+summer2/sir-age-location,numba,0.2241019699977187,0.0006851519974588882,0.006751320997864241,False,
+summer2/sir-age-location,jax,0.5935495080011606,0.0006440830002247822,0.006242990999453468,False,
+summer2/sir-age-location,jax-gpu,2.169037322000804,0.014095110000198474,0.01984511499904329,False,
+summer2/sir-age-location,jit,1.0248787109994737,0.00013784099792246707,0.24050577100206283,True,
