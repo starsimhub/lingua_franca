@@ -13,7 +13,7 @@ An expert solution for each task ([expert/](expert/)) confirmed that v4 can reac
 **Personas.** These were subagents that saw only what a newcomer has, never the source or the spec:
 - **The careful novice:** all of `docs/`.
 - **The assistant:** `llms.txt` only.
-- **The Starsim 3 user:** the two migration pages and their v3 habits.
+- **The Starsim v3 user:** the two migration pages and their v3 habits.
 - **The habitual user:** `ten_minutes.qmd` once, then guesses.
 
 All of them could also use docstrings and the messages Starsim printed.
@@ -24,7 +24,7 @@ All of them could also use docstrings and the messages Starsim printed.
 |---|---|---|---|---|---|
 | Careful novice | T1–T10 | 10 | 0 | 0 | 0 |
 | Assistant | T1–T10 | 10 | 0 | 0 | 0 (one stochastic run where a deterministic one was asked, which happened to be within tolerance) |
-| Starsim 3 user | T1–T10 | 10 | 0 | 0 | 2 (T2 day 72 against 79; T7 785,847 against 714,767, +10%) |
+| Starsim v3 user | T1–T10 | 10 | 0 | 0 | 2 (T2 day 72 against 79; T7 785,847 against 714,767, +10%) |
 | Habitual user | H1–H6 | 6 | 0 | 0 | 2 (H6 370,945 against 390,956, −5%; H4 `[0.8425, 0.8425]` against `[0.78, 0.81]`) |
 | **All** | 36 | **36 (100%)** | 0 | 0 | **4 of 36 (11%)** |
 
@@ -39,10 +39,10 @@ A user who trusts a clean run would have reported all four. The tasks were easie
 
 | # | Tier | Problem | Met by | Status | Fix proposed |
 |---|---|---|---|---|---|
-| NR1 | 1 | `ss.SIR`, `ss.SIS`, and `ss.SEIR` with a plain duration (`dur_inf=ss.days(7)`) keep the Starsim 3 default `lognorm_ex(std=1)`, so the infectious period is nearly fixed rather than exponential. This contradicts migration item 5 and the user guide, which call these "declared diseases". T7 is 10% off, and T2 peaks 7 days early. The library diseases also still default to `p_death=0.01`. | v3 user, assistant | New (related to X11) | Code: a duration alone on a library disease is the mean of an exponential, as in `ss.Disease`, and `p_death` defaults to 0. Until then, say in migration item 5 that the library diseases are the exception, and have the note say "lognormal with std 1 day (a nearly fixed duration), not exponential". |
+| NR1 | 1 | `ss.SIR`, `ss.SIS`, and `ss.SEIR` with a plain duration (`dur_inf=ss.days(7)`) keep the Starsim v3 default `lognorm_ex(std=1)`, so the infectious period is nearly fixed rather than exponential. This contradicts migration item 5 and the user guide, which call these "declared diseases". T7 is 10% off, and T2 peaks 7 days early. The library diseases also still default to `p_death=0.01`. | v3 user, assistant | New (related to X11) | Code: a duration alone on a library disease is the mean of an exponential, as in `ss.Disease`, and `p_death` defaults to 0. Until then, say in migration item 5 that the library diseases are the exception, and have the note say "lognormal with std 1 day (a nearly fixed duration), not exponential". |
 | NR2 | 2 | `msim.extinction()` reports "died out in 100% of N runs" for any SIR epidemic, because every SIR epidemic ends. The ODE's own note sends users to it ("msim.extinction() shows how often") to answer the question it cannot answer: was there a major outbreak? It returns `None`. | novice, assistant, v3 user (all three noticed) | New (DC30 covers `summarize()` only) | For a model with no reinfection, report "died out before X% were ever infected" (a minor outbreak) with a threshold argument, plus the share of runs that were major, and return the numbers. |
-| NR3 | 2 | After `sim.run(n_runs=...)` on a compartmental sim, `msim.sims` holds one sim. Looping over it, the Starsim 3 habit, silently gives one run's value N times. | habitual | New (R2 fixed `len`, not `sims`) | Make `msim.sims` lazily give one sim per run, or raise on iterating it with a pointer to `msim.results.<disease>.<result>.values` (runs first). Put the run-axis spelling in `ten_minutes.qmd` next to `n_runs=`. |
-| NR4 | 2 | `ss.Vaccine(efficacy=0.9)` is leaky by default, and nothing says so where newcomers learn vaccines. `ten_minutes.qmd` uses it without a word, and neither the migration table nor the `campaign_vx` removal message mentions `leaky=`. An all-or-nothing task comes out 5% low. | habitual, novice, v3 user | New (D40 added `leaky=False`) | One sentence in `ten_minutes.qmd` and the migration row. `describe()` marks `leaky=True` as a guess. The `campaign_vx`/`routine_vx` removal messages give the `leaky=False` spelling for Starsim 3's all-or-nothing default. |
+| NR3 | 2 | After `sim.run(n_runs=...)` on a compartmental sim, `msim.sims` holds one sim. Looping over it, the Starsim v3 habit, silently gives one run's value N times. | habitual | New (R2 fixed `len`, not `sims`) | Make `msim.sims` lazily give one sim per run, or raise on iterating it with a pointer to `msim.results.<disease>.<result>.values` (runs first). Put the run-axis spelling in `ten_minutes.qmd` next to `n_runs=`. |
+| NR4 | 2 | `ss.Vaccine(efficacy=0.9)` is leaky by default, and nothing says so where newcomers learn vaccines. `ten_minutes.qmd` uses it without a word, and neither the migration table nor the `campaign_vx` removal message mentions `leaky=`. An all-or-nothing task comes out 5% low. | habitual, novice, v3 user | New (D40 added `leaky=False`) | One sentence in `ten_minutes.qmd` and the migration row. `describe()` marks `leaky=True` as a guess. The `campaign_vx`/`routine_vx` removal messages give the `leaky=False` spelling for Starsim v3's all-or-nothing default. |
 | NR5 | 2 | `init_prev=` seeds the first state after `S`, so in an SEIR it seeds `E`, silently at `verbose=0`. With `verbose=1` the only sign is "with 0 infectious at the start". The expert's first SEIR peaked on day 83 against 79. `init=dict(I=...)` is in the migration table, the `coming_from/` pages, and the docstring, but not in `ten_minutes.qmd` or the tutorials. | expert (the personas found `init=` first) | New (L8 is about the source of infection, not seeding) | Show `init=dict(I=10)` in `ten_minutes.qmd`. When `init_prev` lands on a state that is not infectious, raise the note to a warning that names the state and the `init=` spelling. |
 | NR6 | 3 | `n_agents=` silently switches `auto` to agents, printed only as "solver: abm (n_agents was given)". With `solver='ode'`, the note "n_agents=100000 is not used" is wrong, since the population still comes out at 100,000. `total_pop=` is on neither migration page. | assistant, v3 user | Known (X9, N22), plus a new doc gap | Add `total_pop=` to the migration table's population row. Have the note say "is used as total_pop". |
 | NR7 | 5 | The structure features that tasks need are only on the `coming_from/` pages: named groups, `split=`, `ss.contacts(age=matrix)`, and `use_aging`. The age shares task (H1) sent the habitual user through `age_dist=` to `ss.People(age_data=)`, whose format is not documented, and that silently switched the run to agents. | novice, habitual | New (docs) | Add `split=` and a named-group `ss.contacts` to the age section of `ten_minutes.qmd`. Document the `age_data` columns. Have the `age_dist=` "not found" error suggest `stratify(age=..., split=...)`. |
@@ -56,7 +56,7 @@ A user who trusts a clean run would have reported all four. The tasks were easie
 **Known problems met again** (not counted as new):
 - X9 and N22: `auto` chooses agents because `n_agents=` or `people=` was given.
 - X4: binomial at `dt=1` is biased. H4 gave `[0.822, 0.844]`, and the note led to `'gillespie'`.
-- L1 and L18: a bare `beta=0.05` on `ss.SIR` takes its unit from a typed duration, so it is per day rather than Starsim 3's per year. It printed R0 = 0.35, which the v3 user noticed.
+- L1 and L18: a bare `beta=0.05` on `ss.SIR` takes its unit from a typed duration, so it is per day rather than Starsim v3's per year. It printed R0 = 0.35, which the v3 user noticed.
 - L20: a disease is named after the variable it was assigned to.
 - A2 and R5: fit convergence.
 
@@ -70,7 +70,7 @@ What went well, by the personas' own account:
 
 **First spellings.** These are evidence for the naming decisions. Each cell gives the persona's first try, and whether it worked.
 
-| Concept | Novice | Assistant | Starsim 3 user | Habitual |
+| Concept | Novice | Assistant | Starsim v3 user | Habitual |
 |---|---|---|---|---|
 | R0 | converted to `beta = R0/D` by hand | the same | the same | the same |
 | Population | `total_pop=` (works) | `n_agents=` (agents) | `n_agents=` (agents) | `total_pop=` (works) |
@@ -99,7 +99,7 @@ Every other wrong turn was silent or came only as a note.
 |---|---|---|
 | Novice | 25 | 3.8 |
 | Assistant | 31 | 5.3 |
-| Starsim 3 user | 34 | 6.1 |
+| Starsim v3 user | 34 | 6.1 |
 | Habitual | 24 | 3.7 |
 
 ## Method
@@ -127,7 +127,7 @@ Rerun the benchmark after each docs phase. To make it discriminate, add tasks th
 - a scenario with 90% intervals over a fitted posterior;
 - 10 million people (as agents, with a time budget);
 - weekly data given as new infections;
-- a Starsim 3 `beta` dict with networks;
+- a Starsim v3 `beta` dict with networks;
 - a seasonal `beta` with a fitted multiplier.
 
 Also run the habitual and assistant personas on set 1, and the novice on set 2. Each of those cells was run once or not at all.

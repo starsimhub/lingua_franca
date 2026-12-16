@@ -10,8 +10,8 @@ authorship:
 |  |  |
 |---|---|
 | **Language** | Python, with Numba kernels and optional Rust copies, and optional JAX for gradients; R bindings via `rstarsim` |
-| **Paradigms** | Starsim 3: agent-based, with network and mixing-pool transmission. Starsim 4 adds ODE, chain binomial, and Gillespie runs of declared models |
-| **Specification style** | Starsim 3: Python classes, with declared parameters, states, and results and hand-written `step()` methods. Starsim 4 adds declared states and transitions (`S >> I @ beta*I`) |
+| **Paradigms** | Starsim v3: agent-based, with network and mixing-pool transmission. Starsim v4 adds ODE, chain binomial, and Gillespie runs of declared models |
+| **Specification style** | Starsim v3: Python classes, with declared parameters, states, and results and hand-written `step()` methods. Starsim v4 adds declared states and transitions (`S >> I @ beta*I`) |
 | **Version reviewed** | 3.6.0 (2026-08-28) and 3.7.2 (2026-10-06). Code here runs on 4.0 |
 | **License** | MIT |
 | **Code** | <https://github.com/starsimhub/starsim> |
@@ -19,9 +19,9 @@ authorship:
 | **Paper** | Methods paper in preparation; Kerr et al. (2024), SciPy talk, [10.25080/ukpu4584](https://doi.org/10.25080/ukpu4584); predecessor Covasim in *PLOS Comp Biol* [10.1371/journal.pcbi.1009149](https://doi.org/10.1371/journal.pcbi.1009149) |
 | **Ecosystem** | ~12 first-party disease models (STIsim, HPVsim, TBsim, FPsim, RSVsim, Rotasim, …) built on `ss.Module` and running in the same `ss.Sim` loop |
 
-*Conflict of interest note: this project was written by Starsim's maintainers, and it became Starsim 4. So read the limitations section first.*
+*Conflict of interest note: this project was written by Starsim's maintainers, and it became Starsim v4. So read the limitations section first.*
 
-*This entry reviews Starsim 3, the starting point for the design, and its limitations are those of Starsim 3. Notes marked "Starsim 4" say what has since changed. How to use Starsim today is in the [docs](https://docs.starsim.org).*
+*This entry reviews Starsim v3, the starting point for the design, and its limitations are those of Starsim v3. Notes marked "Starsim v4" say what has since changed. How to use Starsim today is in the [docs](https://docs.starsim.org).*
 
 ## What it's for
 
@@ -45,9 +45,9 @@ sim = ss.Sim(pars).run()
 sim.plot()
 ```
 
-`networks`, `diseases`, `demographics`, `interventions`, `connectors`, and `analyzers` each accept a string, a dict with a `type` key, a module instance, or a list of these. The dict form could be written as JSON. In Starsim 3 it was the closest thing to a declarative model file, and it covered much routine use.
+`networks`, `diseases`, `demographics`, `interventions`, `connectors`, and `analyzers` each accept a string, a dict with a `type` key, a module instance, or a list of these. The dict form could be written as JSON. In Starsim v3 it was the closest thing to a declarative model file, and it covered much routine use.
 
-In Starsim 3, anything beyond that was a Python class. A new disease subclasses `ss.Disease` (or `ss.Infection`, which adds transmission), makes three declaration calls in `__init__`, and implements one or more step methods. This form still works in Starsim 4:
+In Starsim v3, anything beyond that was a Python class. A new disease subclasses `ss.Disease` (or `ss.Infection`, which adds transmission), makes three declaration calls in `__init__`, and implements one or more step methods. This form still works in Starsim v4:
 
 ```python
 class SIR(ss.Infection):
@@ -89,7 +89,7 @@ The three `define_*` calls are the interesting part. They are **declarations wit
 
 The step methods are ordinary Python operating on arrays with one entry per agent.
 
-**Starsim 4.** The same model can now be declared as states and transitions, and then run as an ODE, chain binomial, Gillespie, or agent-based model. See [Writing models](https://docs.starsim.org/user_guide/building_writing.html):
+**Starsim v4.** The same model can now be declared as states and transitions, and then run as an ODE, chain binomial, Gillespie, or agent-based model. See [Writing models](https://docs.starsim.org/user_guide/building_writing.html):
 
 ```python
 S, I, R = ss.states('S I R')
@@ -107,15 +107,15 @@ sim = ss.Sim(sir, total_pop=100_000, stop=ss.days(120), solver='ode').run()
 | Everything else | `ss.Module` | Diseases, networks, demographics, interventions, connectors, analyzers are all subclasses with the same lifecycle |
 | Population | `ss.People` | Agents have a permanent `uid`; `auids` are those currently alive |
 | State | `ss.BoolState`, `ss.BoolArr`, `ss.FloatArr`, `ss.IntArr`, `ss.IndexArr` | Typed, labeled, per-agent arrays owned by the module that declares them. Boolean states automatically generate an `n_<state>` result |
-| Transition | code in `step_state()` / `set_prognoses()`, usually via scheduled `ti_*` times | Not a data object in Starsim 3. Starsim 4 adds `ss.Transition` |
-| Transmission | `ss.networks.Route`: `ss.Network` (edge-based) or `ss.MixingPool` / `ss.MixingPools` (aggregate) | The same transmission code handles both (`infect()` in Starsim 3, `transmit()` in 4), so moving from an ABM to a metapopulation form swaps the route and leaves the disease alone |
+| Transition | code in `step_state()` / `set_prognoses()`, usually via scheduled `ti_*` times | Not a data object in Starsim v3. Starsim v4 adds `ss.Transition` |
+| Transmission | `ss.networks.Route`: `ss.Network` (edge-based) or `ss.MixingPool` / `ss.MixingPools` (aggregate) | The same transmission code handles both (`infect()` in Starsim v3, `transmit()` in 4), so moving from an ABM to a metapopulation form swaps the route and leaves the disease alone |
 | Contact | edge in `net.edges` with `p1`, `p2`, `beta`, and optional `dur` | Bidirectional by default with per-direction beta |
 | Time | `ss.date`, `ss.dur` (`days`/`weeks`/`months`/`years`/`datedur`), `ss.Rate` (`per`, `prob`, `freq`) | Typed and unit-aware; see below |
 | Timeline | `ss.Timeline` | Per-sim *and* per-module; modules may run at different `dt` |
 | Parameter | entry in `module.pars`, typed | May be a scalar, a `TimePar`, a `Dist`, or a callable of `(module, sim, uids)` |
 | Randomness | `ss.Dist` | One RNG per distribution, seeded by hashing its name; see below |
-| Intervention | Starsim 3: `ss.Intervention` subclass, with routine and campaign delivery classes. Starsim 4: `ss.vaccinate()`, `ss.screen()`, `ss.treat()` | See below |
-| Cross-module coupling | `ss.Connector`, or direct changes to another module's states | Deliberately unstructured in Starsim 3. Starsim 4 adds `ss.modify()` |
+| Intervention | Starsim v3: `ss.Intervention` subclass, with routine and campaign delivery classes. Starsim v4: `ss.vaccinate()`, `ss.screen()`, `ss.treat()` | See below |
+| Cross-module coupling | `ss.Connector`, or direct changes to another module's states | Deliberately unstructured in Starsim v3. Starsim v4 adds `ss.modify()` |
 | Output | `ss.Result` (a labeled, unit-aware array) in `ss.Results` | Declared, not created ad hoc |
 | Execution order | `ss.Loop` | An explicit plan that can be read and changed; see below |
 
@@ -148,7 +148,7 @@ On top of that, Starsim implements **common random numbers** at the agent level.
 
 This works well, and it also has limits: sampling without replacement, joint draws, and anything that cannot be written as a per-agent inverse CDF fall outside the common random numbers guarantee, and the code has to mark those paths.
 
-`ss.MultiSim` and `ss.parallel()` handle replicates and scenarios. In Starsim 3, `ss.Calibration` wrapped Optuna. Starsim 4 replaces it with [`sim.fit()`](https://docs.starsim.org/user_guide/calibration_fitting.html).
+`ss.MultiSim` and `ss.parallel()` handle replicates and scenarios. In Starsim v3, `ss.Calibration` wrapped Optuna. Starsim v4 replaces it with [`sim.fit()`](https://docs.starsim.org/user_guide/calibration_fitting.html).
 
 ## Populations and mixing
 
@@ -163,7 +163,7 @@ Because both are routes, the *same disease module* can run as a network ABM or a
 
 ## Interventions
 
-Starsim 3 had a well-developed intervention vocabulary, built as a small family of classes:
+Starsim v3 had a well-developed intervention vocabulary, built as a small family of classes:
 
 - **Delivery classes**: `RoutineDelivery` (`years` or `start_year`/`end_year`, with `prob` or `annual_prob`) and `CampaignDelivery` (specific `years`, `prob`).
 - **Product base classes**: `BaseTest` → `BaseScreening`, `BaseTriage`; `BaseTreatment` → `treat_num`; `BaseVaccination`.
@@ -172,7 +172,7 @@ Starsim 3 had a well-developed intervention vocabulary, built as a small family 
 
 The split between product and delivery is the right one and should survive into the design. Eligibility was a Python function of the sim, which can say anything but cannot be saved as data, drawn, or checked. Anything the classes did not cover (a conditional cascade, a stock-limited campaign, an adaptive trigger) was a custom `Intervention` subclass.
 
-**Starsim 4.** These classes are replaced by `ss.vaccinate()`, `ss.screen()`, and `ss.treat()`, with products `ss.Vaccine`, `ss.Diagnostic`, and `ss.Treatment`, and eligibility as a condition (`where=ss.ppl.age < 5`). See [Interventions](https://docs.starsim.org/user_guide/interventions_interventions.html).
+**Starsim v4.** These classes are replaced by `ss.vaccinate()`, `ss.screen()`, and `ss.treat()`, with products `ss.Vaccine`, `ss.Diagnostic`, and `ss.Treatment`, and eligibility as a condition (`where=ss.ppl.age < 5`). See [Interventions](https://docs.starsim.org/user_guide/interventions_interventions.html).
 
 ## Execution order
 
@@ -182,7 +182,7 @@ Being able to read and edit the order, which is implicit in the code in most fra
 
 ## Results
 
-Results are declared (`define_results`), not created on demand. An `ss.Result` is an array with a name, label, module, shape, time vector, and unit, so plots and exports label themselves. Boolean states automatically get an `n_<state>` result (Starsim 4 names declared results after their states: `sim.results.sir.I`). `sim.to_df()` flattens everything, and `ss.Analyzer` modules collect anything else.
+Results are declared (`define_results`), not created on demand. An `ss.Result` is an array with a name, label, module, shape, time vector, and unit, so plots and exports label themselves. Boolean states automatically get an `n_<state>` result (Starsim v4 names declared results after their states: `sim.results.sir.I`). `sim.to_df()` flattens everything, and `ss.Analyzer` modules collect anything else.
 
 ## Minimal model
 
@@ -203,7 +203,7 @@ sim.plot()
 
 ## Worked example
 
-A two-disease model with demographics, a connector, and an intervention, which is what Starsim was built for. This version uses the example diseases in `starsim.library`, as STIsim has not yet moved to Starsim 4. See [Connectors](https://docs.starsim.org/user_guide/interventions_connectors.html):
+A two-disease model with demographics, a connector, and an intervention, which is what Starsim was built for. This version uses the example diseases in `starsim.library`, as STIsim has not yet moved to Starsim v4. See [Connectors](https://docs.starsim.org/user_guide/interventions_connectors.html):
 
 ```python
 import starsim as ss
@@ -244,13 +244,13 @@ sim = ss.Sim(
 sim.run()
 ```
 
-Two things to notice. Cross-disease biology lives in the connectors, and the diseases themselves are unchanged from their single-disease form: the coupling is additive. In Starsim 3 a connector was arbitrary Python that reached into another module's state (`hiv.rel_trans[coinf] = 2.0`). That was flexible, with no structure. `ss.modify()` keeps the same coupling and declares it, so that modifiers combine and do not overwrite each other.
+Two things to notice. Cross-disease biology lives in the connectors, and the diseases themselves are unchanged from their single-disease form: the coupling is additive. In Starsim v3 a connector was arbitrary Python that reached into another module's state (`hiv.rel_trans[coinf] = 2.0`). That was flexible, with no structure. `ss.modify()` keeps the same coupling and declares it, so that modifiers combine and do not overwrite each other.
 
 ## The predecessor family
 
 Covasim, HPVsim, and FPsim came before Starsim and are part of the design's history.
 
-- **Covasim** (2020, COVID-19) established the pattern: typed per-agent state arrays, interventions as objects with `apply(sim)`, layered contact networks (household/school/work/community), and a results dict. Its interventions were plain callables or objects with a `days` and `changes` list: a simple way to vary parameters over time, some of which Starsim 3's larger set of classes arguably lost.
+- **Covasim** (2020, COVID-19) established the pattern: typed per-agent state arrays, interventions as objects with `apply(sim)`, layered contact networks (household/school/work/community), and a results dict. Its interventions were plain callables or objects with a `days` and `changes` list: a simple way to vary parameters over time, some of which Starsim v3's larger set of classes arguably lost.
 - **HPVsim** added multi-strain state (genotype as a state dimension), a natural-history model with within-host progression, and the screening/triage/treatment product cascade that Starsim's `BaseTest`/`BaseTreatment` classes generalize.
 - **FPsim** demonstrated that the same machinery models a non-infectious process (contraceptive use, pregnancy, birth outcomes), which is why `ss.Disease` is a subclass of a general `ss.Module` rather than the root.
 
@@ -271,14 +271,14 @@ The lesson recorded in the generalization: each of these hard-coded its disease 
 
 ## Limitations
 
-These are the limitations of Starsim 3, and they set the agenda for Starsim 4. A note after each says where it stands.
+These are the limitations of Starsim v3, and they set the agenda for Starsim v4. A note after each says where it stands.
 
-- **Transitions are still code.** `define_states` declares the states, but no object represents "S → I at rate β·I/N". Progression is scheduled by writing `ti_recovered` in `set_prognoses()`. So the model cannot be read as a structure, drawn, dimension-checked, or converted to ODEs automatically. *Starsim 4: `ss.Transition`, with `describe()`, `diagram()`, and `equations()`; diseases written as code keep this limit.*
-- **Connectors are unconstrained.** Cross-module interaction is arbitrary Python that changes another module's state. This is why multi-disease models work at all, and it is also the largest gap in the "no hidden behavior" goal: `rel_trans[coinf] = 2.0` in one module silently overwrites whatever another module wrote. *Starsim 4: `ss.modify()` declares these effects; a connector written as code can still overwrite.*
+- **Transitions are still code.** `define_states` declares the states, but no object represents "S → I at rate β·I/N". Progression is scheduled by writing `ti_recovered` in `set_prognoses()`. So the model cannot be read as a structure, drawn, dimension-checked, or converted to ODEs automatically. *Starsim v4: `ss.Transition`, with `describe()`, `diagram()`, and `equations()`; diseases written as code keep this limit.*
+- **Connectors are unconstrained.** Cross-module interaction is arbitrary Python that changes another module's state. This is why multi-disease models work at all, and it is also the largest gap in the "no hidden behavior" goal: `rel_trans[coinf] = 2.0` in one module silently overwrites whatever another module wrote. *Starsim v4: `ss.modify()` declares these effects; a connector written as code can still overwrite.*
 - **Order is visible but still matters.** The loop can be read, but results still depend on whether the connector runs before or after the network updates, and nothing declares that dependency.
-- **The compartmental limit is approximate.** Starsim 3 approaches an ODE by simulating homogeneous agents, not by solving equations, so it cannot produce the deterministic solution. *Starsim 4: declared models run as true ODE, chain binomial, and Gillespie models.*
+- **The compartmental limit is approximate.** Starsim v3 approaches an ODE by simulating homogeneous agents, not by solving equations, so it cannot produce the deterministic solution. *Starsim v4: declared models run as true ODE, chain binomial, and Gillespie models.*
 - **Two ways to specify a model.** The dict/`type=` form is declarative; anything more is Python classes. Nothing leads from one to the other, and many users get stuck at that boundary.
-- **A model cannot be saved as data.** `sim.to_json()` captures parameters, not model structure, so a model cannot be written out and read back. *Starsim 4: still so by choice; a model is its code, and there is [no model spec](../design/14-model-spec.md).*
+- **A model cannot be saved as data.** `sim.to_json()` captures parameters, not model structure, so a model cannot be written out and read back. *Starsim v4: still so by choice; a model is its code, and there is [no model spec](../design/14-model-spec.md).*
 - **There is a lot to learn.** Seven module categories, five array types, about 20 distributions, more than 20 time classes, three rate types, and a `Loop`. Each has a reason, but the total is a lot to hold. The AI tooling (`starsim_ai`) helps, but it does not reduce what has to be specified.
 - **Time-type conversions have subtle corners**, particularly around calendar durations, `datedur` versus float-year arithmetic, and rate-to-probability conversion at large `dt`.
 - **Speed is limited by Python** for anything not vectorized. Numba kernels and optional Rust copies cover the busiest code, but a custom `step()` written without care is slow.
@@ -295,4 +295,4 @@ Most of these are in the [design](../design/README.md).
 6. **Unify routes in the model description.** Transmission happens through *some* route (edge-based, pool-based, environmental), chosen separately from the disease. This lets one description run as ABM, network, or metapopulation. Generalize it so the compartmental case is exact.
 7. **Take the product/delivery split, and add an eligibility expression.** Products and delivery are the right two axes. The missing third piece, eligibility as a declared condition on agent state, is also missing from EpiModel's scenario tables, so the requirement is well evidenced.
 8. **Declare results, and generate the obvious ones.** Automatic `n_<state>` results save real work and guarantee consistency. With declared transitions, flows (`new_infections`, `si.flow`) can be generated the same way.
-9. **Close the gap between the two ways of writing a model.** Starsim 3's dict form and class form are separate worlds. One text for a person, an AI, and the software to read only works if the simple case and the complex case are the same language, differing in how much is written.
+9. **Close the gap between the two ways of writing a model.** Starsim v3's dict form and class form are separate worlds. One text for a person, an AI, and the software to read only works if the simple case and the complex case are the same language, differing in how much is written.

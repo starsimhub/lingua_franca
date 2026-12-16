@@ -23,7 +23,7 @@ names = dict( # How each framework's name is written, and its review in this fol
     atomica='Atomica', camdl='camdl', emod='EMOD', emulsion='EMULSION', eon='EoN', epidemics='epidemics',
     epihiper='EpiHiper', epimodel='EpiModel', epipack='epipack', epiworld='epiworld', epydemix='Epydemix',
     epymorph='epymorph', flepimop='flepiMoP', individual='individual', laser='LASER', memilio='MEmilio',
-    metacast='MetaCast', odin='odin', pandemic_simulator='Pandemic Simulator', siminf='SimInf', starsim='Starsim 3', summer2='summer2', tlo='Thanzi la Onse', vivarium='Vivarium',
+    metacast='MetaCast', odin='odin', pandemic_simulator='Pandemic Simulator', siminf='SimInf', starsim='Starsim v3', summer2='summer2', tlo='Thanzi la Onse', vivarium='Vivarium',
 )
 unreviewed = dict( # Frameworks without a review here, which are added up as "Other"
     catalyst='Catalyst', epidemik='epidemik', epiestim='EpiEstim', epiilm='EpiILM', epinow2='EpiNow2', ergm='ergm', gleam='GLEAM', hubverse='hubverse',
@@ -34,20 +34,57 @@ unreviewed = dict( # Frameworks without a review here, which are added up as "Ot
 extras = dict(other='Other', new='New') # Not frameworks with a review: shown last, in gray
 
 
-def credit(like, covered):
+def credit(like, sources=None):
     """
-    Share one item between the frameworks that have it, given its similarity to each, and how much
-    of it they all have between them (`covered`, with Starsim 3 included), from 0 to 100.
+    Share one item between the frameworks that have it, given its similarity to each (0-100), and the
+    frameworks it is known to have come from (`sources`), if any.
 
-    Starsim 3 is what v4 was built from, so it gets its similarity in full. The others share the rest
-    of what is covered, in proportion to their similarity, and what is not covered is new.
+    What the closest framework has is covered, and the rest is new, including parts that other frameworks
+    have separately, since combining them is new. With known sources, they share what is covered, by
+    their order: of n listed, the first gets n parts, the second n - 1, and so on. Otherwise Starsim v3, which v4 was built from, gets its similarity in
+    full, and the others share the rest in proportion to theirs.
     """
+    covered = max(like.values(), default=0)
+    if sources:
+        sources = [key for key in sources if like.get(key)] # Only those with a score
+        weights = {key: len(sources) - i for i, key in enumerate(sources)} # The first listed counts most
+        return {key: covered*val/sum(weights.values()) for key, val in weights.items()} | dict(new=100 - covered)
     base = like.get('starsim', 0)
     others = {key: val for key, val in like.items() if key != 'starsim'}
-    if not others: # Nobody to credit for anything else
-        covered = base
     shares = {key: (covered - base)*val/sum(others.values()) for key, val in others.items()}
     return shares | dict(starsim=base, new=100 - covered)
+
+
+def top_up(items, n=3):
+    """
+    Give an area at least `n` influences: if fewer frameworks have a share, add those most similar on
+    average over its items. On each item, an added framework gets its part of what the closest other
+    framework covers of the rest of the item, beyond Starsim v3's score, which is small; it comes out of
+    Starsim v3 and New in proportion to their shares.
+    """
+    have = {key for item in items.values() for key, val in item['shares'].items() if val and key != 'new'}
+    if len(have) >= n:
+        return
+    mean = {}
+    for item in items.values():
+        for key, val in item['like'].items():
+            if key not in have:
+                mean[key] = mean.get(key, 0) + val/len(items)
+    added = sorted(mean, key=lambda key: -mean[key])[:n - len(have)]
+    for item in items.values():
+        like, shares = item['like'], item['shares']
+        base = like.get('starsim', 0)
+        others = {key: val for key, val in like.items() if key != 'starsim'}
+        rest = (100 - base)*max(others.values(), default=0)/100 # What the others cover of the rest
+        give = {key: rest*others[key]/sum(others.values()) for key in added if key in others}
+        pool = shares.get('starsim', 0) + shares['new']
+        if not give or not pool:
+            continue
+        for key in ['starsim', 'new']:
+            if key in shares:
+                shares[key] -= sum(give.values())*shares[key]/pool
+        for key, val in give.items():
+            shares[key] = shares.get(key, 0) + val
 
 
 def load():
@@ -56,7 +93,9 @@ def load():
     for name, items in sc.loadyaml(root / 'influences.yaml').items():
         shares = {}
         for item in items.values():
-            item['shares'] = credit(item['like'], item['covered'])
+            item['shares'] = credit(item['like'], item.get('sources'))
+        top_up(items)
+        for item in items.values():
             for key, val in item['shares'].items():
                 key = key if key in names or key == 'new' else 'other'
                 shares[key] = shares.get(key, 0) + val/len(items)
@@ -122,9 +161,9 @@ def why(key, area):
     return 'Most from: ' + '; '.join(best)
 
 
-def cell(key, val, top, tip):
-    """ One cell of the heatmap: shaded by the share, with what was taken on hover """
-    if not val:
+def cell(key, val, top, tip, low=0):
+    """ One cell of the heatmap: shaded by the share, with what was taken on hover; blank if under `low` """
+    if not val or val < low:
         return '<td></td>'
     kind = 'extra' if key in extras else 'source'
     dark = ' dark' if kind == 'source' and val/top > 0.45 else '' # White text on the darker blue cells only
@@ -132,8 +171,8 @@ def cell(key, val, top, tip):
     return f'<td class="{kind}{dark}" style="--share:{val/top:.2f}" title="{html.escape(tip)}">{html.escape(text)}</td>'
 
 
-def heatmap(folder=''):
-    """ A table of areas by frameworks, each cell shaded by the share and explained on hover, with the overall share at the bottom; `folder` is where the reviews are, relative to the page """
+def heatmap(folder='', low=0):
+    """ A table of areas by frameworks, each cell shaded by the share and explained on hover, with the overall share at the bottom; `folder` is where the reviews are, relative to the page, and area shares under `low` (%) are left blank """
     areas = load()
     share = totals(areas)
     keys = list(share)
@@ -142,10 +181,10 @@ def heatmap(folder=''):
     out += [f'<th><div>{label(key, folder=folder)}</div></th>' for key in keys]
     out += ['</tr></thead><tbody>']
     for name, area in areas.items():
-        out += [f'<tr><th title="{len(area["items"])} items">{html.escape(name)}</th>']
+        out += [f'<tr><th title="{"&#10;".join(html.escape(item) for item in area["items"])}">{html.escape(name)}</th>']
         for key in keys:
             val = area['shares'].get(key, 0)
-            out += [cell(key, val, top, f'{label(key, link=False)}, {name}: {val:.0f}%. ' + why(key, area))]
+            out += [cell(key, val, top, f'{label(key, link=False)}, {name}: {val:.0f}%. ' + why(key, area), low=low)]
         out += ['</tr>']
     out += ['<tr class="overall"><th>Overall</th>'] # Shaded on the same scale as the areas, so it is paler
     out += [cell(key, share[key], top, f'{label(key, link=False)}: {share[key]:.1f}% of the whole design, ') for key in keys]
@@ -156,7 +195,7 @@ def heatmap(folder=''):
 def paradigms():
     """ A table of the largest shares among the items for agents, for compartments, and for both """
     items = [item for area in load().values() for item in area['items'].values()]
-    out = ['| Items for | Number | Starsim 3 | Other frameworks | New |', '|---|---:|---:|---:|---:|']
+    out = ['| Items for | Number | Starsim v3 | Other frameworks | New |', '|---|---:|---:|---:|---:|']
     for kind in ['agents', 'compartments', 'both']:
         these = [item['shares'] for item in items if item['paradigm'] == kind]
         starsim, new = [sum(shares.get(key, 0) for shares in these)/len(these) for key in ['starsim', 'new']]

@@ -1,6 +1,6 @@
 # A lingua franca for epi modeling
 
-**Version:** 4.0.2 | **Date:** 2026-12-14 | **Status:** [Released](https://pypi.org/project/starsim/#history)
+**Version:** 4.0.3 | **Date:** 2026-12-15 | **Status:** [Released](https://pypi.org/project/starsim/#history)
 
 ## Introduction
 
@@ -33,7 +33,7 @@ Because of this, we acknowledge our indebtedness to the broader disease modeling
 
 Although the lingua franca aims to reflect a "consensus" view of disease modeling approaches, we needed a concrete basis to start from. We used Starsim as the basis for the lingua franca for two reasons. First, because we're biased (a downside of human involvement in these projects!). Second, because agent-based modeling is the most complex paradigm; all models can be expressed as agent-based models, and of course real diseases act on agents (humans and/or other animals), so in a sense agent-based models are already a disease modeling lingua franca, even though the majority of epi models are written as ODEs in practice.
 
-The lingua franca was released as Starsim 4.0.0 in December 2026 (so "lingua franca", "Starsim", and "v4" are all synonyms). You can see the [code](https://github.com/starsimhub/starsim), and install it from [PyPI](https://pypi.org/project/starsim/) with `pip install starsim`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
+The lingua franca was released as Starsim v4.0.0 in December 2026 (so "lingua franca", "Starsim", and "v4" are all synonyms). You can see the [code](https://github.com/starsimhub/starsim), and install it from [PyPI](https://pypi.org/project/starsim/) with `pip install starsim`. We are also currently working on a publication. We enthusiastically invite the disease modeling community to [join us](mailto:info@starsim.org) as both code contributors and coauthors. 
 
 ## Project structure
 

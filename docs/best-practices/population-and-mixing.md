@@ -28,7 +28,7 @@ Three independent arrivals is strong evidence that this is the right place to di
 
 Every version is partial, and the reviews say where:
 
-- **Starsim 3**: "the disease module is still written as agent code, so the compartmental limit is reached by making the population homogeneous rather than by solving equations… paradigm conversion is therefore one-directional."
+- **Starsim v3**: "the disease module is still written as agent code, so the compartmental limit is reached by making the population homogeneous rather than by solving equations… paradigm conversion is therefore one-directional."
 - **epipack**: "`StochasticEpiModel` uses a different process vocabulary from `EpiModel`. The network paradigm is adjacent to the others, not the same specification reinterpreted." Its review is explicit that this is because "edge-mediated transmission genuinely is different from mass-action — the rate is per-edge rather than per-population-pair."
 
 ### Infectiousness and contact are already separated in one framework

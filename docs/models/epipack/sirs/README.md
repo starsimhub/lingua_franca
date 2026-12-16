@@ -21,7 +21,7 @@ The SIRS of epipack's README, its first example: infection at 2.5 a day, recover
 | Results, Gillespie (mean of 1,000 runs) | 526 in `S` on day 40, with 5% to 95% of runs from 344 to 920 | | **Agree** to 5.6e-3 of the population on every day, within the error of a mean of 1,000 runs |
 | Results, on the network (mean of 100 runs) | A peak of 2,228 in `I` on day 3, and 4,399 in `S` on day 40 | | **Agree** to 2.1e-2 of the population on every day, with steps of 0.025 days against epipack's continuous time. The largest difference is in the first days, when the epidemic doubles in about 10 hours |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

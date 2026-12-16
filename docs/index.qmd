@@ -6,7 +6,7 @@ toc: false
 
 ## Where the ideas come from
 
-Where Starsim v4 came from, among the frameworks reviewed in [approaches](approaches/README.md), area by area. Each row adds to 100%. **New** is what no framework did first, and **Other** is frameworks without a review here. These are rough judgments, not measurements. Hover over a cell to see why; [influences](approaches/influences.qmd) has the overall shares and how they were estimated.
+Where Starsim v4 came from, among the frameworks reviewed in [approaches](approaches/README.md), area by area. Each row adds to 100%. **New** is what no framework did first, including old pieces combined in a new way, and **Other** is frameworks without a review here. These are rough judgments, not measurements. Hover over a cell to see why; [influences](approaches/influences.qmd) has the overall shares and how they were estimated.
 
 ::: {.column-page}
 ```{python}

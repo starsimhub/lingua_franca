@@ -21,7 +21,7 @@ The example of contact tracing in epipack's tutorial on networks: an SIARX model
 | Results, on the network (mean of 100 runs) | 3,423 in `S` and 2,792 in `X` on day 40 | | **Agree** to 1.2e-2 of the population on every day, with steps of 0.1 days against epipack's continuous time. The largest difference is in `S` as it falls fastest, about three times the standard error of the difference of the two means |
 | Results, well mixed (mean of 100 runs) | 2,955 in `S` and 2,919 in `X` on day 40 | | **Agree** to 1.2e-2 of the population on every day, as on the network |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

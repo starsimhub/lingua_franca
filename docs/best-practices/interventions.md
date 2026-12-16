@@ -10,7 +10,7 @@ authorship:
 ## Recommendation
 
 1. **An intervention is *what* plus *delivery*.** What is a product (a vaccine, a test, a treatment) or a change to a quantity. Delivery is who gets it, when, and how many. The "what" separates cleanly; who, when, where, and how many often do not separate from each other, so delivery is either a few simple keywords or one function.
-2. **Eligibility is written against the model's real attributes.** The general form is a function of the sim, as in Starsim 3. The short form is the same expression written directly on the people and disease objects (`who=ss.person.age < 5`), which is evaluated later when the sim runs. There is no separate vocabulary of condition names.
+2. **Eligibility is written against the model's real attributes.** The general form is a function of the sim, as in Starsim v3. The short form is the same expression written directly on the people and disease objects (`who=ss.person.age < 5`), which is evaluated later when the sim runs. There is no separate vocabulary of condition names.
 3. **Keep Starsim's product/delivery split**, and separate efficacy from waning as EMOD does.
 4. **Many interventions are an `ss.transfer` between strata or an `ss.modify` on a named quantity.** Do not build a class for what is already one of those.
 5. **The simple case stays a one-liner.** Covasim's `days`/`changes` form was simpler than what replaced it, and it comes back as `ss.modify` of a time series (`multiply=ss.timeseries({'2020-03-15': 0.5, '2020-06-01': 1.0})`).
@@ -39,7 +39,7 @@ Closing that split is, per the review, "the most concrete contribution available
 
 This is the most complete treatment in the review and a very useful checklist. As a design, the tradeoff is that the pieces are less independent than the four parts suggest. Consider a realistic policy: *distribute treatment drugs to the 100 clinics with the most positive cases, while stocks last.* Where, when, how many, and to whom are all functions of who tested positive. Only "what" (the drug) can be swapped without touching the rest.
 
-So the lingua franca keeps two parts. Starsim 3 already had this split (`ss.Product` and the `RoutineDelivery` / `CampaignDelivery` classes), and its review says "the product/delivery split is the right decomposition and should survive into the design."
+So the lingua franca keeps two parts. Starsim v3 already had this split (`ss.Product` and the `RoutineDelivery` / `CampaignDelivery` classes), and its review says "the product/delivery split is the right decomposition and should survive into the design."
 
 ### Eligibility in existing frameworks
 
@@ -83,7 +83,7 @@ The aim is to get eligibility that reads like the `individual` version, can be s
 
 - **Four independent parts** (EMOD's decomposition taken literally). Where, when, how many, and to whom depend on each other in real programs, so there are two parts: what, and delivery.
 - **A vocabulary of global condition names** (`ss.age > 65`, `ss.weekday == 'Fri'`). It reads well for the built-in attributes, but custom ones would need something like Polars' `pl.col('name')`, and the list of names tends to grow. The real attributes on the real objects need no list.
-- **A class per combination of intervention type and delivery type.** Starsim 3's `routine_screening` / `campaign_screening` / `routine_triage` / `campaign_triage` / `routine_vx` / `campaign_vx` is two axes spelled out as classes (removed in Starsim 4). Keyword arguments, one function each.
+- **A class per combination of intervention type and delivery type.** Starsim v3's `routine_screening` / `campaign_screening` / `routine_triage` / `campaign_triage` / `routine_vx` / `campaign_vx` is two axes spelled out as classes (removed in Starsim v4). Keyword arguments, one function each.
 - **Interventions as contact reductions only** (Epydemix, MEmilio). Well suited to COVID-era scenarios, and narrower than this project needs.
 - **Interventions as extra compartments written by hand** (Epydemix's answer for vaccination, MEmilio's `secirvvs`). This is what `ss.transfer` between strata replaces, and it is why vaccination need not touch the disease model.
 - **`'no -> yes'` arrows for booleans.** `ss.Delivery(dict(vaccinated=True), ...)`.

@@ -79,9 +79,9 @@ Each part can be swapped alone. Change `Targeting_Config` and the same vaccine g
 
 Two pieces stand out.
 
-**`Targeting_Config` states who is eligible, as data.** `Logic` is a list of lists: each inner list is a set of alternatives (OR), and all the lists have to hold (AND), using named conditions that can be checked. "People who do not already have MyVaccine, AND are Risk:HIGH" is data that can be read, saved, and compared. Starsim 3's `eligibility` function and EpiModel's scenario tables could not express this, and both reviews flag the gap.
+**`Targeting_Config` states who is eligible, as data.** `Logic` is a list of lists: each inner list is a set of alternatives (OR), and all the lists have to hold (AND), using named conditions that can be checked. "People who do not already have MyVaccine, AND are Risk:HIGH" is data that can be read, saved, and compared. Starsim v3's `eligibility` function and EpiModel's scenario tables could not express this, and both reviews flag the gap.
 
-**`Waning_Config` separates efficacy from its decay.** A vaccine's initial effect and its waning profile are separate named objects (`WaningEffectConstant`, `WaningEffectExponential`, or `WaningEffectMapPiecewise` with a `Durability_Map` of times and values). Starsim 4's products (`ss.Vaccine(waning=...)`) do this too, and owe the idea to EMOD among others; EMOD's version is the more complete.
+**`Waning_Config` separates efficacy from its decay.** A vaccine's initial effect and its waning profile are separate named objects (`WaningEffectConstant`, `WaningEffectExponential`, or `WaningEffectMapPiecewise` with a `Durability_Map` of times and values). Starsim v4's products (`ss.Vaccine(waning=...)`) do this too, and owe the idea to EMOD among others; EMOD's version is the more complete.
 
 ## Core abstractions
 

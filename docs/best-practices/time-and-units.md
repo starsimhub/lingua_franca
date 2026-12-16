@@ -36,7 +36,7 @@ The specific error this prevents: `0.1` per year could be a hazard, a probabilit
 
 ### A textbook model has no unit
 
-Most of the frameworks surveyed (EpiModel, `individual`, LASER, epiworld, SimInf, odin, summer2, and epipack) count time in steps or in an unnamed unit, and that is what a textbook model means: `beta=0.3` per step, `dur=10` steps. Forcing such a model into dates or years adds something its author never said, which is why a model with no unit anywhere counts time in timesteps, and why no default unit is assumed (Starsim 3 assumed years).
+Most of the frameworks surveyed (EpiModel, `individual`, LASER, epiworld, SimInf, odin, summer2, and epipack) count time in steps or in an unnamed unit, and that is what a textbook model means: `beta=0.3` per step, `dur=10` steps. Forcing such a model into dates or years adds something its author never said, which is why a model with no unit anywhere counts time in timesteps, and why no default unit is assumed (Starsim v3 assumed years).
 
 ### Print the conversion, do not make people write it
 
@@ -66,7 +66,7 @@ camdl's `error[E300]: transition 'infection' rate has wrong dimension` with `rat
 ## Rejected
 
 - **Unitless steps as the only kind of time** (EpiModel, `individual`, LASER, epiworld, SimInf). The cost, documented across five reviews, is that rates, probabilities, and counts are all unchecked numbers and changing the step size means rescaling by hand. A unitless model is fine; having no other kind is not.
-- **A default unit when none is given** (Starsim 3 assumed years). This adds something the modeler did not say.
+- **A default unit when none is given** (Starsim v3 assumed years). This adds something the modeler did not say.
 - **Making the user write `1 - exp(-r*dt)`** (odin, `individual`). Transparent, with no check on the formula; here the transparency comes from the printout.
 - **Units as an optional annotation** ([SBML](../approaches/notes.md#sbml-systems-biology-markup-language)'s `unitDefinition`, which is in the standard and "widely ignored in practice"). Here the kind of quantity comes from the argument slot and the unit from the sim, so every value ends up with both whether or not the user typed them.
 - **Renaming Starsim's types** (`ss.per` to `ss.rate`, for example). The current names work and existing code uses them.

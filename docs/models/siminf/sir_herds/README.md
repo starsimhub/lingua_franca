@@ -19,7 +19,7 @@ A stochastic SIR epidemic in 1,600 cattle herds (nodes) over four years, where t
 | One run | first 0.17 s, rerun 0.075 s | first 0.27 s, rerun 0.14 s (Rust) | Gillespie's method in both, on one thread. Neither time counts starting up or reading the data (nor, for Starsim, turning the events into a register). A rerun of the original is `run(model)` again |
 | Results | | | **Agree.** The mean of 200 runs (`compare.py` makes 100, to keep the benchmark short) is within three standard errors (at most 2.7) of the original's mean of 200 at every day checked, for the totals, the number of herds infected, and the first herd, including the total susceptible on day 100, where little else varies (199,901 ± 3 against 199,906). The infection dies out early in 4% of runs (7% in the original), so it takes about 200 runs to compare the means: 20 runs can easily have none of these runs, and then differ a lot |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

@@ -41,13 +41,13 @@ Frameworks differ most in who they are for, and that shapes the rest of their de
 
 At the other end, frameworks built for speed and scale ask more of their users: [MEmilio](../approaches/memilio.md) requires C++17 templates and CMake, [camdl](../approaches/camdl.md) an OCaml/Rust toolchain, and [EpiHiper](../approaches/epihiper.md) C++, MPI, and PostgreSQL. EpiHiper's "close schools on Fridays" is roughly 200 lines of JSON.
 
-Starsim 3 sat in the middle, and its review flags the cost: "API surface is large. Six module categories, four state types, ~20 distributions, ~15 time classes, three rate types, and a `Loop` API. Each piece is justified; the total is a lot to hold, and the framework leans heavily on AI tooling to make it navigable — which is a signal about the specification burden, not a solution to it."
+Starsim v3 sat in the middle, and its review flags the cost: "API surface is large. Six module categories, four state types, ~20 distributions, ~15 time classes, three rate types, and a `Loop` API. Each piece is justified; the total is a lot to hold, and the framework leans heavily on AI tooling to make it navigable — which is a signal about the specification burden, not a solution to it."
 
 So **total vocabulary size is a design constraint, and every recommendation in this folder has to justify its share of it.** The things that do not pass that test are listed under [what we are not building](#what-we-are-deliberately-not-building).
 
 ## One vocabulary, several lengths
 
-Starsim 3 had a short form for library models:
+Starsim v3 had a short form for library models:
 
 ```python
 sim = ss.Sim(diseases=dict(type='sir', beta=0.05, init_prev=0.01), networks='random')
@@ -106,7 +106,7 @@ Guess, and print it:
 | Mixing, when no network is given | Homogeneous, so `beta` is the textbook transmission rate | It is what an unadorned SIR means |
 | How the model is run | The simplest solver that represents it faithfully: an ODE if it can be one, agents otherwise | See [paradigm-conversion.md](paradigm-conversion.md) |
 | How modifiers combine | Multiplicatively | See [composition-and-effects.md](composition-and-effects.md) |
-| Results | A count for every state, a flow for every named transition | Starsim 3's automatic `n_<state>` results; [camdl](../approaches/camdl.md)'s `incidence(transition)` |
+| Results | A count for every state, a flow for every named transition | Starsim v3's automatic `n_<state>` results; [camdl](../approaches/camdl.md)'s `incidence(transition)` |
 | Goodness of fit | Normalized absolute error against any data supplied | See [calibration.md](calibration.md); nobody should need a likelihood to fit a model |
 
 Stop, because a guess would be wrong quietly:

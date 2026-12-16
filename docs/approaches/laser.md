@@ -96,12 +96,12 @@ Both are IDM Python agent-based frameworks, so the differences are design choice
 | **State ownership** | Each module declares its own states | One shared `LaserFrame`; components add columns to it |
 | **Time** | Typed (`dur`/`per`/`prob`/`freq`), per-module timelines, calendar dates | Unitless integer timesteps |
 | **Transmission** | Routes: networks and mixing pools | Node-level force of infection with a migration matrix |
-| **Spatial** | Optional, via spatial networks, and `ss.geo` in Starsim 4 | Built in: `node_id` is a core property, with a migration library |
+| **Spatial** | Optional, via spatial networks, and `ss.geo` in Starsim v4 | Built in: `node_id` is a core property, with a migration library |
 | **Module form** | `ss.Module` with a declared lifecycle and locked state | A component is an object with a `step` function |
 | **Results** | Declared `ss.Result` objects with labels and timevecs | Preallocated arrays by (timestep, node) |
 | **Scale target** | 10⁴–10⁶ agents | 10⁷–10⁹ agent-timesteps |
 
-The migration library is the clearest difference: `gravity`, `competing_destinations`, `stouffer`, and `radiation` are the four standard published spatial-interaction models, implemented and checked. Nothing else in this review includes them, and Starsim 4's geography draws on this work.
+The migration library is the clearest difference: `gravity`, `competing_destinations`, `stouffer`, and `radiation` are the four standard published spatial-interaction models, implemented and checked. Nothing else in this review includes them, and Starsim v4's geography draws on this work.
 
 ## Time
 
@@ -140,4 +140,4 @@ Scheduling uses `SortedQueue`, a priority queue of future events. `individual`'s
 3. **The language can make preallocation automatic.** If a model declares its maximum population, nodes, and outputs, a solver can preallocate without the modeler thinking about it.
 4. **Shared state is at its most risky here**, which supports the point made under Vivarium and Starsim: components writing any column of a shared table is fast and hard to analyze. Declaring reads and writes costs nothing at run time, and would keep LASER's speed while allowing that analysis.
 5. **"SQL-like step functions" are worth pursuing, as LASER's authors already saw the need.** A step that filters agents by a condition, samples some, and updates a column is the "select a set, thin it, act" operation from the `individual` entry, and it can be written as a declaration. LASER's own document supports this form.
-6. **Space deserves built-in status.** LASER puts `node_id` in the core, epymorph has geography in the RUME, and MEmilio has graph-ODE and traveler states. Starsim 3 treated space as one network among several, and Starsim 4 adds a [geography module](https://docs.starsim.org/user_guide/populations_places.html) (`ss.geo`). For eradication or subnational planning, space is not just one more stratification, and the design should decide deliberately how to treat it.
+6. **Space deserves built-in status.** LASER puts `node_id` in the core, epymorph has geography in the RUME, and MEmilio has graph-ODE and traveler states. Starsim v3 treated space as one network among several, and Starsim v4 adds a [geography module](https://docs.starsim.org/user_guide/populations_places.html) (`ss.geo`). For eradication or subnational planning, space is not just one more stratification, and the design should decide deliberately how to treat it.

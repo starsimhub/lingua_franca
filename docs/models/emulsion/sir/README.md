@@ -20,7 +20,7 @@ A closed, stochastic, discrete-time SIR epidemic in 100 individuals over 100 day
 | Results, compartments | | | **Agree.** Mean of 200 runs: a peak of 38 infectious on day 18, against 37 on day 18; 86 recovered at the end, against 85 (`compare.py` asks for 1.5 and 2 animals). This needs whole-day steps, `substeps=1` |
 | Results, individuals | | | **Agree, within chance.** Mean of 200 runs: a peak of 35 on day 18, against 37 on day 19; 79 recovered at the end, against 81, with 21% of runs dying out early, against about 19% (`compare.py` asks for 3 and 6 animals) |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

@@ -19,7 +19,7 @@ The model of epidemics' "Get started" vignette: the package's default model (`mo
 | One run | first 0.02 s, rerun 0.009 s | first 0.59 s, rerun 0.0011 s (JAX) | The vignette's one call of `model_default()`, which includes checking its inputs and making its table of results; the odin model was compiled when the package was installed. Starsim's first run includes building the sim |
 | Results | | | **Agree** to 1.4e-7 of each state's largest value, in total and in each age group, on every day. `I` peaks at 1,231,054 on day 369 in both, and 23,438,153 people are infected in both. `compare.py` allows 1e-6 |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

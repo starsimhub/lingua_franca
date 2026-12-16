@@ -1,6 +1,6 @@
 # Modeling tasks, set 2
 
-Use Starsim 4 (`import starsim as ss`). Time is in days unless stated. "Seeds" are people infectious at the start. Unless stated, use a deterministic run if Starsim offers one. Report each answer as a single number (or date).
+Use Starsim v4 (`import starsim as ss`). Time is in days unless stated. "Seeds" are people infectious at the start. Unless stated, use a deterministic run if Starsim offers one. Report each answer as a single number (or date).
 
 - H1. An SIR epidemic in a population of 1,000,000 that mixes at random, with R0 = 2.5, a 7-day mean infectious period, and 100 seeds on 2025-03-01. 10% of the population is under 5, 20% is 5 to 14, and 70% is 15 or over. On 2025-06-01, 80% of children under 5 are vaccinated with a vaccine that fully protects everyone who gets it. How many infections does the campaign avert by 2025-12-31?
 - H2. An SIR epidemic in a population of 100,000 with R0 = 2.5, a 7-day mean infectious period, 10 seeds, and a 2% case fatality ratio (2% of infectious people die instead of recovering, after the same time). How many people die within 365 days?

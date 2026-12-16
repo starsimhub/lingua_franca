@@ -11,7 +11,7 @@ The central document. Everything else in this folder depends on the position tak
 
 ## Recommendation
 
-1. **Transitions are declared data wherever they can be, and plain Python wherever they cannot.** This was the largest gap between Starsim 3 and this project's goals. Declaring a transition does not mean giving up functions: any part of a transition may be a function when the logic is complex.
+1. **Transitions are declared data wherever they can be, and plain Python wherever they cannot.** This was the largest gap between Starsim v3 and this project's goals. Declaring a transition does not mean giving up functions: any part of a transition may be a function when the logic is complex.
 2. **There is one kind of transition, and its rate says which mathematics applies.** A rate that mentions a state (`beta * I`) is contact-mediated; a rate that does not is spontaneous. The distinction is structural, read from what was written, and the user never has to pick a category.
 3. **States are declared like ingredients, then transitions are written like the method.** A transition takes the states themselves, so nothing is inferred from a name.
 4. **Two spellings, one object.** Operators (`S >> I @ beta * I`) for the form that reads like the equations, and `ss.Transition(...)` for the fully explicit form.
@@ -23,7 +23,7 @@ The central document. Everything else in this folder depends on the position tak
 
 The frameworks in the review that can check, convert, or draw a model can do so because the model is data.
 
-From the [Starsim review](../approaches/starsim.md), a limitation of Starsim 3:
+From the [Starsim review](../approaches/starsim.md), a limitation of Starsim v3:
 
 > **Transitions are still code.** `define_states` declares the state space, but there is no object representing "S → I at rate β·I/N". Progression is scheduled imperatively by writing `ti_recovered` in `set_prognoses()`. The model is therefore not introspectable as structure, cannot be diagrammed or dimension-checked as a transition system, and cannot be automatically converted to ODEs.
 
@@ -42,7 +42,7 @@ Code-based models have their own strength: they can say anything. Here is what b
 | Translation between six model formats | [MIRA](../approaches/notes.md#askem-model-representation-amr--mira) | A closed Template taxonomy |
 | One model text run several ways | [camdl](../approaches/camdl.md), [epipack](../approaches/epipack.md), [EMULSION](../approaches/emulsion.md) | The dynamics are chosen after the structure is declared |
 
-Starsim 3 had already shown part of this: `define_states` gave automatic `n_<state>` results, saving, and validation. Declaring the transitions the same way gives the rest of the table.
+Starsim v3 had already shown part of this: `define_states` gave automatic `n_<state>` results, saving, and validation. Declaring the transitions the same way gives the rest of the table.
 
 That table leans heavily on camdl, the framework that took "the model is data" furthest, and this project owes it much of that. Its strictness is a different choice: camdl refuses anything it cannot prove, which gives strong guarantees, while this project's users need to be able to write the complicated transition anyway.
 

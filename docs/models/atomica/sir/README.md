@@ -19,7 +19,7 @@ Atomica's SIR demo (`at.demo('sir')`): one population of 1,000 adults moving bet
 | One run | first 0.11 s, rerun 0.0022 s | first 0.01 s, rerun 0.00021 s (Rust) | The original's first run includes reading the spreadsheets, and its rerun is `Project.run_sim()` on the loaded project |
 | Results | | | Every compartment identical, to rounding error |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

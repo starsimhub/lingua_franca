@@ -21,7 +21,7 @@ The default SEIR-V of epidemics' "Get started" vignette (the UK in three age gro
 | Results, with the interventions | Peak 1,374,393 on day 279; 8,364,644 recovered by day 365 | Peak 1,383,754 on day 279; 8,424,253 recovered | **Agree** to 8.6e-3 of each state's largest value. The difference is how overlapping cuts combine: epidemics adds them and Starsim multiplies them (finding 1). With the cuts added by hand, Starsim agrees to 1.6e-3, and its peak is 1,374,560. `compare.py` allows 1e-2 |
 | Results, with vaccination | Peak 1,699,837 on day 276; 2,943,844 vaccinated | Peak 1,697,573 on day 276; 2,943,843 vaccinated | **Agree** to 1.4e-3 of each state's largest value. `compare.py` allows 2e-3 |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

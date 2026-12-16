@@ -194,7 +194,7 @@ def worker(name, kernel, rebuilds):
     if kernel.startswith('jax') and 'code' not in run: # Without a slow first run if JAX does not apply
         built[0].init()
         why_not = getattr(ss.solvers, 'why_not', None)
-        reason = why_not(built[0], 'compiled') if why_not else built[0].kernel_reason() # sim.kernel_reason() up to Starsim 4.0.0rc3
+        reason = why_not(built[0], 'compiled') if why_not else built[0].kernel_reason() # sim.kernel_reason() up to Starsim v4.0.0rc3
         use, why = (False, reason) if reason else forced(built[0])
         if not use:
             print('TIMING ' + json.dumps(dict(skipped=why)))

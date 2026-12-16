@@ -20,7 +20,7 @@ A closed SIR epidemic in 10,000 people over 12 weeks, observed through weekly re
 | Results, ODE | | | **Agree.** Compartments and weekly cases within 0.02% (`compare.py` asks for 0.1%) |
 | Results, stochastic | | | **Agree.** Mean of 200 runs within 0.6% for `I` and 0.9% for weekly cases, chain-binomial in both, with whole-day steps (`compare.py` asks for 3% and 4%) |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

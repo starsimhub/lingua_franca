@@ -89,7 +89,7 @@ The consequences:
 - **Multiple modifiers compose by a declared rule**, not by whoever ran last.
 - The dependency graph between components is explicit (`required_resources=[...]`) and used to order setup.
 
-Compare Starsim 3's connectors, where a connector writes `hiv.rel_trans[coinf] = 2.0` directly, which is general, but the last write wins. (Starsim 4's `ss.modify()` owes a lot to this pipeline.) Vivarium's mechanism is more limited, and for that reason two risk factors raising an incidence rate combine correctly without either knowing about the other.
+Compare Starsim v3's connectors, where a connector writes `hiv.rel_trans[coinf] = 2.0` directly, which is general, but the last write wins. (Starsim v4's `ss.modify()` owes a lot to this pipeline.) Vivarium's mechanism is more limited, and for that reason two risk factors raising an incidence rate combine correctly without either knowing about the other.
 
 Population attributable fractions show this at work: several risks each add a PAF to a joint pipeline via `list_combiner`, the `union_post_processor` combines them into one joint PAF, and the rate producer divides it out. That is a real epidemiological rule, declared once.
 
@@ -125,7 +125,7 @@ Starsim gets the same capability from per-agent slots and hashed distribution na
 
 ## Strengths
 
-- **The value pipeline.** Named quantities with a source, registered modifiers, a declared combiner, and a declared post-processor. This is the best answer in the review to "how do independent components modify each other's quantities", and it fills a gap in Starsim 3.
+- **The value pipeline.** Named quantities with a source, registered modifiers, a declared combiner, and a declared post-processor. This is the best answer in the review to "how do independent components modify each other's quantities", and it fills a gap in Starsim v3.
 - **Declared dependencies** (`required_resources=[...]`), used to order setup and detect cycles.
 - **A structured lifecycle with priorities.** Phases are named, order within a phase is declared, and breaking the sequence is an error.
 - **`PopulationView`**: a component states which columns of the state table it reads and writes, and the framework enforces it. Nothing else in the review has this.
@@ -148,7 +148,7 @@ Starsim gets the same capability from per-agent slots and hashed distribution na
 
 ## Implications for the lingua franca
 
-1. **Adopt the value pipeline for effects across modules.** This is the most important point here. A co-infection, risk factor, intervention, or seasonal forcing should be able to modify a quantity owned by another module *as a declaration*, with a stated rule for combining. Vivarium's form (**a named quantity, one producer, many registered modifiers, a declared combiner**) solves the Starsim 3 connector problem of hidden dependencies and the last write winning. You can also ask "what modifies `diarrhea.incidence_rate`?" and get an answer.
+1. **Adopt the value pipeline for effects across modules.** This is the most important point here. A co-infection, risk factor, intervention, or seasonal forcing should be able to modify a quantity owned by another module *as a declaration*, with a stated rule for combining. Vivarium's form (**a named quantity, one producer, many registered modifiers, a declared combiner**) solves the Starsim v3 connector problem of hidden dependencies and the last write winning. You can also ask "what modifies `diarrhea.incidence_rate`?" and get an answer.
 2. **Declare the combination rule, because it is a modeling decision.** Two interventions each reducing transmission by 40% might multiply (`0.6 × 0.6`) or add (`1 − 0.8`), and the choice changes the answer. Vivarium makes the combiner a named object, `epidemics` chose additive globally and documented why, and most frameworks leave it to the order of operations. **The lingua franca should let this be stated.**
 3. **Adopt declared read and write access to state.** A component says which state it reads and writes, and the framework enforces it. Where the goal is no hidden behavior, a module that can silently write another module's state is a gap. epymorph's `AttributeDef` does this for inputs; this extends it to writes.
 4. **Named phases with declared priorities beat a flat list of steps.** `time_step_prepare` → `time_step` → `time_step_cleanup` → `collect_metrics` gives components a place for things, and priorities settle the rest. With `individual`'s queued updates (which make order within a phase irrelevant), this is a good target.

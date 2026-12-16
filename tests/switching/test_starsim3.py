@@ -1,5 +1,5 @@
 """
-Switching demo for the Starsim 3 seat: their HIV and SIS model unchanged, then v4 verbs on it, then one disease redeclared.
+Switching demo for the Starsim v3 seat: their HIV and SIS model unchanged, then v4 verbs on it, then one disease redeclared.
 
 Passes when: v4 verbs work on the model written as code; the port matches within seed noise.
 Still open: N9, N10, N29, the migration page (D23 and N19, the verbs on the model written as code, are done).
@@ -32,7 +32,7 @@ def make_hiv_sis(*interventions, where=None):
 
 
 def test_starsim3_unchanged():
-    sc.heading('Starsim 3: the v3 SIS, as code (ssl.AgentSIS, one changed name), gives the v3 answer, with the one change the migration guide gives')
+    sc.heading('Starsim v3: the v3 SIS, as code (ssl.AgentSIS, one changed name), gives the v3 answer, with the one change the migration guide gives')
     sis = ssl.AgentSIS(name='sis', beta=dict(randomnet=ss.prob(0.05, 'month')), dur_inf=ss.years(1), init_prev=0.01, waning=ss.peryear(1e6))
     sim = ss.Sim(diseases=sis, dt=1/12, rand_seed=1, **kw()).run()
     infections = sim.results.sis.infection.cum[-1]
@@ -41,7 +41,7 @@ def test_starsim3_unchanged():
 
 
 def test_starsim3_verbs():
-    sc.heading('Starsim 3: v4 verbs on the HIV module written as code')
+    sc.heading('Starsim v3: v4 verbs on the HIV module written as code')
     halve = lambda hiv: ss.modify(hiv.rel_trans, multiply=0.5, when=ss.schedule(start=2005)) # A v4 verb on the v3 disease
     msim = ss.parallel({"baseline": make_hiv_sis(), "prep": make_hiv_sis(halve)}, n_runs=2)
     averted = -msim.diff('baseline').prep.hiv.infection.cum.values[:, -1].mean()
@@ -50,8 +50,8 @@ def test_starsim3_verbs():
 
 
 def test_starsim3_fit():
-    sc.heading('Starsim 3: fit ss.SIS (now declared), with bounds given as Starsim 3 gave the value')
-    truth = ss.Sim(diseases=ss.SIS(beta=ss.peryear(0.2), dur_inf=ss.years(10)), rand_seed=1, **kw()).run() # Starsim 3's dur_inf, in years: ss.SIS's default is now 10 days
+    sc.heading('Starsim v3: fit ss.SIS (now declared), with bounds given as Starsim v3 gave the value')
+    truth = ss.Sim(diseases=ss.SIS(beta=ss.peryear(0.2), dur_inf=ss.years(10)), rand_seed=1, **kw()).run() # Starsim v3's dur_inf, in years: ss.SIS's default is now 10 days
     data = truth.to_df()[['time', 'sis_prevalence']].iloc[1:].rename(columns=dict(time='t', sis_prevalence='sis.prevalence'))
     sis = ss.SIS(beta=ss.par(ss.peryear(0.1), bounds=[0.05, 1]), dur_inf=ss.years(10))
     fit = ss.Sim(diseases=sis, data=data, **kw()).fit(method=ss.fitting.method('optuna', n_trials=10), rand_seed=1)
@@ -67,9 +67,9 @@ def test_starsim3_fit():
 
 
 def test_starsim3_port():
-    sc.heading('Starsim 3: the same SIS redeclared, with the beta dict ported as the migration guide says')
+    sc.heading('Starsim v3: the same SIS redeclared, with the beta dict ported as the migration guide says')
     guide = sc.loadtext(sc.path(ss.__file__).parent.parent/'docs/migration/v3_v4.md')
-    assert "beta={'randomnet': ss.prob(0.05, 'month')}" in guide # Bare numbers in a beta dict were probabilities per step in Starsim 3; the migration guide (which the migrate-starsim3 skill points to) carries the rule
+    assert "beta={'randomnet': ss.prob(0.05, 'month')}" in guide # Bare numbers in a beta dict were probabilities per step in Starsim v3; the migration guide (which the migrate-starsim3 skill points to) carries the rule
     S, I = ss.states('S I')
     sis = ss.Disease(infection=ss.Transition(S, I, rate=dict(randomnet=ss.prob(0.05, 'month')) * I), recovery=ss.Transition(I, S, dur=ss.years(1)), init_prev=0.01, name='sis')
     sim = ss.Sim(sis, dt=ss.years(1/12), rand_seed=1, **kw()).run()

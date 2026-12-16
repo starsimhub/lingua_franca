@@ -23,7 +23,7 @@ How one module changes a quantity owned by another, and what runs when.
 
 ### The Starsim connector problem
 
-From the [Starsim review](../approaches/starsim.md), a limitation of Starsim 3:
+From the [Starsim review](../approaches/starsim.md), a limitation of Starsim v3:
 
 > **Connectors are unconstrained.** Cross-module interaction is "arbitrary Python that mutates another module's state". This is why multi-disease works at all, and it is also the largest hole in the "no hidden behavior" goal: `rel_trans[coinf] = 2.0` in one module silently overwrites whatever another module wrote.
 
@@ -98,7 +98,7 @@ The reasons for an ordered loop over queued updates:
 
 ## Trade-offs
 
-- **Direct writes can still overwrite each other.** Two modules that both assign `hiv.rel_trans[uids] = ...` behave as they did in Starsim 3. The better option (`ss.modify`) is one line, but nothing enforces it.
+- **Direct writes can still overwrite each other.** Two modules that both assign `hiv.rel_trans[uids] = ...` behave as they did in Starsim v3. The better option (`ss.modify`) is one line, but nothing enforces it.
 - **`sim.what_modifies()` does not see direct writes.** A module that assigns to a quantity in its `step()` is not listed.
 - **Base and effective values are an implementation cost.** Every modifiable array needs a base, a stored effective value, and an update when a modifier switches on or off. Unmodified quantities should cost no more than before, which should be benchmarked.
 - **Results depend on module order**, by an amount that shrinks with the timestep. This is accepted in exchange for within-step chains and for a loop that is easy to explain. `sim.check_dt()` measures it.

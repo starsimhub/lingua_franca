@@ -13,7 +13,7 @@ authorship:
 2. **Nobody has to think about likelihoods to fit a model.** The default goodness of fit is the normalized absolute error (the mean absolute difference between model and data, divided by the mean of the data) per data series, combined with equal weights. It assumes no noise model. Other measures are available by name, a likelihood is optional, and giving one enables posterior methods.
 3. **Choose the fitting method from the model, and print the choice.** For a deterministic model, a local optimizer with exact gradients from automatic differentiation (L-BFGS-B; Nelder-Mead for one or two parameters, or when the model has no gradient). For a stochastic model, agent-based ones included, Optuna. All of these give a best fit. A posterior is always asked for by name, so that what a fit answers does not depend on what is installed: `'nuts'` for an ODE and `'pmcmc'` for a stochastic compartmental model, each with a likelihood for every series, and `'abc-smc'` with no likelihood. One keyword overrides the choice.
 4. **Fitting settings are separate from the model but normally live in the same script.** They do not change what the model is; keeping them next to the model stops the two drifting apart.
-5. **Build on Starsim 3's `CalibComponent`, with less to write.** Data attaches to results by name; the rest is inferred.
+5. **Build on Starsim v3's `CalibComponent`, with less to write.** Data attaches to results by name; the rest is inferred.
 6. **Adopt staged fitting with convergence checks** for the cases that need it: `method=` takes a list of fitting methods, run in order, each starting from the previous one's best fit. A stage that does not converge stops the sequence, so a bad starting point is never handed to an expensive sampler.
 7. **Report whether it converged**, not just the best-fit parameters.
 8. **Use common random numbers in stochastic fits.** Each point is scored by the mean of a few runs with the same seeds (by default 4 for a stochastic compartmental model and 1 for agents), which makes nearby points much less noisy to compare. The pairing is strong for small changes in the parameters and weakens once trajectories diverge, so it reduces the noise of a fit without removing it.
@@ -33,7 +33,7 @@ So calibration can be one method call, and the user need not say anything twice.
 
 ### What Starsim asked for before
 
-Starsim 3's `ss.Calibration` wraps Optuna, and it showed how much a calibration needs to know. Fitting an SIR's prevalence to three data points took a parameter dictionary, a function that copies those parameters into the sim, a component, and the calibration object (abridged from the Starsim 3 calibration tutorial):
+Starsim v3's `ss.Calibration` wraps Optuna, and it showed how much a calibration needs to know. Fitting an SIR's prevalence to three data points took a parameter dictionary, a function that copies those parameters into the sim, a component, and the calibration object (abridged from the Starsim v3 calibration tutorial):
 
 ```python
 calib_pars = dict(
@@ -63,7 +63,7 @@ calib.calibrate()
 
 Most of that restates something a declared model knows. The bounds belong to the parameter. `build_sim` exists because the calibration does not know where `beta` lives. `extract_fn` names a result that already has a name. `conform='prevalent'` says prevalence is a stock rather than a flow, which the result knows. And the user has to pick a likelihood (`ss.Normal`, with a variance) before fitting anything.
 
-The same fit in Starsim 4 is the bounds on `beta`, a data file whose column is named after the result, and `sim.fit()` ([13-inference.md](../design/13-inference.md) shows the two side by side, and the docs show how in [Fitting a model](https://docs.starsim.org/user_guide/calibration_fitting.html)).
+The same fit in Starsim v4 is the bounds on `beta`, a data file whose column is named after the result, and `sim.fit()` ([13-inference.md](../design/13-inference.md) shows the two side by side, and the docs show how in [Fitting a model](https://docs.starsim.org/user_guide/calibration_fitting.html)).
 
 ### The method depends on the model
 
@@ -106,7 +106,7 @@ By contrast, [summer2](../approaches/summer2.md), [epipack](../approaches/epipac
 ## Rejected
 
 - **A separate calibration language.** Everything needed is already declared; a second vocabulary would be a second place for it to drift.
-- **`CalibComponent`-style declaration at calibration time** (Starsim 3). It restates the result name, the data alignment, and the bounds, and it makes a likelihood mandatory.
+- **`CalibComponent`-style declaration at calibration time** (Starsim v3). It restates the result name, the data alignment, and the bounds, and it makes a likelihood mandatory.
 - **A required likelihood** (odin, camdl). Right when the user has one; a barrier when they just want to fit a curve.
 - **One method for every model.** Optuna on a cheap ODE uses more runs than it needs and gives no gradient-based convergence check; NUTS on an agent-based model is not possible.
 - **Requiring the user to choose an inference method.** They should be able to; they should not have to.

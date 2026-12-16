@@ -23,7 +23,7 @@ authorship:
 
 From its [review](../approaches/starsim.md): typed per-agent state arrays with defaults and labels; persistent agent IDs, so births and deaths do not disturb references to other agents; one `ss.Module` for diseases, networks, demographics, interventions, connectors, and analyzers; routes, which cover networks and mixing pools alike; declared results; a loop that can be printed and inspected; per-agent common random numbers.
 
-The gaps the review found in Starsim 3 are addressed elsewhere in this folder: transitions were written as code where they could be declared ([model-structure.md](model-structure.md)), connectors overwrote each other's values ([composition-and-effects.md](composition-and-effects.md)), delivery was a grid of classes ([interventions.md](interventions.md)), and the compartmental limit was approximate ([compartmental.md](compartmental.md)). None of them were agent-based problems.
+The gaps the review found in Starsim v3 are addressed elsewhere in this folder: transitions were written as code where they could be declared ([model-structure.md](model-structure.md)), connectors overwrote each other's values ([composition-and-effects.md](composition-and-effects.md)), delivery was a grid of classes ([interventions.md](interventions.md)), and the compartmental limit was approximate ([compartmental.md](compartmental.md)). None of them were agent-based problems.
 
 ### The floor, and what everyone builds on it
 
@@ -67,7 +67,7 @@ The disease declaration is the one in [03-states-and-transitions.md](../design/0
 - **Integer state indices** (epiworld). States are referred to by name, which can be checked.
 - **Queued updates for every state change** (`individual`). They remove within-step chains and still need a tie-break rule. Deferred removals and joint draws for competing hazards are kept.
 - **A new select-thin-act operation.** Boolean arrays and `dist.filter(uids)` already do this in three lines.
-- **Direct writes as the only way for modules to interact** (LASER's `LaserFrame`, Starsim 3's connectors). Direct access stays available for anything that needs it; `ss.modify` is the first thing to reach for when scaling someone else's quantity. See [composition-and-effects.md](composition-and-effects.md).
+- **Direct writes as the only way for modules to interact** (LASER's `LaserFrame`, Starsim v3's connectors). Direct access stays available for anything that needs it; `ss.modify` is the first thing to reach for when scaling someone else's quantity. See [composition-and-effects.md](composition-and-effects.md).
 - **A fifth object for protective measures** (epiworld's tools). `ss.modify` covers it.
 - **Making the user compute array capacity** (LASER's `calc_capacity`). If preallocation is built, the library sizes the arrays.
 - **A warning for small `n_agents`.** Few people run 500 agents expecting the result to look like a country of a billion. `total_pop` and `n_agents` are both printed, and that is enough.

@@ -70,7 +70,7 @@ The originals are in `docs/models/<framework>/<model>/` (with their line counts 
 
 ## Naive user
 
-The benchmark of the October 17 naive review: simulated newcomers (a careful novice with the docs, an assistant with `llms.txt`, a Starsim 3 user with the migration pages, and a habitual user who guesses) doing 16 tasks with hidden reference answers. Reviewed with `/v4.naive`.
+The benchmark of the October 17 naive review: simulated newcomers (a careful novice with the docs, an assistant with `llms.txt`, a Starsim v3 user with the migration pages, and a habitual user who guesses) doing 16 tasks with hidden reference answers. Reviewed with `/v4.naive`.
 
 - [ ] Every final answer right
 - [ ] No silent wrong first attempts (code that runs cleanly and gives the wrong number)

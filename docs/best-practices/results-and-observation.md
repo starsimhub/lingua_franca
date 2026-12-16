@@ -22,7 +22,7 @@ authorship:
 
 ### Declared results save writing
 
-[Starsim](../approaches/starsim.md) 3 declared results (`define_results`) rather than creating them on demand, and "Boolean states automatically generate an `n_<state>` result, which removes the most common piece of result boilerplate". (In Starsim 4 a result is named after its state, `sim.results.sir.I`.) An `ss.Result` carries a name, label, module, shape, timevec, and unit, so plots and exports describe themselves.
+[Starsim](../approaches/starsim.md) 3 declared results (`define_results`) rather than creating them on demand, and "Boolean states automatically generate an `n_<state>` result, which removes the most common piece of result boilerplate". (In Starsim v4 a result is named after its state, `sim.results.sir.I`.) An `ss.Result` carries a name, label, module, shape, timevec, and unit, so plots and exports describe themselves.
 
 By contrast, [EpiModel](../approaches/epimodel.md)'s `set_epi(dat, name, at, value)` creates outputs on first use, which is quick to write but gives no protection from typos; [`individual`](../approaches/individual.md) has "no results vocabulary beyond `Render` collecting numbers a process pushes into it".
 
@@ -91,7 +91,7 @@ flepiMoP has the cascade and camdl has the link to data. Both ideas are taken up
 
 ### A result knows what kind of quantity it is
 
-Weekly case counts are compared with the model's cases added up over each week, because cases are a flow; a prevalence survey is compared with the model's value on the survey date, because prevalence is a stock. A declared result already knows which it is (a flow, a stock, or a ratio), so the user is not asked; Starsim 3's calibration components asked for it as `conform='incident'` or `'prevalent'`, and odin's `zero_every` and camdl's `emit_schedule = every 7 'days` exist only to make the model produce the period totals.
+Weekly case counts are compared with the model's cases added up over each week, because cases are a flow; a prevalence survey is compared with the model's value on the survey date, because prevalence is a stock. A declared result already knows which it is (a flow, a stock, or a ratio), so the user is not asked; Starsim v3's calibration components asked for it as `conform='incident'` or `'prevalent'`, and odin's `zero_every` and camdl's `emit_schedule = every 7 'days` exist only to make the model produce the period totals.
 
 ### An outcome stands in for a process the model does not represent
 
@@ -128,7 +128,7 @@ If testing is not in the model ("about half of infections are reported, five day
 - **A required likelihood** (camdl, odin). Optional; see [calibration.md](calibration.md).
 - **Post-processing scripts for incidence.** `zero_every` and `incidence(transition)` between them close this.
 - **A separate cascade analysis object** (Atomica's Cascades sheet). A cascade is an ordered list of characteristics; once characteristics exist, plotting them in order is a plotting function, not a language feature.
-- **Six parallel time representations as an output requirement.** Starsim 3's `tvec`/`tivec`/`timevec`/`yearvec`/`datevec`/`relvec` is convenient and, per its review, "a lot of parallel representations". Results carry one timevec and convert on request.
+- **Six parallel time representations as an output requirement.** Starsim v3's `tvec`/`tivec`/`timevec`/`yearvec`/`datevec`/`relvec` is convenient and, per its review, "a lot of parallel representations". Results carry one timevec and convert on request.
 
 ## Open questions
 

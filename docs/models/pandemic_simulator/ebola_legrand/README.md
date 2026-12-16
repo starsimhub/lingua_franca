@@ -20,7 +20,7 @@ The framework's `ebola_seihfr_burial_legrand_model`, its port of Legrand et al. 
 | Results, without the measures | 17,044 left in `S` | 17,044 left in `S` | **Agree** to 2.9e-6 of the population on every day, with a daily RK4 step against an adaptive solver |
 | Results, with the measures | 179,445 left in `S` | 179,407 left in `S` | **Agree** to 1.9e-4 of the population, or 3.1e-7 with the original in float64 (`JAX_ENABLE_X64=1`), where it leaves 179,407. See the findings for the difference |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

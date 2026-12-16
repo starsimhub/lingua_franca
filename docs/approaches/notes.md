@@ -22,7 +22,7 @@ Covered in [starsim.md](starsim.md), because the history matters: three disease-
 Worth noting individually:
 
 - **Covasim's intervention form.** `change_beta(days=[30, 60], changes=[0.5, 1.0])`, a list of days and a list of changes, is smaller and easier to read than the classes that replaced it. flepiMoP's modifiers and EpiModel's scenario tables have the same shape. Some simplicity was arguably lost in generalizing.
-- **HPVsim's genotype-as-a-state-dimension.** Multi-strain modeling by adding an axis to the state array rather than by duplicating the disease module, plus the screening → triage → treatment product cascade that Starsim 3's `BaseTest`/`BaseTreatment` classes generalized.
+- **HPVsim's genotype-as-a-state-dimension.** Multi-strain modeling by adding an axis to the state array rather than by duplicating the disease module, plus the screening → triage → treatment product cascade that Starsim v3's `BaseTest`/`BaseTreatment` classes generalized.
 - **FPsim** demonstrating that the same machinery models a non-infectious process (contraceptive use, pregnancy, birth outcomes), which is why `ss.Disease` sits under a general `ss.Module` rather than at the root.
 
 ---

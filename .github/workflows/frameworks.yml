@@ -86,7 +86,7 @@ jobs:
           - {name: MEmilio,       envs: memilio,    tests: conversion/test_memilio.py switching/test_memilio.py, models: memilio/}
           - {name: odin and SBML, envs: odin sbml,  tests: conversion/test_odin.py conversion/test_export.py switching/test_odin.py, models: odin/, r: true}
           - {name: SimInf,        envs: siminf,     tests: conversion/test_siminf.py switching/test_siminf.py, models: siminf/, r: true, apt: libgsl-dev, apt_run: libgsl27 libgslcblas0}
-          - {name: Starsim 3,     tests: switching/test_starsim3.py}
+          - {name: Starsim v3,     tests: switching/test_starsim3.py}
           - {name: summer2,       envs: summer2,    tests: conversion/test_summer2.py switching/test_summer2.py, models: summer2/}
     steps:
       - uses: actions/checkout@v4

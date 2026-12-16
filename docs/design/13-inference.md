@@ -37,9 +37,9 @@ fit.plot()
 
 The fitting itself is the submodule `ss.fitting`, which an ordinary run never imports: it is imported the first time it is used, by `sim.fit()` or by any of its parts (`ss.fitting.loglik()`, `ss.fitting.ParticleFilter`, `ss.fitting.compare_models()`, and so on).
 
-### Compared with Starsim 3
+### Compared with Starsim v3
 
-The same calibration with Starsim 3.7's `ss.Calibration` and `CalibComponent` (condensed from the Starsim calibration tutorial):
+The same calibration with Starsim v3.7's `ss.Calibration` and `CalibComponent` (condensed from the Starsim calibration tutorial):
 
 ```python
 import pandas as pd
@@ -372,7 +372,7 @@ The models can differ in any way (structure, stratification, solver), since each
 ## Rejected
 
 - **A separate calibration vocabulary** (Starsim's `calib_pars`, `build_fn`, `CalibComponent`). Bounds belong on parameters and data belongs with results; restating them elsewhere is verbose and drifts.
-- **A build function for values that are not parameters** (Starsim 3's `build_fn(sim, calib_pars)`, Covasim's `custom_fn`, or an Optuna objective written by hand). It serves the fit alone: `sensitivity_analysis()`, `ss.parallel(pars=)`, and `ss.Sim(pars=fit.pars)` would not see the values, and the fit's runs would differ from the sim's. A function given as a module with `ss.par` keyword arguments makes the value a parameter, found by every one of them; a module made for the purpose (Covasim's `cv.custom_pars`) would be one more concept, and an `ss.par` read from a closure is not copied with the sim.
+- **A build function for values that are not parameters** (Starsim v3's `build_fn(sim, calib_pars)`, Covasim's `custom_fn`, or an Optuna objective written by hand). It serves the fit alone: `sensitivity_analysis()`, `ss.parallel(pars=)`, and `ss.Sim(pars=fit.pars)` would not see the values, and the fit's runs would differ from the sim's. A function given as a module with `ss.par` keyword arguments makes the value a parameter, found by every one of them; a module made for the purpose (Covasim's `cv.custom_pars`) would be one more concept, and an `ss.par` read from a closure is not copied with the sim.
 - **Requiring a likelihood.** Most users want the model to go through the data. A likelihood is available when the question needs one.
 - **A squared error as the default goodness of fit.** One bad reporting week dominates it. It is available as `loss='rmse'`.
 - **One method for every model.** Optuna on a three-equation ODE is slow and gives no uncertainty; NUTS on an agent-based model is not possible. The model determines the default method, and whether the answer is a best fit or a posterior is asked with `method=`.

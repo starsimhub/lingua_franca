@@ -36,7 +36,7 @@ With common random numbers (CRN), the same agent making the same decision gets t
 A per-agent draw is made from the agent's slot and the distribution's stream, so agent 7's uniform for a given decision does not depend on how many other agents drew from that distribution. Each call moves the stream on, so draws are independent between agents, steps, and calls; but an agent who appears twice in the UIDs of one call (two events for one person in a batch) gets the same uniform both times. `rvs(uids, repeats=True)` gives each repeat a uniform of its own (from its own stream, so still common random numbers). It is not checked by default: UIDs from Starsim never repeat, and checking every call would slow draws by 20 to 40%.
 
 - **The slot is the only key.** It is the persistent per-agent index that Starsim already maintains for this purpose: one integer to hash, and it identifies the same agent across scenarios that start from the same population. A newborn's slot is drawn from its parent's stream, so the same birth gets the same slot in both scenarios.
-- **`ss.options.crn = False`** turns CRN off for every sim (`with ss.options.context(crn=False):` for the sims run within the block), as in Starsim 3, for analyses that want independent runs or that compare structurally different models across which agent identity means nothing.
+- **`ss.options.crn = False`** turns CRN off for every sim (`with ss.options.context(crn=False):` for the sims run within the block), as in Starsim v3, for analyses that want independent runs or that compare structurally different models across which agent identity means nothing.
 
 There is no keyword on the sim for this, and no way to key on agent attributes (see [Rejected](#rejected)).
 

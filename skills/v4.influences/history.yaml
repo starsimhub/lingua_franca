@@ -1,0 +1,24 @@
+# Where Cliff Kerr knows Starsim v4's ideas came from: first-hand history, not a judgment, so a run may read it.
+#
+# Each topic lists the frameworks it came from, most important first: of n listed, the first gets n parts of the
+# credit, the second n - 1, and so on. Give every item that a topic describes
+# `sources:` with these frameworks (see SKILL.md, step 2). Starsim 3 gets credit for such an item only if it is
+# listed. Topics are written as ideas, not as item names, since each run splits v4 into its own items.
+#
+# The same history is in lingua_franca's docs/approaches/influences.yaml, as `sources:` on its items: change both.
+
+Short whole models, declared, run, and plotted in a few lines: [epimodel, epydemix, starsim]
+Tutorials, the user guide, and a gallery of worked models: [epimodel, starsim]
+Mistakes caught before a run, with messages that give the fix: [camdl, summer2]
+Marking which values were guessed or defaulted: [camdl]
+Help for AI assistants (skills, llms.txt, a command line): [starsim, camdl]
+Compartmental models compiled and run in one call (summer2's JAX, camdl's Rust): [summer2, camdl]
+Compiled code for agents and contacts (Numba): [laser, starsim]
+A disease declared as states and transitions that software can read, and everything in how it is declared (notation, rates, infection, branching, flows, reservoirs): [camdl, siminf, epydemix, epipack]
+Diseases written as code, on a template: [starsim, laser]
+Contact matrices between groups: [epydemix, epimodel, epidemics, summer2]
+The same disease on random mixing, a matrix, or a network: [starsim, epimodel, epydemix]
+Places, with their populations from data: [epydemix, laser, siminf]
+Movement between places: [laser, siminf]
+Demographic data for a country or place (ages, births, deaths, contacts): [epydemix, laser, starsim]
+Births, deaths, and aging: [starsim, laser]

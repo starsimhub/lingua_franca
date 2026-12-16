@@ -1,6 +1,6 @@
 ---
 name: v4.influences
-description: Work out independently how much of Starsim v4 resembles earlier modeling frameworks (Starsim 3, camdl, EMOD, and others) and how much is new, from three separate passes that are then reconciled. Use when asked to run /v4.influences, or to repeat the influences or similarity analysis of Starsim v4.
+description: Work out independently how much of Starsim v4 resembles earlier modeling frameworks (Starsim v3, camdl, EMOD, and others) and how much is new, from three separate passes that are then reconciled. Use when asked to run /v4.influences, or to repeat the influences or similarity analysis of Starsim v4.
 ---
 
 # Where Starsim v4 came from
@@ -11,19 +11,19 @@ The folder stands alone: copy it anywhere. `scripts/influences.py` does the arit
 
 ## Stay independent
 
-This has been done before, and the point of doing it again is a fresh judgment. Until the report is written, neither you nor any subagent may read earlier results: files or pages named `influences*` in the lingua_franca repo or on its website, its home page, or their git history. Don't ask what the earlier answer was, and don't adjust anything because a total looks surprising. If you already know an earlier result, say so in the report.
+This has been done before, and the point of doing it again is a fresh judgment. Until the report is written, neither you nor any subagent may read earlier results: files or pages named `influences*` in the lingua_franca repo or on its website, its home page, or their git history. Don't ask what the earlier answer was, and don't adjust anything because a total looks surprising. If you already know an earlier result, say so in the report. The one exception is `history.yaml` in this folder: where v4's ideas are known to have come from. It is first-hand history from Cliff Kerr, not an earlier judgment, so use it (step 2).
 
 ## What you need
 
 Ask for anything you can't find. Record the version or commit of each.
 
 - **Starsim v4:** the code and docs (`starsimhub/starsim`; ask which branch or release).
-- **Starsim 3:** the last 3.x release of the same repo. Read it with `git show <tag>:<file>`, so that it isn't confused with v4.
-- **The other frameworks:** source code and documentation. `starsimhub/lingua_franca` has a review of many of them in `docs/approaches/<name>.md`. Reviews are a good start, but they can be wrong or out of date, so source wins. Count a framework's companion packages and galleries as part of it: laser-init with LASER, `starsim_data` with Starsim 3, and the EpiModel Gallery with EpiModel.
+- **Starsim v3:** the last 3.x release of the same repo. Read it with `git show <tag>:<file>`, so that it isn't confused with v4.
+- **The other frameworks:** source code and documentation. `starsimhub/lingua_franca` has a review of many of them in `docs/approaches/<name>.md`. Reviews are a good start, but they can be wrong or out of date, so source wins. Count a framework's companion packages and galleries as part of it: laser-init with LASER, `starsim_data` with Starsim v3, and the EpiModel Gallery with EpiModel.
 
 Consider at least these, and add any you think are missing: Atomica, camdl, Catalyst, EMOD, EMULSION, EoN, epidemics, epidemik, EpiHiper, EpiModel, epinow2, epipack, epiworld, Epydemix, epymorph, flepiMoP, GLEAM, individual, Kendrick, LASER, MEmilio, Mesa, MetaCast, MIRA, NDlib, nosoi, odin, OpenABM, OpenMalaria, Optima, Pandemic Simulator, PEtab, pomp, pyABC, PyRoss, SBML, SimInf, SimpactCyan, Stan, STDSIM, summer2, SynthPops, Thanzi la Onse (TLO), Vivarium.
 
-Leave out models built on Starsim or sharing its code (Covasim, HPVsim, FPsim, STIsim, TBsim, and others): they are derived from it, not sources of it.
+Count models built on Starsim or sharing its code (Covasim, HPVsim, FPsim, STIsim, TBsim, malariasim, and others) as part of Starsim v3: score Starsim v3 on what any of them has, at its last release before its Starsim v4 port.
 
 ## The scale
 
@@ -37,9 +37,10 @@ Leave out models built on Starsim or sharing its code (Covasim, HPVsim, FPsim, S
 
 - 0 is the default, and the most common score by far. Give nothing for vague resemblance.
 - Score the whole claim. A framework with one of its three parts has part of it.
+- A framework without the capability an item is about scores 0, however close its ideas: one without agents gets 0 on every item for agents, one without declared models (Starsim v3 included) gets 0 on every item about declaring a disease, one without places gets 0 on places and movement, one that doesn't let you choose a solver gets 0 on choosing a solver, and one without built-in fitting (or fitting in a companion package) gets 0 on fitting.
 - It counts if the framework has it as a feature or a documented pattern, not if a user could program it.
 - Look wherever a framework might keep something before giving 0. For example, parameter bounds may be in a calibration class instead of a parameter class.
-- Be equally strict with every framework, Starsim 3 included.
+- Be equally strict with every framework, Starsim v3 included.
 
 ## Steps
 
@@ -60,8 +61,9 @@ Each pass:
 - **Splits v4 into 95 to 105 items of equal size**, in 12 to 20 areas. Size is how much of v4 an item is: how much of the design it accounts for, and how much it matters to someone using it. There are no weights, so the split is the judgment. Split large ideas and lump small ones.
 - **Covers all of v4:** what it does, what it is like to use, and how it is built.
 - **Makes each item a claim that can be checked**, with one idea in it where possible. Claims with several parts cause most of the later disagreements.
-- **Balances** items for agent-based and for compartmental models, to about equal numbers. The rest apply to both.
-- **Scores every framework on every item**, checking source code for any score of 75 or more, and for every Starsim 3 score.
+- **Balances** items for agent-based and for compartmental models, to about equal numbers. The rest apply to both. Mark an item `agents` or `compartments` only if it can't apply to the other; strains, contact matrices, and values by group apply to both.
+- **Keeps each area to one capability**, so that a framework either has the area's capability or not. In particular: diseases declared as states and transitions ("declared dynamics") apart from diseases written as code ("explicit dynamics"), with features that work in both, such as strains and dwell times, elsewhere; places and movement apart from demographics; contact networks between agents apart from mixing between groups; and importing and exporting models apart from the disease library.
+- **Scores every framework on every item**, checking source code for any score of 75 or more, and for every Starsim v3 score.
 
 Each writes `pass1.yaml`, `pass2.yaml`, or `pass3.yaml`, and reports no totals:
 
@@ -74,7 +76,7 @@ Area name:
     why: 'The evidence for the main scores, in one line'
 ```
 
-Check each with `python influences.py check pass1.yaml`, and agree on one spelling of each framework's name. Starsim 3 must be `starsim`.
+Check each with `python influences.py check pass1.yaml`, and agree on one spelling of each framework's name. Starsim v3 must be `starsim`.
 
 ### 2. One list of items
 
@@ -85,10 +87,13 @@ Area name:
   Item name:
     what: 'The claim, reworded if needed'
     paradigm: both
-    from: {pass1: [Item name], pass2: [Item name, Another item], pass3: []}
+    from: {pass1: [Item name], pass2: [Item name, Another item], pass3: []}    # Which pass items it is made of
+    sources: [camdl, siminf]    # Only if a topic in history.yaml describes it
 ```
 
 Keep what two or three passes agree on. Keep an item from only one pass if it really is about 1% of v4; otherwise lump it with another, or drop it and say so. List several items from one pass only when the new item is made of them: their scores are averaged.
+
+Then give each item that a topic in `history.yaml` describes `sources:`, the topic's list of frameworks, e.g. `sources: [camdl, siminf]`. Match on what the item claims, not its name, and leave it out where no topic fits.
 
 Then run `python influences.py merge`. It writes `scores.yaml`, with the middle score of the passes that have each item, and `disputes.yaml`, with every score where the passes are 50 or more apart, and every score on an item that only one pass had. The scores in `disputes.yaml` are shuffled and don't say which pass gave them.
 
@@ -101,35 +106,29 @@ camdl:
   Item name: {score: 50, by: source, why: 'The evidence, with the file or page'}    # by: source, docs, review, or knowledge
 ```
 
-### 4. Judge the overlap
-
-Frameworks resemble each other, so their scores can't be added: two that each have the same quarter of an item cover 25% of it, not 50%. A formula can't tell, so the same subagent judges it for every item: **if you put together everything that all the earlier frameworks have, Starsim 3 included, how much of the item is covered?** It writes `union.yaml`, with any whole number from 0 to 100, never less than the highest single score. Models built on Starsim don't count here either:
-
-```yaml
-Item name: {covered: 60, why: 'Which parts exist where, and what nobody has'}
-```
-
-### 5. Work out the shares
+### 4. Work out the shares
 
 `python influences.py shares` applies the rulings and writes `results.md`. For each item:
 
-- **Starsim 3** is credited first, with its whole score, because v4 was built from it.
-- **The others** share the rest of what is covered, in proportion to their scores.
-- **New** is what nothing covers.
+- **New** is what the closest framework lacks. Parts that other frameworks have separately count as new, since combining them is new.
+- **Known sources**, if the item has them, share what is covered by their order in `history.yaml`, the first most (only those with a score count). Starsim v3 gets nothing unless it is one of them.
+- **Otherwise Starsim v3** is credited first, with its whole score, because v4 was built from it, and the others share the rest of what the closest framework has, in proportion to their scores.
 
-It also works out New at both extremes: if frameworks overlapped completely (only the closest counts), and if they didn't overlap at all (scores add up). The judged value should be between them.
+Then, so that no area credits fewer than three frameworks, an area with fewer than three frameworks credited also credits those most similar on average over its items until there are three. Each gets its part of what the closest other framework covers of the rest of each item, beyond Starsim v3's score, taken from Starsim v3 and New in proportion to their shares. Areas with three or more are unchanged.
 
-### 6. Check, then report
+It also works out how low New would be if those separate parts counted as old and didn't overlap (scores add up).
 
-Before writing, check the ten items that matter most: those with the most new, and those where Starsim 3 has 75 or more. Correct a score only for a reason in the evidence, and list each correction.
+### 5. Check, then report
+
+Before writing, check the ten items that matter most: those with the most new, and those where Starsim v3 has 75 or more. Correct a score only for a reason in the evidence, and list each correction.
 
 Write `report.md`, short and in plain language:
 
-1. The shares, with New as a range.
-2. The same for each pass alone, to show how much depends on who did it. (The script uses the closest framework only for these, as the passes have no judged overlap, so compare them with each other and not with the final result.)
+1. The shares, with New and its low bound, and Starsim v3's share without the known sources.
+2. The same for each pass alone, to show how much depends on who did it.
 3. Shares by area, and for agents, compartments, and both.
 4. What is new, and the closest framework to each of the largest areas.
 5. How far to trust it: how many disputes there were and what they were settled on, the scores you are least sure of, and whether the passes were by the same model.
 6. Versions of everything, and mistakes you found in the reviews.
 
-Say plainly that New measures pieces that no one had, not new combinations of old pieces. The more frameworks are surveyed, the lower it gets.
+Say plainly that New counts what the closest framework lacks, so it includes old pieces combined in a new way. The more frameworks are surveyed, the lower it gets.

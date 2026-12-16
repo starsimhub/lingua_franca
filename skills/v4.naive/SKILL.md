@@ -23,7 +23,7 @@ Keep the task set fixed, so that runs can be compared. If Cliff asks for harder 
 3. **Run the four personas** as subagents, at most two at a time, each on both task sets (all 16 tasks), in a scratch folder per persona (`<scratchpad>/naive/<persona>/`). Each persona may read only what its user would have, and never the Starsim source, the tests, this repo's `docs/admin/` and `docs/design/`, the references, or earlier transcripts:
     - **Careful novice:** the `.qmd` sources in the snapshot's `docs/`.
     - **Assistant:** the generated `llms.txt` only.
-    - **Starsim 3 user:** `docs/migration/v3_v4.md`, and its own Starsim 3 habits.
+    - **Starsim v3 user:** `docs/migration/v3_v4.md`, and its own Starsim v3 habits.
     - **Habitual user:** `docs/ten_minutes.qmd` once, then guesses.
    
    All of them may read docstrings (`help()`) and what Starsim prints. Tell each to write one script per task, an `answers.json` in the format `score.py` reads, and a `log.md` recording every first spelling it tried, every error and note it saw, and every first attempt whose number it later changed, with that number.

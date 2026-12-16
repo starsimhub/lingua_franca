@@ -1,6 +1,6 @@
 ---
 name: v4.review
-description: Review one Starsim-family model (covasim, fpsim, hpvsim, malariasim, mighti, stisim, tbsim, or typhoidsim) on Starsim v4 against its Starsim 3 version, for the targets in docs/admin/targets.md (fewer lines, faster as ABM, no hacks, no single-model code in v4, and the model's compartmental goal), and write one report to tests/reviews/<date>/<model>.md. Use when Cliff runs /v4.review <model>; one model per session.
+description: Review one Starsim-family model (covasim, fpsim, hpvsim, malariasim, mighti, stisim, tbsim, or typhoidsim) on Starsim v4 against its Starsim v3 version, for the targets in docs/admin/targets.md (fewer lines, faster as ABM, no hacks, no single-model code in v4, and the model's compartmental goal), and write one report to tests/reviews/<date>/<model>.md. Use when Cliff runs /v4.review <model>; one model per session.
 ---
 
 # Starsim-family model review
@@ -11,9 +11,9 @@ Checks the "Starsim-family models" targets in `docs/admin/targets.md` for this m
 
 ## The models
 
-| Model | Repo | Starsim 3 version | v4 version | Earlier reviews (in the old `v4_design/`: see the top-level README) | Compartmental goal |
+| Model | Repo | Starsim v3 version | v4 version | Earlier reviews (in the old `v4_design/`: see the top-level README) | Compartmental goal |
 |---|---|---|---|---|---|
-| covasim | `/home/cliffk/idm/covasim` | `main` (Covasim 4.0.1, on Starsim 3.7.2) | `v4` branch, and the prototypes in `v4port/` | `oct21/covasim_review.md` | Works, except with networks, including with strains |
+| covasim | `/home/cliffk/idm/covasim` | `main` (Covasim 4.0.1, on Starsim v3.7.2) | `v4` branch, and the prototypes in `v4port/` | `oct21/covasim_review.md` | Works, except with networks, including with strains |
 | fpsim | `/home/cliffk/idm/fpsim` | `main` | `v4` branch, and `v4port/` | `oct17/fpsim_review.md`, `oct21/fpsim_recheck.md` | Not required; report whether it works or how close it is |
 | hpvsim | `/home/cliffk/idm/hpvsim` | `main` | `v4` branch, and `v4port/` | `oct17/hpvsim_review.md`, `oct21/hpvsim_recheck.md` | Works, except with networks, including with strains (genotypes) |
 | malariasim | `/home/cliffk/idm/starsim-malaria` | `main` | `v4` branch, and `v4port/` | `oct17/malaria_review.md`, `oct21/malaria_recheck.md` | Unified compartmental and ABM representations, for both mosquitoes and humans |
@@ -26,7 +26,7 @@ Check these before relying on them: `git -C <repo> branch --show-current`, `git 
 
 ## Steps
 
-1. **Snapshot v4** as in the README. **Pin the model:** a detached worktree of the Starsim 3 version and one of the v4 version, both in the scratchpad (`git -C <repo> worktree add --detach <scratchpad>/<model>-v3 main`). Get Starsim 3 with `git -C /home/cliffk/idm/starsim archive <tag> starsim | tar -x -C <scratchpad>/ss3` at the version the model's `main` pins (its `pyproject.toml`), and run the v3 side with `PYTHONPATH=<scratchpad>/ss3:<scratchpad>/<model>-v3`.
+1. **Snapshot v4** as in the README. **Pin the model:** a detached worktree of the Starsim v3 version and one of the v4 version, both in the scratchpad (`git -C <repo> worktree add --detach <scratchpad>/<model>-v3 main`). Get Starsim v3 with `git -C /home/cliffk/idm/starsim archive <tag> starsim | tar -x -C <scratchpad>/ss3` at the version the model's `main` pins (its `pyproject.toml`), and run the v3 side with `PYTHONPATH=<scratchpad>/ss3:<scratchpad>/<model>-v3`.
 2. **Find the v4 version.** Use the most complete one that exists: the v4 branch if it has commits past `main`, then the prototypes in `<repo>/v4port/` (the latest dated folder first), then the earlier reviews' declared versions. Say which parts of the model each comes from. Where a part has no v4 version, and a target can't be measured without one, write the smallest one that measures it (in the model's own vocabulary on v4, the "joyful" version the earlier reviews sketch), in `<repo>/v4port/<date>/`, and mark it as written by this review.
 3. **Measure each target:**
     - **Fewer lines.** The model package on each side, by module (diseases, networks, interventions, analyzers, and the rest), by the README's rule. Where only part of the model is ported, compare those parts like for like and give the total as "ported parts only".

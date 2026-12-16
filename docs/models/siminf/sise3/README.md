@@ -26,7 +26,7 @@ It shows what SimInf's compartment models are for (its authors used models of th
 | One run | first 0.28 s, rerun 0.089 s | first 0.76 s, rerun 0.51 s (Rust) | Gillespie's method on one thread in both, as compartments (whole animals by herd, with `phi` a real number). Neither time counts starting up or reading the data (nor, for Starsim, turning the events into a register). A rerun of the original is `run(model)` again |
 | Results | | | **Agree, within a herd, between herds, and in the demography.** With 100 runs (`compare.py` makes 50, to keep the benchmark short, and allows the same three standard errors), every series is within two standard errors of the difference from SimInf's mean on every day checked (three is the tolerance), and 81% to 97% of the runs are inside SimInf's 5% to 95% range for every series on every day. On day 1,457 the mean of 100 runs has 181 ± 13 herds infected (SimInf: 166, range 24 to 352) and 4,175 ± 309 animals (3,770; 519 to 8,138). The spread between herds runs a little high on every day (175 herds in 200 runs), within the noise, so a small difference there cannot be ruled out |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 `python compare.py 100` (100 runs one after another, a few minutes; by default it makes 50) gives, for the mean of the runs (± its standard error) against the mean of SimInf's 200:
 

@@ -20,7 +20,7 @@ An SIR epidemic with disease deaths in 1,000 people over 20 time units, stratifi
 | Results, ODE | | | Every compartment within 0.08 people of 1,000 |
 | Results, other solvers | | | The stochastic and agent-based runs give the same number recovered as the ODE, to within 1% (mean of 100 runs) |
 
-Measured on 9 November 2026 with Starsim 4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
+Measured on 9 November 2026 with Starsim v4.0.0rc3 (the `v4` branch, commit `be38b9f6`), on a 20-core Linux machine.
 
 ## What was declared and what was not
 

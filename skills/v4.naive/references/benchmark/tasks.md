@@ -1,6 +1,6 @@
 # Modeling tasks
 
-Use Starsim 4 (`import starsim as ss`) for every task. Time is in days unless stated. "Seeds" are people infected (infectious) at the start. Unless stated, use a deterministic run if Starsim offers one. Report each answer as a single number.
+Use Starsim v4 (`import starsim as ss`) for every task. Time is in days unless stated. "Seeds" are people infected (infectious) at the start. Unless stated, use a deterministic run if Starsim offers one. Report each answer as a single number.
 
 - T1. An SIR epidemic in a population of 100,000, with R0 = 2.5, a mean infectious period of 7 days, and 10 seeds. What fraction of the population has ever been infected (including the seeds) after 365 days?
 - T2. An SEIR epidemic in a population of 1,000,000: R0 = 3, a mean latent period of 5 days, a mean infectious period of 7 days, and 100 seeds (infectious, not latent). On what day is the number of infectious people highest?

@@ -25,7 +25,7 @@ These documents are the argument for the design; [design](../design) is the spec
 4. **Trade-offs**: what the recommendation gives up.
 5. **Rejected**: things that looked good on their own and were not built, with the reasons.
 
-What is not yet settled is in [design/19-open-questions.md](../design/19-open-questions.md), not in these documents. Code quoted from other frameworks (and from Starsim 3) stays where it shows what the landscape does. Where Starsim already does the right thing, the document says so and moves on.
+What is not yet settled is in [design/19-open-questions.md](../design/19-open-questions.md), not in these documents. Code quoted from other frameworks (and from Starsim v3) stays where it shows what the landscape does. Where Starsim already does the right thing, the document says so and moves on.
 
 ## Contents
 

@@ -10,7 +10,7 @@ Where Starsim v4 came from, and how similar it is to each framework reviewed her
 
 ## Where did v4 come from?
 
-Starsim v4 was built from Starsim 3, so Starsim 3 is credited first, with all of its similarity. The other frameworks share what is left. **New** is what no framework did first, and **Other** is the 25 frameworks without a review here, such as Catalyst, MIRA, and epidemik. Models that are derived from Starsim or share its code (Covasim, HPVsim, FPsim, STIsim, TBsim, and malariasim) are left out.
+Where the authors know which frameworks an idea came from, they get the credit. Otherwise, since Starsim v4 was built from Starsim v3, Starsim v3 is credited first, with all of its similarity. Models built on Starsim or sharing its code (Covasim, HPVsim, FPsim, STIsim, TBsim, and malariasim) count as part of Starsim v3. The other frameworks share what is left. **New** is what no framework did first, including old pieces combined in a new way, and **Other** is the 25 frameworks without a review here, such as Catalyst, MIRA, and epidemik.
 
 ```{python}
 #| echo: false
@@ -20,7 +20,7 @@ influences = sc.importbypath('../../scripts/influences.py')
 print(influences.overall())
 ```
 
-The share of a framework other than Starsim 3 is much smaller than its similarity, because 48 of them split the credit for the same ideas. To compare frameworks with each other, use similarity (below).
+The share of a framework other than Starsim v3 is much smaller than its similarity, because Starsim v3 is credited first and the others split the credit for the same ideas. To compare frameworks with each other, use similarity (below).
 
 ## How similar is each framework?
 
@@ -32,7 +32,7 @@ The similarity of v4 to the closest frameworks, from 0 to 100, covering both wha
 print(influences.similarity())
 ```
 
-Being similar is not the same as being the source. Declared transitions are the clearest example. Starsim 3 did not have them, and camdl's are the closest to v4's, but they were [proposed for Starsim](https://github.com/starsimhub/starsim/issues/480) in April 2024, following DyMoDEtron, nearly two years before the first commit in camdl's repository (March 2026). What v4 has most in common with camdl is the notation, with the rate written after an `@`.
+Being similar is not the same as being the source. Declared transitions are the clearest example. Starsim v3 did not have them, and camdl's are the closest to v4's, but they were [proposed for Starsim](https://github.com/starsimhub/starsim/issues/480) in April 2024, following DyMoDEtron, nearly two years before the first commit in camdl's repository (March 2026). What v4 has most in common with camdl is the notation, with the rate written after an `@`.
 
 ## Agents and compartments
 
@@ -42,11 +42,11 @@ Being similar is not the same as being the source. Declared transitions are the 
 print(influences.paradigms())
 ```
 
-Starsim 3 supplied most of what v4 does with agents, and almost none of what it does with compartments, which many frameworks share.
+Starsim v3 supplied most of what v4 does with agents, and almost none of what it does with compartments, which many frameworks share.
 
 ## By area
 
-Each row adds to 100%. Hover over an area for how many items it has.
+Each row adds to 100%. Hover over an area for its items.
 
 ::: {.column-page}
 ```{python}
@@ -59,14 +59,15 @@ print(influences.heatmap())
 ## How it is calculated
 
 1. **Items.** Starsim v4 is split into 104 items of roughly equal size, which all count the same. Large ideas are split (the user interface is several items), and small ones are lumped (pregnancy and infection of newborns are one). There are about as many items for agents as for compartments. What counts as the same size is a judgment.
-2. **Similarity.** Each framework is scored from 0 to 100 on each item: 90 is essentially the same, 75 the same idea in much the same form, 50 the same idea in a different form, 25 part of it, and 0 (the most common score) that the framework does not have it. Every framework, Starsim 3 included, is on the same scale. The scores are judged by AI from source code, published documentation, and the reviews here, and from general knowledge where those don't settle it. A framework's galleries and companion packages count as part of it.
-3. **Overlap.** Frameworks overlap, so their similarities are not added up: two that are each 25% similar may have the same 25%. AI also judged how much of each item all the earlier frameworks have between them. The rest is new.
-4. **Credit.** Starsim 3 gets its full similarity. The others share the rest of what is covered, in proportion to their similarity.
+2. **Similarity.** Each framework is scored from 0 to 100 on each item: 90 is essentially the same, 75 the same idea in much the same form, 50 the same idea in a different form, 25 part of it, and 0 (the most common score) that the framework does not have it. Every framework, Starsim v3 included, is on the same scale. The scores are judged by AI from source code, published documentation, and the reviews here, and from general knowledge where those don't settle it. A framework's galleries and companion packages count as part of it.
+3. **New.** What the closest framework has is covered, and the rest of the item is new. Parts that other frameworks have separately count as new, since putting them together is new.
+4. **Credit.** Where the authors know which frameworks an item came from, those share the credit, the first listed most. Otherwise Starsim v3 gets its full similarity, and the others share the rest of what is covered, in proportion to theirs.
+5. **At least three per area.** An area with fewer than three frameworks credited also credits the most similar others until there are three. They get a small share, for the part of what Starsim v3 lacks that they have, taken from Starsim v3 and New.
 
 How far to trust it:
 
-- **The items and scores are judgments.** Other reasonable choices move Starsim 3's share by a few points, and the others' by about one.
-- **New is uncertain.** It is 12%, but would be 24% if frameworks overlapped completely, so that only the closest one counted, and 4% if they did not overlap at all. It measures new pieces, not new combinations of old ones.
+- **The items and scores are judgments.** Other reasonable choices move Starsim v3's share by a few points, and the others' by about one.
+- **New depends on what counts as new.** It is 24%. If the parts that different frameworks have separately counted as old, and none of them overlapped, it would be 4%.
 
 ## By item
 
